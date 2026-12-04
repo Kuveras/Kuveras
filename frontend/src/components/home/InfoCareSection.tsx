@@ -7,19 +7,19 @@ export const InfoCareSection: React.FC = () => {
       title: 'RING SIZER',
       description: 'No sizing needed—each ring is thoughtfully crafted to adjust for a perfect fit across all finger sizes.',
       icon: Sparkles,
-      image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80',
+      image: '/images/care/ring-sizer.jpg',
     },
     {
       title: 'JEWELRY CARE',
       description: 'Treat your jewellery with gentle care. Remove before water, sleep, or workouts, keep away from perfumes, and store in a soft pouch or box to preserve its shine.',
       icon: Shield,
-      image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
+      image: '/images/care/jewellery-care.jpg',
     },
     {
       title: 'PIERCING AFTERCARE',
       description: 'Keep the area clean and dry, avoid touching with unwashed hands, and allow your piercing time to heal naturally. Patience and care go a long way.',
       icon: HeartHandshake,
-      image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
+      image: '/images/care/piercing-aftercare.jpg',
     },
   ];
 
