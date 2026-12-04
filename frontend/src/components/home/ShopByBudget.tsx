@@ -10,25 +10,25 @@ export const ShopByBudget: React.FC = () => {
       priceLabel: 'UNDER ₹3,000',
       offer: 'Extra ₹200 off on order above ₹3,000',
       tag: 'under-3000',
-      image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
+      image: '/images/budget/under-3000.jpg',
     },
     {
       priceLabel: 'UNDER ₹4,500',
       offer: 'Extra ₹300 off on order above ₹4,500',
       tag: 'under-4500',
-      image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
+      image: '/images/budget/under-4500.jpg',
     },
     {
       priceLabel: 'UNDER ₹7,000',
       offer: 'Extra ₹400 off on order above ₹7,000',
       tag: 'under-7000',
-      image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80',
+      image: '/images/budget/under-7000.jpg',
     },
     {
       priceLabel: 'UNDER ₹10,000',
       offer: 'Extra ₹500 off on order above ₹10,000',
       tag: 'under-10000',
-      image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80',
+      image: '/images/budget/under-10000.jpg',
     },
   ];
 
