@@ -14,7 +14,7 @@ interface Occasion {
 const OCCASIONS: Occasion[] = [
   {
     id: 'office-wear',
-    name: 'Office Wear',
+    name: 'Party Nights',
     subtitle: 'Minimal Solitaires & Fine Chains',
     href: '/shop?occasion=Daily+Wear',
     image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
@@ -22,7 +22,7 @@ const OCCASIONS: Occasion[] = [
   },
   {
     id: 'daily-wear',
-    name: 'Daily Wear',
+    name: 'Weddings',
     subtitle: 'Lightweight Kundan & Everyday Pearl Accents',
     href: '/shop?occasion=Daily+Wear',
     image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
@@ -30,7 +30,7 @@ const OCCASIONS: Occasion[] = [
   },
   {
     id: 'party-wear',
-    name: 'Party Wear',
+    name: 'Bridals',
     subtitle: 'Shimmering CZ Diamonds & Statement Chokers',
     href: '/shop?occasion=Party+Wear',
     image: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80',
@@ -38,7 +38,7 @@ const OCCASIONS: Occasion[] = [
   },
   {
     id: 'date-night',
-    name: 'Date Night',
+    name: 'Occasional',
     subtitle: 'Romantic Ruby Lotus & Pastel Crystals',
     href: '/shop?occasion=Date+Night',
     image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
@@ -46,7 +46,7 @@ const OCCASIONS: Occasion[] = [
   },
   {
     id: 'wedding',
-    name: 'Wedding',
+    name: 'Festives',
     subtitle: 'Royal Rajasthani Kundan & Heritage Polki Sets',
     href: '/shop?category=Bridal+%2F+Wedding',
     image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80',
@@ -54,7 +54,7 @@ const OCCASIONS: Occasion[] = [
   },
   {
     id: 'day-out',
-    name: 'Day Out',
+    name: 'Cultural & Traditionals',
     subtitle: 'Fresh Mint & Champagne Pearl Drops',
     href: '/shop?occasion=Day+Out',
     image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
