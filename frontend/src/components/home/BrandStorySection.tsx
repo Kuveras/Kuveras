@@ -14,9 +14,9 @@ export const BrandStorySection: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="relative aspect-4/5 w-full bg-[#FFFDF8] border border-[#EDE3D4] p-3 shadow-luxury">
               <img
-                src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=80"
+                src="/images/brand-legacy/kuveras-bridal.jpg"
                 alt="Kuveras Heritage Craftsmanship"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-top"
               />
               <div className="absolute -bottom-5 -right-5 bg-[#FFFDF8] p-4 border border-[#C89B3C]/50 shadow-xl hidden sm:flex items-center gap-3">
                 <KuverasLogo showSubtext={false} className="w-28" />
