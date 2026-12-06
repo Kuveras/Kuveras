@@ -30,6 +30,7 @@ import { RentInfoPage } from './pages/RentInfoPage';
 import { AboutPage } from './pages/AboutPage';
 import { FaqPage } from './pages/FaqPage';
 import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
 import { WishlistPage } from './pages/WishlistPage';
 
 // Scroll to top helper
@@ -74,6 +75,7 @@ export const AppContent: React.FC = () => {
           <Route path="/faqs" element={<FaqPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
         </Routes>
       </main>

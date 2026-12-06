@@ -6,6 +6,18 @@ import type { Coupon } from '../types';
 export const RENTAL_PERCENTAGE = 0.30;
 
 /**
+ * Standard Refundable Security Deposit: 40% of the bold selling price (within 30-50% policy)
+ */
+export const SECURITY_DEPOSIT_PERCENTAGE = 0.40;
+
+/**
+ * Extra day rental fee beyond standard 3-day window: 10% of selling price per extra day
+ */
+export const EXTRA_DAY_RENTAL_PERCENTAGE = 0.10;
+
+export const STANDARD_RENTAL_DAYS = 3;
+
+/**
  * Calculate jewellery rental price: exactly 30% of the bold discounted/selling price.
  * Formula: Rental Price = Bold Selling Price × 0.30
  * Example:
@@ -16,6 +28,61 @@ export const RENTAL_PERCENTAGE = 0.30;
 export const calculateRentalPrice = (sellingPrice: number): number => {
   if (!sellingPrice || isNaN(sellingPrice)) return 0;
   return Math.round(sellingPrice * RENTAL_PERCENTAGE);
+};
+
+/**
+ * Calculate refundable security deposit: 40% of the bold selling price.
+ */
+export const calculateSecurityDeposit = (sellingPrice: number): number => {
+  if (!sellingPrice || isNaN(sellingPrice)) return 0;
+  return Math.round(sellingPrice * SECURITY_DEPOSIT_PERCENTAGE);
+};
+
+/**
+ * Calculate inclusive rental days between two YYYY-MM-DD dates (minimum 3 days).
+ */
+export const calculateRentalDays = (startDate: string, endDate: string): number => {
+  if (!startDate || !endDate) return STANDARD_RENTAL_DAYS;
+  const start = new Date(`${startDate}T00:00:00`);
+  const end = new Date(`${endDate}T00:00:00`);
+  if (isNaN(start.getTime()) || isNaN(end.getTime())) return STANDARD_RENTAL_DAYS;
+  const diffDays = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+  return Math.max(STANDARD_RENTAL_DAYS, diffDays);
+};
+
+/**
+ * Calculate extra rental charges for days beyond the standard 3-day window.
+ */
+export const calculateExtraRentalCharges = (sellingPrice: number, rentalDays: number): number => {
+  if (!sellingPrice || isNaN(sellingPrice) || rentalDays <= STANDARD_RENTAL_DAYS) return 0;
+  return Math.round(sellingPrice * EXTRA_DAY_RENTAL_PERCENTAGE) * (rentalDays - STANDARD_RENTAL_DAYS);
+};
+
+/**
+ * Add days to an ISO YYYY-MM-DD date string.
+ */
+export const addDaysToISO = (isoDate: string, days: number): string => {
+  const date = new Date(`${isoDate}T00:00:00`);
+  if (isNaN(date.getTime())) return isoDate;
+  date.setDate(date.getDate() + days);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
+/**
+ * Format YYYY-MM-DD as readable Indian date (e.g. "12 Dec 2026")
+ */
+export const formatDisplayDate = (isoDate?: string): string => {
+  if (!isoDate) return '—';
+  const date = new Date(`${isoDate}T00:00:00`);
+  if (isNaN(date.getTime())) return isoDate;
+  return date.toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
 };
 
 /**

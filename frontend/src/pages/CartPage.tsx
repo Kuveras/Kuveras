@@ -1,17 +1,22 @@
 import React from 'react';
-import { useCart } from '../context/CartContext';
+import { useCart, getCartItemKey } from '../context/CartContext';
 import { formatINR } from '../utils/pricing';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Trash2, Plus, Minus, ArrowRight, Truck, Tag } from 'lucide-react';
 import { useUI } from '../context/UIContext';
 import { useWishlist } from '../context/WishlistContext';
 import { SafeImage } from '../components/common/SafeImage';
+import { CartItemDetails } from '../components/cart/CartItemDetails';
 
 export const CartPage: React.FC = () => {
+  const navigate = useNavigate();
   const {
     cart,
     removeFromCart,
     updateQuantity,
+    buySubtotal,
+    rentalSubtotal,
+    depositTotal,
     subtotal,
     discountAmount,
     shippingFee,
@@ -32,9 +37,9 @@ export const CartPage: React.FC = () => {
     if (res.success) setCouponInput('');
   };
 
-  const handleMoveToWishlist = (product: any) => {
+  const handleMoveToWishlist = (itemKey: string, product: any) => {
     toggleWishlist(product);
-    removeFromCart(product.id);
+    removeFromCart(itemKey);
     showToast(`Moved '${product.name}' to Wishlist`);
   };
 
@@ -81,63 +86,61 @@ export const CartPage: React.FC = () => {
               </div>
 
               <div className="bg-[#FFFDF9] border border-[#E8E2D9] divide-y divide-[#E8E2D9] shadow-sm">
-                {cart.map((item) => (
-                  <div key={item.product.id} className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
+                {cart.map((item) => {
+                  const itemKey = getCartItemKey(item);
+                  return (
+                  <div key={itemKey} className="p-6 flex flex-col sm:flex-row items-start justify-between gap-4">
+                    <div className="flex items-start gap-4 flex-1 min-w-0 w-full">
                       <SafeImage
                         src={item.product.images[0]}
                         alt={item.product.name}
-                        className="w-20 h-24 object-cover border border-[#E8E2D9]"
+                        className="w-20 h-24 object-contain bg-[#FAF7F0] border border-[#E8E2D9] shrink-0 p-1"
                       />
-                      <div>
-                        <h3 className="font-serif text-lg font-bold text-[#111111]">{item.product.name}</h3>
-                        <span className="text-xs text-[#7A736E] block mb-1">{item.product.category}</span>
-                        <span className="text-sm font-bold text-[#111111]">
-                          {item.isRental ? (
-                            <span className="flex items-center gap-1.5 flex-wrap">
-                              <span className="text-[10px] font-bold text-[#0B5D3B] bg-[#0B5D3B]/10 px-1.5 py-0.5 tracking-wider">Rental (30%)</span>
-                              <span>{formatINR(item.product.rentalPrice)}</span>
-                            </span>
-                          ) : (
-                            formatINR(item.product.salePrice)
-                          )}
-                        </span>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-serif text-lg font-bold text-[#111111] mb-1">
+                          {item.product.name}
+                        </h3>
+                        <CartItemDetails item={item} />
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between w-full sm:w-auto gap-6">
+                    <div className="flex items-center justify-between w-full sm:w-auto gap-6 pt-2 sm:pt-0">
                       <div className="flex items-center border border-[#E8E2D9] bg-white">
                         <button
-                          onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                          onClick={() => updateQuantity(itemKey, item.quantity - 1)}
                           className="px-2.5 py-1 text-[#111111]"
+                          aria-label="Decrease quantity"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
                         <span className="px-3 text-xs font-bold">{item.quantity}</span>
                         <button
-                          onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                          onClick={() => updateQuantity(itemKey, item.quantity + 1)}
                           className="px-2.5 py-1 text-[#111111]"
+                          aria-label="Increase quantity"
                         >
                           <Plus className="w-3 h-3" />
                         </button>
                       </div>
 
                       <button
-                        onClick={() => handleMoveToWishlist(item.product)}
+                        onClick={() => handleMoveToWishlist(itemKey, item.product)}
                         className="text-xs text-[#C5A059] hover:underline"
                       >
                         Save
                       </button>
 
                       <button
-                        onClick={() => removeFromCart(item.product.id)}
+                        onClick={() => removeFromCart(itemKey)}
                         className="text-[#7A736E] hover:text-[#7A1010]"
+                        aria-label="Remove item"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -180,10 +183,28 @@ export const CartPage: React.FC = () => {
 
               {/* Calculations */}
               <div className="space-y-2 text-xs text-[#7A736E] border-t border-[#E8E2D9] pt-4">
+                {buySubtotal > 0 && (
+                  <div className="flex justify-between">
+                    <span>Purchase Subtotal (BUY)</span>
+                    <span className="text-[#111111] font-semibold">{formatINR(buySubtotal)}</span>
+                  </div>
+                )}
+                {rentalSubtotal > 0 && (
+                  <div className="flex justify-between">
+                    <span>Rental Fee Subtotal (RENT)</span>
+                    <span className="text-[#111111] font-semibold">{formatINR(rentalSubtotal)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span className="text-[#111111] font-semibold">{formatINR(subtotal)}</span>
                 </div>
+                {depositTotal > 0 && (
+                  <div className="flex justify-between text-[#0B5D3B] font-semibold">
+                    <span>Refundable Security Deposit</span>
+                    <span>{formatINR(depositTotal)}</span>
+                  </div>
+                )}
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-[#7A1010] font-semibold">
                     <span>Discount</span>
@@ -197,14 +218,14 @@ export const CartPage: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex justify-between text-lg font-serif font-bold text-[#111111] pt-3 border-t border-[#E8E2D9]">
-                  <span>Total</span>
+                  <span>Total Payable</span>
                   <span>{formatINR(total)}</span>
                 </div>
               </div>
 
               <button
-                onClick={() => showToast('Proceeding to Secure Payment Gateway...')}
-                className="w-full py-4 bg-[#111111] hover:bg-[#C5A059] text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md"
+                onClick={() => navigate('/checkout')}
+                className="w-full py-4 bg-[#111111] hover:bg-[#C5A059] text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
                 <span>Checkout Now</span>
                 <ArrowRight className="w-4 h-4" />

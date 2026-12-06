@@ -1,17 +1,23 @@
 import React, { useState } from 'react';
-import { X, Trash2, Plus, Minus, Tag, ShoppingBag, ArrowRight, Truck, ShieldCheck } from 'lucide-react';
-import { useCart } from '../../context/CartContext';
+import { useNavigate } from 'react-router-dom';
+import { X, Trash2, Plus, Minus, Tag, ShoppingBag, ArrowRight, Truck } from 'lucide-react';
+import { useCart, getCartItemKey } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { useUI } from '../../context/UIContext';
 import { formatINR } from '../../utils/pricing';
 import { SafeImage } from '../common/SafeImage';
+import { CartItemDetails } from '../cart/CartItemDetails';
 
 export const CartDrawer: React.FC = () => {
+  const navigate = useNavigate();
   const { isCartOpen, closeCart, showToast } = useUI();
   const {
     cart,
     removeFromCart,
     updateQuantity,
+    buySubtotal,
+    rentalSubtotal,
+    depositTotal,
     subtotal,
     discountAmount,
     shippingFee,
@@ -40,9 +46,9 @@ export const CartDrawer: React.FC = () => {
     }
   };
 
-  const handleMoveToWishlist = (product: any) => {
+  const handleMoveToWishlist = (itemKey: string, product: any) => {
     toggleWishlist(product);
-    removeFromCart(product.id);
+    removeFromCart(itemKey);
     showToast(`Moved '${product.name}' to Wishlist`);
   };
 
@@ -122,48 +128,33 @@ export const CartDrawer: React.FC = () => {
               </button>
             </div>
           ) : (
-            cart.map((item) => (
-              <div key={item.product.id + (item.isRental ? '_rental' : '')} className="py-4 flex gap-4">
+            cart.map((item) => {
+              const itemKey = getCartItemKey(item);
+              return (
+              <div key={itemKey} className="py-4 flex gap-4">
                 <SafeImage
                   src={item.product.images[0]}
                   alt={item.product.name}
-                  className="w-20 h-24 object-cover object-center bg-[#F5EFE5] border border-[#EDE3D4] shrink-0"
+                  className="w-20 h-24 object-contain bg-[#FAF7F0] border border-[#EDE3D4] shrink-0 p-1"
                 />
 
-                <div className="flex-1 flex flex-col justify-between">
+                <div className="flex-1 flex flex-col justify-between min-w-0">
                   <div>
-                    <div className="flex justify-between items-start">
+                    <div className="flex justify-between items-start gap-2">
                       <h4 className="font-serif text-base font-medium text-[#171512]">
                         {item.product.name}
                       </h4>
                       <button
-                        onClick={() => removeFromCart(item.product.id)}
-                        className="text-[#6F675E] hover:text-[#7A1010] p-1"
+                        onClick={() => removeFromCart(itemKey)}
+                        className="text-[#6F675E] hover:text-[#7A1010] p-1 shrink-0"
                         aria-label="Remove item"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
 
-                    {item.isRental ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#7A1010] bg-[#7A1010]/10 px-2 py-0.5 mt-1 border border-[#7A1010]/20">
-                        <ShieldCheck className="w-3 h-3" /> 3-Day Rental
-                      </span>
-                    ) : (
-                      <span className="text-[11px] text-[#6F675E] block mt-0.5">
-                        Category: {item.product.category}
-                      </span>
-                    )}
-
-                    <div className="text-xs font-semibold text-[#171512] mt-1">
-                      {item.isRental ? (
-                        <span className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] font-bold text-[#0B5D3B] bg-[#0B5D3B]/10 px-1.5 py-0.5 tracking-wider">Rental (30%)</span>
-                          <span>{formatINR(item.product.rentalPrice)}</span>
-                        </span>
-                      ) : (
-                        formatINR(item.product.salePrice)
-                      )}
+                    <div className="mt-1.5">
+                      <CartItemDetails item={item} compact />
                     </div>
                   </div>
 
@@ -171,7 +162,7 @@ export const CartDrawer: React.FC = () => {
                     {/* Quantity controls */}
                     <div className="flex items-center border border-[#EDE3D4] bg-white">
                       <button
-                        onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                        onClick={() => updateQuantity(itemKey, item.quantity - 1)}
                         className="p-1.5 text-[#171512] hover:bg-[#FAF7F0]"
                         aria-label="Decrease quantity"
                       >
@@ -181,7 +172,7 @@ export const CartDrawer: React.FC = () => {
                         {item.quantity}
                       </span>
                       <button
-                        onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                        onClick={() => updateQuantity(itemKey, item.quantity + 1)}
                         className="p-1.5 text-[#171512] hover:bg-[#FAF7F0]"
                         aria-label="Increase quantity"
                       >
@@ -190,7 +181,7 @@ export const CartDrawer: React.FC = () => {
                     </div>
 
                     <button
-                      onClick={() => handleMoveToWishlist(item.product)}
+                      onClick={() => handleMoveToWishlist(itemKey, item.product)}
                       className="text-[11px] text-[#C89B3C] hover:underline font-medium"
                     >
                       Save to Wishlist
@@ -198,7 +189,8 @@ export const CartDrawer: React.FC = () => {
                   </div>
                 </div>
               </div>
-            ))
+              );
+            })
           )}
         </div>
 
@@ -244,10 +236,26 @@ export const CartDrawer: React.FC = () => {
 
             {/* Calculations */}
             <div className="space-y-1.5 text-xs text-[#6F675E] border-t border-[#EDE3D4] pt-3">
-              <div className="flex justify-between">
-                <span>Subtotal</span>
-                <span className="text-[#171512] font-semibold">{formatINR(subtotal)}</span>
-              </div>
+              {buySubtotal > 0 && (
+                <div className="flex justify-between">
+                  <span>Purchase Subtotal (BUY)</span>
+                  <span className="text-[#171512] font-semibold">{formatINR(buySubtotal)}</span>
+                </div>
+              )}
+
+              {rentalSubtotal > 0 && (
+                <div className="flex justify-between">
+                  <span>Rental Fee Subtotal (RENT)</span>
+                  <span className="text-[#171512] font-semibold">{formatINR(rentalSubtotal)}</span>
+                </div>
+              )}
+
+              {depositTotal > 0 && (
+                <div className="flex justify-between text-[#0B5D3B]">
+                  <span>Refundable Security Deposit</span>
+                  <span className="font-semibold">{formatINR(depositTotal)}</span>
+                </div>
+              )}
 
               {discountAmount > 0 && (
                 <div className="flex justify-between text-[#7A1010] font-semibold">
@@ -264,7 +272,7 @@ export const CartDrawer: React.FC = () => {
               </div>
 
               <div className="flex justify-between text-base font-serif font-bold text-[#171512] pt-2 border-t border-[#EDE3D4]">
-                <span>Total Amount</span>
+                <span>Total Payable</span>
                 <span>{formatINR(total)}</span>
               </div>
             </div>
@@ -272,9 +280,10 @@ export const CartDrawer: React.FC = () => {
             {/* Checkout CTA */}
             <button
               onClick={() => {
-                showToast('Proceeding to Secure Checkout...');
+                closeCart();
+                navigate('/checkout');
               }}
-              className="w-full py-3.5 bg-[#C89B3C] hover:bg-[#D4AF37] text-[#171512] text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-luxury-sm"
+              className="w-full py-3.5 bg-[#C89B3C] hover:bg-[#D4AF37] text-[#171512] text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-luxury-sm cursor-pointer"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4" />

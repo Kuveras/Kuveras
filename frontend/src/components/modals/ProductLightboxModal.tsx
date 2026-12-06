@@ -487,7 +487,7 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
                   <img
                     src={img}
                     alt=""
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain bg-[#181512] p-0.5"
                     draggable={false}
                   />
                   {isSelected && (

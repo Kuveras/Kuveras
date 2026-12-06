@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useProducts } from '../context/ProductContext';
 import { ProductCard } from '../components/common/ProductCard';
@@ -6,7 +6,16 @@ import { SafeImage } from '../components/common/SafeImage';
 import { ProductLightboxModal } from '../components/modals/ProductLightboxModal';
 import { Accordion } from '../components/common/Accordion';
 import { StarRating } from '../components/common/StarRating';
-import { formatINR, generateWhatsAppLink } from '../utils/pricing';
+import {
+  formatINR,
+  generateWhatsAppLink,
+  calculateRentalPrice,
+  calculateSecurityDeposit,
+  calculateRentalDays,
+  calculateExtraRentalCharges,
+  addDaysToISO,
+  formatDisplayDate,
+} from '../utils/pricing';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useUI } from '../context/UIContext';
@@ -45,9 +54,22 @@ export const ProductDetailPage: React.FC = () => {
   const [quantity, setQuantity] = useState(1);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [pdpHoverZoom, setPdpHoverZoom] = useState({ isHovered: false, x: 50, y: 50 });
+  const [pdpTouchScale, setPdpTouchScale] = useState(1);
+  const [pdpTouchTranslate, setPdpTouchTranslate] = useState({ x: 0, y: 0 });
+  const pdpTouchRef = useRef({ dist: 0, x: 0, y: 0, scale: 1, tx: 0, ty: 0, lastTap: 0 });
   const [shoppingMode, setShoppingMode] = useState<'buy' | 'rent'>('buy');
 
+  const getTodayISO = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const todayISO = getTodayISO();
+  const defaultStartISO = addDaysToISO(todayISO, 1);
+  const [rentalStartDate, setRentalStartDate] = useState<string>(defaultStartISO);
+  const [rentalEndDate, setRentalEndDate] = useState<string>(addDaysToISO(defaultStartISO, 2));
+
   const handlePdpMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (pdpTouchScale > 1) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
     const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
@@ -56,6 +78,62 @@ export const ProductDetailPage: React.FC = () => {
 
   const handlePdpMouseLeave = () => {
     setPdpHoverZoom({ isHovered: false, x: 50, y: 50 });
+  };
+
+  const handlePdpTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const now = Date.now();
+    if (e.touches.length === 1) {
+      if (now - pdpTouchRef.current.lastTap < 300) {
+        if (pdpTouchScale > 1) {
+          setPdpTouchScale(1);
+          setPdpTouchTranslate({ x: 0, y: 0 });
+        } else {
+          setPdpTouchScale(2);
+        }
+        pdpTouchRef.current.lastTap = 0;
+        return;
+      }
+      pdpTouchRef.current.lastTap = now;
+      if (pdpTouchScale > 1) {
+        pdpTouchRef.current.x = e.touches[0].clientX;
+        pdpTouchRef.current.y = e.touches[0].clientY;
+        pdpTouchRef.current.tx = pdpTouchTranslate.x;
+        pdpTouchRef.current.ty = pdpTouchTranslate.y;
+      }
+    } else if (e.touches.length === 2) {
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      pdpTouchRef.current.dist = dist;
+      pdpTouchRef.current.scale = pdpTouchScale;
+    }
+  };
+
+  const handlePdpTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 2 && pdpTouchRef.current.dist > 0) {
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      const nextScale = Math.max(1, Math.min(3.2, pdpTouchRef.current.scale * (dist / pdpTouchRef.current.dist)));
+      setPdpTouchScale(nextScale);
+      if (nextScale === 1) setPdpTouchTranslate({ x: 0, y: 0 });
+    } else if (e.touches.length === 1 && pdpTouchScale > 1) {
+      const dx = e.touches[0].clientX - pdpTouchRef.current.x;
+      const dy = e.touches[0].clientY - pdpTouchRef.current.y;
+      setPdpTouchTranslate({
+        x: pdpTouchRef.current.tx + dx,
+        y: pdpTouchRef.current.ty + dy,
+      });
+    }
+  };
+
+  const handlePdpTouchEnd = () => {
+    if (pdpTouchScale <= 1.05) {
+      setPdpTouchScale(1);
+      setPdpTouchTranslate({ x: 0, y: 0 });
+    }
   };
 
   useEffect(() => {
@@ -105,13 +183,48 @@ export const ProductDetailPage: React.FC = () => {
   const isWishlisted = isInWishlist(product.id);
 
   const handleAddToCart = () => {
-    addToCart(product, quantity);
-    showToast(`Added ${quantity} x '${product.name}' to Bag`);
+    addToCart(product, quantity, false);
+    showToast(`Added ${quantity} x '${product.name}' (BUY) to Bag`);
   };
 
   const handleBuyNow = () => {
-    addToCart(product, quantity);
+    addToCart(product, quantity, false);
     openCart();
+  };
+
+  const sellingPrice = product.salePrice ?? product.price;
+  const computedRentalPrice = calculateRentalPrice(sellingPrice);
+  const computedSecurityDeposit = calculateSecurityDeposit(sellingPrice);
+  const computedRentalDays = calculateRentalDays(rentalStartDate, rentalEndDate);
+  const computedExtraCharges = calculateExtraRentalCharges(sellingPrice, computedRentalDays);
+
+  const handleRentalStartChange = (newStart: string) => {
+    setRentalStartDate(newStart);
+    const minEnd = addDaysToISO(newStart, 2);
+    if (!rentalEndDate || rentalEndDate < minEnd) {
+      setRentalEndDate(minEnd);
+    }
+  };
+
+  const handleAddRentalToCart = (openDrawerAfter: boolean = false) => {
+    if (!rentalStartDate || !rentalEndDate) {
+      showToast('Please select your rental start and return dates.');
+      return;
+    }
+    if (rentalEndDate < addDaysToISO(rentalStartDate, 2)) {
+      showToast('Minimum rental window is 3 days (Delivery, Event, Return).');
+      return;
+    }
+    addToCart(product, quantity, true, {
+      rentalStartDate,
+      rentalEndDate,
+      returnDate: rentalEndDate,
+      rentalDays: computedRentalDays,
+      securityDeposit: computedSecurityDeposit,
+      extraDayCharges: computedExtraCharges,
+    });
+    showToast(`Added ${quantity} x '${product.name}' (RENT) to Bag`);
+    if (openDrawerAfter) openCart();
   };
 
   const handleWishlistToggle = () => {
@@ -257,24 +370,36 @@ export const ProductDetailPage: React.FC = () => {
             {/* ─── Main Image Frame ─── */}
             <div
               className="aspect-4/5 w-full bg-[#FAF7F0] border border-[#E8E1D8] overflow-hidden relative group cursor-zoom-in select-none"
-              onClick={() => setLightboxOpen(true)}
+              style={{ touchAction: pdpTouchScale > 1 ? 'none' : 'pan-y' }}
+              onClick={() => {
+                if (pdpTouchScale <= 1) setLightboxOpen(true);
+              }}
               onMouseMove={handlePdpMouseMove}
               onMouseLeave={handlePdpMouseLeave}
+              onTouchStart={handlePdpTouchStart}
+              onTouchMove={handlePdpTouchMove}
+              onTouchEnd={handlePdpTouchEnd}
             >
               <div
-                className="w-full h-full will-change-transform"
+                className="w-full h-full will-change-transform flex items-center justify-center p-2 sm:p-4"
                 style={{
-                  transformOrigin: `${pdpHoverZoom.x}% ${pdpHoverZoom.y}%`,
-                  transform: pdpHoverZoom.isHovered ? 'scale(1.75)' : 'scale(1)',
-                  transition: pdpHoverZoom.isHovered
-                    ? 'transform 0.12s ease-out, transform-origin 0.04s linear'
-                    : 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform-origin 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transformOrigin: pdpTouchScale > 1 ? '50% 50%' : `${pdpHoverZoom.x}% ${pdpHoverZoom.y}%`,
+                  transform:
+                    pdpTouchScale > 1
+                      ? `scale(${pdpTouchScale}) translate(${pdpTouchTranslate.x / pdpTouchScale}px, ${pdpTouchTranslate.y / pdpTouchScale}px)`
+                      : pdpHoverZoom.isHovered
+                      ? 'scale(1.85)'
+                      : 'scale(1)',
+                  transition:
+                    pdpHoverZoom.isHovered || pdpTouchScale > 1
+                      ? 'transform 0.12s ease-out, transform-origin 0.04s linear'
+                      : 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform-origin 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
               >
                 <SafeImage
                   src={product.images[selectedImageIndex] || product.images[0]}
                   alt={product.name}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-contain object-center"
                 />
               </div>
 
@@ -299,9 +424,10 @@ export const ProductDetailPage: React.FC = () => {
               </div>
 
               {/* Zoom hint */}
-              <div className="absolute bottom-4 right-4 bg-black/60 backdrop-blur-xs text-white text-[11px] px-2.5 py-1.5 flex items-center gap-1.5 z-10 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="absolute bottom-4 right-4 bg-black/60 backdrop-blur-xs text-white text-[11px] px-2.5 py-1.5 flex items-center gap-1.5 z-10 pointer-events-none sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
                 <ZoomIn className="w-3.5 h-3.5 text-[#E7C982]" />
-                <span>Hover to zoom · Click to expand</span>
+                <span className="hidden sm:inline">Hover to zoom · Click to expand</span>
+                <span className="sm:hidden">Pinch to zoom · Tap to expand</span>
               </div>
 
               {/* Prev / Next Chevrons */}
@@ -345,7 +471,7 @@ export const ProductDetailPage: React.FC = () => {
                     }`}
                     aria-label={`View angle ${idx + 1}`}
                   >
-                    <SafeImage src={img} alt="" className="w-full h-full object-cover" />
+                    <SafeImage src={img} alt="" className="w-full h-full object-contain bg-[#FAF7F0] p-0.5" />
                     {selectedImageIndex === idx && (
                       <div className="absolute bottom-0 inset-x-0 h-1 bg-[#7A1010]" />
                     )}
@@ -535,11 +661,11 @@ export const ProductDetailPage: React.FC = () => {
                   </div>
                 </div>
               ) : (
-                <div className="space-y-4 bg-[#FAF7F0] p-4 border border-[#7A1010]/30">
+                <div className="space-y-4 bg-[#FAF7F0] p-4 border border-[#0B5D3B]/35">
                   <div className="space-y-1.5 text-xs text-[#6F675E]">
-                    <div className="flex items-center gap-2 text-[#7A1010] font-semibold">
+                    <div className="flex items-center gap-2 text-[#0B5D3B] font-semibold">
                       <Calendar className="w-4 h-4" />
-                      <span>3-Day Rental: Day 1 Delivery · Day 2 Occasion · Day 3 Pickup</span>
+                      <span>3-Day Rental: Day 1 Delivery · Day 2 Occasion · Day 3 Return</span>
                     </div>
                     <div className="flex items-center gap-2 text-[#171512]">
                       <Lock className="w-4 h-4 text-[#C89B3C]" />
@@ -547,18 +673,122 @@ export const ProductDetailPage: React.FC = () => {
                     </div>
                   </div>
 
+                  {/* Rental Dates Picker */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div>
+                      <label
+                        htmlFor="rental-start-date"
+                        className="block text-[11px] font-bold uppercase tracking-wider text-[#171512] mb-1"
+                      >
+                        Rental Start Date
+                      </label>
+                      <input
+                        id="rental-start-date"
+                        type="date"
+                        min={todayISO}
+                        value={rentalStartDate}
+                        onChange={(e) => handleRentalStartChange(e.target.value)}
+                        className="w-full bg-white border border-[#E8E1D8] px-3 py-2 text-xs text-[#171512] focus:outline-none focus:border-[#0B5D3B]"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="rental-end-date"
+                        className="block text-[11px] font-bold uppercase tracking-wider text-[#171512] mb-1"
+                      >
+                        Return Date (Min 3 Days)
+                      </label>
+                      <input
+                        id="rental-end-date"
+                        type="date"
+                        min={addDaysToISO(rentalStartDate, 2)}
+                        value={rentalEndDate}
+                        onChange={(e) => setRentalEndDate(e.target.value)}
+                        className="w-full bg-white border border-[#E8E1D8] px-3 py-2 text-xs text-[#171512] focus:outline-none focus:border-[#0B5D3B]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Live Rental Fee & Deposit Summary */}
+                  <div className="bg-white border border-[#E8E1D8] p-3 text-xs space-y-1.5">
+                    <div className="flex justify-between text-[#6F675E]">
+                      <span>Rental Window ({computedRentalDays} Days)</span>
+                      <span className="font-semibold text-[#171512]">
+                        {formatDisplayDate(rentalStartDate)} – {formatDisplayDate(rentalEndDate)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-[#6F675E]">
+                      <span>Rental Fee (30% of Selling Price)</span>
+                      <span className="font-semibold text-[#171512]">
+                        {formatINR(computedRentalPrice)}
+                      </span>
+                    </div>
+                    {computedExtraCharges > 0 && (
+                      <div className="flex justify-between text-[#6F675E]">
+                        <span>Extended Days Charge</span>
+                        <span className="font-semibold text-[#171512]">
+                          {formatINR(computedExtraCharges)}
+                        </span>
+                      </div>
+                    )}
+                    <div className="flex justify-between text-[#0B5D3B]">
+                      <span>Refundable Security Deposit (40%)</span>
+                      <span className="font-semibold">{formatINR(computedSecurityDeposit)}</span>
+                    </div>
+                    <div className="flex justify-between font-bold text-[#171512] pt-1.5 border-t border-[#E8E1D8]">
+                      <span>Total Rental Payable (incl. Deposit)</span>
+                      <span className="text-[#0B5D3B]">
+                        {formatINR(computedRentalPrice + computedExtraCharges + computedSecurityDeposit)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Rent Cart & Instant Checkout Buttons */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => handleAddRentalToCart(false)}
+                        className="flex-1 py-3.5 bg-[#0B5D3B] hover:bg-[#08462c] text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                      >
+                        <ShoppingBag className="w-4 h-4 text-[#E7C982]" />
+                        <span>Add Rental to Bag</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleWishlistToggle}
+                        className={`p-3.5 border transition-colors cursor-pointer bg-white ${
+                          isWishlisted
+                            ? 'border-[#7A1010] bg-[#FAF0F0] text-[#7A1010]'
+                            : 'border-[#E8E1D8] hover:border-[#7A1010] text-[#171512]'
+                        }`}
+                        title="Save to Wishlist"
+                      >
+                        <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-[#7A1010]' : ''}`} />
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleAddRentalToCart(true)}
+                      className="w-full py-3.5 bg-[#C89B3C] hover:bg-[#b08732] text-[#171512] text-xs font-bold uppercase tracking-widest transition-colors shadow-sm cursor-pointer"
+                    >
+                      Rent Now (Instant Bag)
+                    </button>
+                  </div>
+
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                    className="w-full py-3 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Rent Via WhatsApp Concierge</span>
                   </a>
 
                   <p className="text-[11px] text-center text-[#6F675E]">
-                    Our Delhi concierge will instantly check date availability and send deposit details.
+                    Our Delhi concierge will also assist on WhatsApp for custom date or sizing requests.
                   </p>
                 </div>
               )}

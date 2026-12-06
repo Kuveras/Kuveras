@@ -1,17 +1,30 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import type { CartItem, Product, Coupon } from '../types';
+import type { CartItem, Product, Coupon, RentalDetails } from '../types';
 import { AVAILABLE_COUPONS } from '../data/products';
-import { calculateDiscount, calculateRentalPrice } from '../utils/pricing';
+import {
+  calculateDiscount,
+  calculateRentalPrice,
+  calculateSecurityDeposit,
+  calculateRentalDays,
+  calculateExtraRentalCharges,
+  STANDARD_RENTAL_DAYS,
+} from '../utils/pricing';
+
+export const getCartItemKey = (item: Pick<CartItem, 'product' | 'isRental' | 'rentalStartDate' | 'returnDate'>): string =>
+  `${item.product.id}::${item.isRental ? 'RENT' : 'BUY'}::${item.rentalStartDate || ''}::${item.returnDate || ''}`;
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (product: Product, quantity?: number, isRental?: boolean) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  addToCart: (product: Product, quantity?: number, isRental?: boolean, rentalDetails?: RentalDetails) => void;
+  removeFromCart: (itemKeyOrProductId: string) => void;
+  updateQuantity: (itemKeyOrProductId: string, quantity: number) => void;
   clearCart: () => void;
   activeCoupon: Coupon | null;
   applyCoupon: (code: string) => { success: boolean; message: string };
   removeCoupon: () => void;
+  buySubtotal: number;
+  rentalSubtotal: number;
+  depositTotal: number;
   subtotal: number;
   discountAmount: number;
   shippingFee: number;
@@ -32,13 +45,23 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const saved = localStorage.getItem(CART_STORAGE_KEY);
       if (!saved) return [];
       const parsed: CartItem[] = JSON.parse(saved);
-      // Auto-recalculate rental prices for all rental items in stored cart
+      // Auto-recalculate rental prices & deposits for all rental items in stored cart
       return parsed.map((item) => {
         if (item.isRental && item.product) {
           const selling = item.product.salePrice ?? item.product.price;
           const rentalPrice = calculateRentalPrice(selling);
+          const securityDeposit = item.securityDeposit ?? calculateSecurityDeposit(selling);
+          const rentalDays =
+            item.rentalStartDate && item.rentalEndDate
+              ? calculateRentalDays(item.rentalStartDate, item.rentalEndDate)
+              : item.rentalDays || STANDARD_RENTAL_DAYS;
+          const extraDayCharges = calculateExtraRentalCharges(selling, rentalDays);
           return {
             ...item,
+            isRental: true,
+            rentalDays,
+            securityDeposit,
+            extraDayCharges,
             product: {
               ...item.product,
               rentalPrice,
@@ -46,7 +69,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
             },
           };
         }
-        return item;
+        return { ...item, isRental: false };
       });
     } catch (e) {
       return [];
@@ -82,7 +105,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [activeCoupon]);
 
-  const addToCart = (product: Product, quantity: number = 1, isRental: boolean = false) => {
+  const addToCart = (
+    product: Product,
+    quantity: number = 1,
+    isRental: boolean = false,
+    rentalDetails?: RentalDetails
+  ) => {
     const selling = product.salePrice ?? product.price;
     const rentalPrice = calculateRentalPrice(selling);
     const enrichedProduct: Product = {
@@ -91,31 +119,73 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       originalRentalPrice: selling,
     };
 
+    const normalizedRentalDays = isRental
+      ? rentalDetails?.rentalStartDate && rentalDetails?.rentalEndDate
+        ? calculateRentalDays(rentalDetails.rentalStartDate, rentalDetails.rentalEndDate)
+        : rentalDetails?.rentalDays || STANDARD_RENTAL_DAYS
+      : undefined;
+
+    const securityDeposit = isRental
+      ? rentalDetails?.securityDeposit ?? calculateSecurityDeposit(selling)
+      : undefined;
+
+    const extraDayCharges = isRental
+      ? calculateExtraRentalCharges(selling, normalizedRentalDays || STANDARD_RENTAL_DAYS)
+      : undefined;
+
+    const newItem: CartItem = {
+      product: enrichedProduct,
+      quantity,
+      isRental,
+      ...(isRental
+        ? {
+            rentalStartDate: rentalDetails?.rentalStartDate,
+            rentalEndDate: rentalDetails?.rentalEndDate,
+            returnDate: rentalDetails?.returnDate || rentalDetails?.rentalEndDate,
+            rentalDays: normalizedRentalDays,
+            securityDeposit,
+            extraDayCharges,
+          }
+        : {}),
+    };
+
+    const targetKey = getCartItemKey(newItem);
+
     setCart((prevCart) => {
-      const existingIndex = prevCart.findIndex(
-        (item) => item.product.id === product.id && item.isRental === isRental
-      );
+      const existingIndex = prevCart.findIndex((item) => getCartItemKey(item) === targetKey);
       if (existingIndex > -1) {
         const updated = [...prevCart];
-        updated[existingIndex].quantity += quantity;
-        updated[existingIndex].product = enrichedProduct;
+        updated[existingIndex] = {
+          ...updated[existingIndex],
+          quantity: updated[existingIndex].quantity + quantity,
+          product: enrichedProduct,
+        };
         return updated;
       }
-      return [...prevCart, { product: enrichedProduct, quantity, isRental }];
+      return [...prevCart, newItem];
     });
   };
 
-  const removeFromCart = (productId: string) => {
-    setCart((prev) => prev.filter((item) => item.product.id !== productId));
+  const removeFromCart = (itemKeyOrProductId: string) => {
+    setCart((prev) =>
+      prev.filter(
+        (item) =>
+          getCartItemKey(item) !== itemKeyOrProductId && item.product.id !== itemKeyOrProductId
+      )
+    );
   };
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = (itemKeyOrProductId: string, quantity: number) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(itemKeyOrProductId);
       return;
     }
     setCart((prev) =>
-      prev.map((item) => (item.product.id === productId ? { ...item, quantity } : item))
+      prev.map((item) =>
+        getCartItemKey(item) === itemKeyOrProductId || item.product.id === itemKeyOrProductId
+          ? { ...item, quantity }
+          : item
+      )
     );
   };
 
@@ -138,18 +208,35 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setActiveCoupon(null);
   };
 
-  const subtotal = cart.reduce((acc, item) => {
-    const itemPrice = item.isRental
-      ? calculateRentalPrice(item.product.salePrice ?? item.product.price)
-      : item.product.salePrice;
-    return acc + itemPrice * item.quantity;
+  const buySubtotal = cart.reduce((acc, item) => {
+    if (item.isRental) return acc;
+    return acc + item.product.salePrice * item.quantity;
   }, 0);
 
+  const rentalSubtotal = cart.reduce((acc, item) => {
+    if (!item.isRental) return acc;
+    const selling = item.product.salePrice ?? item.product.price;
+    const baseRental = calculateRentalPrice(selling);
+    const extraCharges = calculateExtraRentalCharges(
+      selling,
+      item.rentalDays || STANDARD_RENTAL_DAYS
+    );
+    return acc + (baseRental + extraCharges) * item.quantity;
+  }, 0);
+
+  const depositTotal = cart.reduce((acc, item) => {
+    if (!item.isRental) return acc;
+    const selling = item.product.salePrice ?? item.product.price;
+    const deposit = item.securityDeposit ?? calculateSecurityDeposit(selling);
+    return acc + deposit * item.quantity;
+  }, 0);
+
+  const subtotal = buySubtotal + rentalSubtotal;
   const discountAmount = calculateDiscount(subtotal, activeCoupon);
   const freeShippingThreshold = 3000; // Free shipping above ₹3000
   const shippingFee = subtotal >= freeShippingThreshold || subtotal === 0 ? 0 : 250;
   const amountNeededForFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
-  const total = Math.max(0, subtotal - discountAmount + shippingFee);
+  const total = Math.max(0, subtotal - discountAmount + shippingFee + depositTotal);
   const totalItemCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
@@ -163,6 +250,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         activeCoupon,
         applyCoupon,
         removeCoupon,
+        buySubtotal,
+        rentalSubtotal,
+        depositTotal,
         subtotal,
         discountAmount,
         shippingFee,

@@ -47,11 +47,25 @@ export interface Product {
   metaDescription?: string;
 }
 
+export interface RentalDetails {
+  rentalStartDate: string; // YYYY-MM-DD (Day 1: Delivery)
+  rentalEndDate: string;   // YYYY-MM-DD (Last day of rental)
+  returnDate: string;      // YYYY-MM-DD (Expected pickup/return date)
+  rentalDays: number;      // Total days in window (standard 3 days)
+  securityDeposit: number; // Refundable security deposit per unit
+  extraDayCharges?: number; // Any extra charges beyond standard 3-day window
+}
+
 export interface CartItem {
   product: Product;
   quantity: number;
   isRental?: boolean;
   rentalDays?: number;
+  rentalStartDate?: string;
+  rentalEndDate?: string;
+  returnDate?: string;
+  securityDeposit?: number;
+  extraDayCharges?: number;
 }
 
 export interface Coupon {
