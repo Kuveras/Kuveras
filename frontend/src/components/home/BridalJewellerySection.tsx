@@ -1,8 +1,43 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, MessageCircle, Crown, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Sparkles, MessageCircle, Crown, ShieldCheck, Gem, Repeat, Award } from 'lucide-react';
 import { useProducts } from '../../context/ProductContext';
 import { ProductCard } from '../common/ProductCard';
+import { KuverasLogo } from '../common/KuverasLogo';
+
+const BRIDAL_GALLERY_ITEMS = [
+  {
+    title: 'Kundan & Polki',
+    subtitle: 'Bridal Necklace Sets',
+    image: '/images/05/IMG_2495-scaled.jpg',
+    alt: 'KUVERAS Traditional Kundan and Polki Bridal Necklace Set',
+  },
+  {
+    title: 'Temple & Heritage',
+    subtitle: 'Layered Haar Sets',
+    image: '/images/04/IMG_2268-scaled.jpg',
+    alt: 'KUVERAS Gold Temple Jewellery and Layered Haar Set',
+  },
+  {
+    title: 'Royal Chokers',
+    subtitle: 'Statement Collars',
+    image: '/images/05/IMG_2391-scaled-e1746798958973.jpg',
+    alt: 'KUVERAS Royal Bridal Choker Set',
+  },
+  {
+    title: 'Bridal Accents',
+    subtitle: 'Jhumkas & Tikka',
+    image: '/images/04/IMG_2272-scaled.jpg',
+    alt: 'KUVERAS Bridal Earrings and Traditional Accents',
+  },
+];
+
+const BRAND_HIGHLIGHTS = [
+  { icon: Gem, label: 'Premium Jewellery Designs' },
+  { icon: Crown, label: 'Bridal Styling Assistance' },
+  { icon: Repeat, label: 'Rent & Buy Options' },
+  { icon: Award, label: 'Curated Wedding Collections' },
+];
 
 export const BridalJewellerySection: React.FC = () => {
   const { products } = useProducts();
@@ -37,83 +72,199 @@ export const BridalJewellerySection: React.FC = () => {
 
         {/* Bridal Editorial Feature Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14 items-start">
-          {/* Left Column: Bridal Editorial Showcase + Concierge Banner */}
-          <div className="lg:col-span-5 w-full lg:sticky lg:top-24 bg-[#4A0606] border border-[#C89B3C]/60 shadow-2xl overflow-hidden flex flex-col">
-            {/* Editorial Bridal Showcase Image */}
-            <div className="relative h-60 sm:h-72 lg:h-[340px] w-full overflow-hidden border-b border-[#C89B3C]/40 group">
-              <img
-                src="/images/04/IMG_1897-scaled.jpg"
-                alt="Kuveras Royal Bridal Trousseau Collection"
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#4A0606] via-[#4A0606]/25 to-transparent" />
-              <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-[10px] font-sans font-semibold uppercase tracking-[0.25em] text-[#E7C982]">
-                  <Crown className="w-3.5 h-3.5 text-[#C89B3C]" />
-                  <span>The Royal Trousseau Edit</span>
-                </span>
-                <span className="text-[10px] font-serif italic text-[#F5EFE5]/90">
-                  Handcrafted Heritage
-                </span>
+          {/* Left Column: Bridal Concierge Card + KUVERAS Bridal Luxury Showcase */}
+          <div className="lg:col-span-5 w-full flex flex-col gap-6">
+            {/* Existing Bridal Concierge Card (unchanged) */}
+            <div className="w-full bg-[#4A0606] border border-[#C89B3C]/60 shadow-2xl overflow-hidden flex flex-col">
+              {/* Editorial Bridal Showcase Image */}
+              <div className="relative h-60 sm:h-72 lg:h-[340px] w-full overflow-hidden border-b border-[#C89B3C]/40 group">
+                <img
+                  src="/images/04/IMG_1897-scaled.jpg"
+                  alt="Kuveras Royal Bridal Trousseau Collection"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#4A0606] via-[#4A0606]/25 to-transparent" />
+                <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 text-[10px] font-sans font-semibold uppercase tracking-[0.25em] text-[#E7C982]">
+                    <Crown className="w-3.5 h-3.5 text-[#C89B3C]" />
+                    <span>The Royal Trousseau Edit</span>
+                  </span>
+                  <span className="text-[10px] font-serif italic text-[#F5EFE5]/90">
+                    Handcrafted Heritage
+                  </span>
+                </div>
+              </div>
+
+              {/* Bridal Concierge Content Panel */}
+              <div className="bg-gradient-to-br from-[#4A0606] via-[#6D0D0D] to-[#4A0606] text-white p-7 sm:p-8 flex flex-col justify-start relative overflow-hidden">
+                {/* Subtle luxury gold ambient sheen & inner hairline frame */}
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(231,201,130,0.14)_0%,transparent_60%)] pointer-events-none" />
+                <div className="absolute inset-2.5 border border-[#E7C982]/20 pointer-events-none" />
+
+                <div className="space-y-4 relative z-10">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#C89B3C] shrink-0" />
+                    <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-[0.28em] text-[#E7C982]">
+                      BRIDAL CONCIERGE SERVICE
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-2xl sm:text-[30px] text-[#FFFDF8] font-normal leading-[1.2] tracking-wide">
+                    Custom Bridal Matching &amp; Trousseau Consultation
+                  </h3>
+
+                  <div className="w-12 h-px bg-gradient-to-r from-[#C89B3C] to-transparent" />
+
+                  <p className="font-sans text-xs sm:text-[13.5px] text-[#F5EFE5]/90 leading-[1.7]">
+                    Connect with our senior bridal stylists on WhatsApp. Share your lehenga or saree photos for customized jewellery pairing, doorstep delivery scheduling across Delhi NCR, and insured pan-India rentals.
+                  </p>
+
+                  <div className="space-y-2.5 pt-4 border-t border-[#E7C982]/20 text-xs sm:text-[13px] text-[#F5EFE5]/95">
+                    <div className="flex items-center gap-2.5">
+                      <ShieldCheck className="w-4 h-4 text-[#C89B3C] shrink-0" />
+                      <span>100% Medical-grade UV-C Sanitized Sets</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <ShieldCheck className="w-4 h-4 text-[#C89B3C] shrink-0" />
+                      <span>3-Day Rental Window (Delivery, Event &amp; Pickup)</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <ShieldCheck className="w-4 h-4 text-[#C89B3C] shrink-0" />
+                      <span>100% Refundable Security Deposit</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-6 relative z-10 flex flex-col sm:flex-row items-stretch gap-3">
+                  <a
+                    href="https://wa.me/919910204680?text=Hi%20Kuveras!%20I%20would%20like%20to%20book%20a%20Bridal%20Jewellery%20Styling%20Consultation."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-[#25D366] hover:bg-[#1FB858] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md whitespace-nowrap sm:flex-[1.4]"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <span>WhatsApp Bridal Concierge</span>
+                  </a>
+                  <Link
+                    to="/shop?category=Bridal+%2F+Wedding"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-[#540808]/40 hover:bg-[#C89B3C]/15 border border-[#C89B3C]/80 hover:border-[#E7C982] text-[#FFFDF8] text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap sm:flex-1"
+                  >
+                    <span>View Bridal</span>
+                  </Link>
+                </div>
               </div>
             </div>
 
-            {/* Bridal Concierge Content Panel */}
-            <div className="bg-gradient-to-br from-[#4A0606] via-[#6D0D0D] to-[#4A0606] text-white p-7 sm:p-8 flex flex-col justify-start relative overflow-hidden">
-              {/* Subtle luxury gold ambient sheen & inner hairline frame */}
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(231,201,130,0.14)_0%,transparent_60%)] pointer-events-none" />
-              <div className="absolute inset-2.5 border border-[#E7C982]/20 pointer-events-none" />
+            {/* New: KUVERAS Premium Bridal Luxury Showcase */}
+            <div className="w-full bg-gradient-to-b from-[#3E0505] via-[#4A0606] to-[#2F0303] border border-[#C89B3C]/60 shadow-2xl overflow-hidden relative">
+              {/* Subtle traditional Indian motif background pattern */}
+              <div
+                className="absolute inset-0 opacity-[0.06] pointer-events-none"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(circle at 20% 20%, #E7C982 1px, transparent 1px), radial-gradient(circle at 80% 80%, #E7C982 1px, transparent 1px)',
+                  backgroundSize: '28px 28px',
+                }}
+              />
+              {/* Outer & inner gold hairline frames */}
+              <div className="absolute inset-2.5 border border-[#C89B3C]/30 pointer-events-none z-10" />
 
-              <div className="space-y-4 relative z-10">
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#C89B3C] shrink-0" />
-                  <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-[0.28em] text-[#E7C982]">
-                    BRIDAL CONCIERGE SERVICE
-                  </span>
+              {/* Decorative gold corner ornaments */}
+              <span className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-[#E7C982]/70 pointer-events-none z-10" />
+              <span className="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-[#E7C982]/70 pointer-events-none z-10" />
+              <span className="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-[#E7C982]/70 pointer-events-none z-10" />
+              <span className="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-[#E7C982]/70 pointer-events-none z-10" />
+
+              {/* 1. Brand Identity Header */}
+              <div className="relative z-10 px-6 pt-8 pb-6 text-center bg-gradient-to-b from-[#FFFDF8] via-[#F5EFE5] to-[#EFE6D8] border-b border-[#C89B3C]/50">
+                <div className="flex items-center justify-center gap-3 mb-3">
+                  <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#C89B3C]" />
+                  <span className="w-1.5 h-1.5 rotate-45 bg-[#C89B3C]" />
+                  <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#C89B3C]" />
                 </div>
 
-                <h3 className="font-serif text-2xl sm:text-[30px] text-[#FFFDF8] font-normal leading-[1.2] tracking-wide">
-                  Custom Bridal Matching &amp; Trousseau Consultation
-                </h3>
+                <KuverasLogo className="w-32 sm:w-36 mx-auto drop-shadow-[0_2px_8px_rgba(200,155,60,0.3)]" />
 
-                <div className="w-12 h-px bg-gradient-to-r from-[#C89B3C] to-transparent" />
-
-                <p className="font-sans text-xs sm:text-[13.5px] text-[#F5EFE5]/90 leading-[1.7]">
-                  Connect with our senior bridal stylists on WhatsApp. Share your lehenga or saree photos for customized jewellery pairing, doorstep delivery scheduling across Delhi NCR, and insured pan-India rentals.
+                <p className="mt-2.5 font-serif italic text-sm sm:text-base text-[#7A1010] tracking-wide">
+                  Crafted for Eternal Elegance
                 </p>
-
-                <div className="space-y-2.5 pt-4 border-t border-[#E7C982]/20 text-xs sm:text-[13px] text-[#F5EFE5]/95">
-                  <div className="flex items-center gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-[#C89B3C] shrink-0" />
-                    <span>100% Medical-grade UV-C Sanitized Sets</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-[#C89B3C] shrink-0" />
-                    <span>3-Day Rental Window (Delivery, Event &amp; Pickup)</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-[#C89B3C] shrink-0" />
-                    <span>100% Refundable Security Deposit</span>
-                  </div>
-                </div>
               </div>
 
-              <div className="pt-6 relative z-10 flex flex-col sm:flex-row items-stretch gap-3">
-                <a
-                  href="https://wa.me/919910204680?text=Hi%20Kuveras!%20I%20would%20like%20to%20book%20a%20Bridal%20Jewellery%20Styling%20Consultation."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-[#25D366] hover:bg-[#1FB858] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md whitespace-nowrap sm:flex-[1.4]"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>WhatsApp Bridal Concierge</span>
-                </a>
-                <Link
-                  to="/shop?category=Bridal+%2F+Wedding"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-[#540808]/40 hover:bg-[#C89B3C]/15 border border-[#C89B3C]/80 hover:border-[#E7C982] text-[#FFFDF8] text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap sm:flex-1"
-                >
-                  <span>View Bridal</span>
-                </Link>
+              {/* 2. Hero Jewellery Editorial Frame */}
+              <div className="relative z-10 p-5 sm:p-6 space-y-5">
+                <div className="relative h-56 sm:h-64 w-full overflow-hidden border border-[#C89B3C]/60 shadow-lg group">
+                  <img
+                    src="/images/05/IMG_2488-scaled-e1746534355806.jpg"
+                    alt="The Royal Bridal Collection by KUVERAS"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2B0303] via-[#2B0303]/30 to-transparent" />
+                  <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#2B0303]/80 border border-[#E7C982]/40 backdrop-blur-xs">
+                    <span className="text-[9px] font-sans font-bold uppercase tracking-[0.25em] text-[#E7C982]">
+                      Heritage Edition
+                    </span>
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 text-left">
+                    <h3 className="font-serif text-xl sm:text-2xl text-[#FFFDF8] font-normal leading-snug">
+                      The Royal Bridal Collection
+                    </h3>
+                    <p className="mt-1 font-sans text-xs text-[#F5EFE5]/90 leading-relaxed">
+                      Celebrate your forever with timeless Indian craftsmanship.
+                    </p>
+                  </div>
+                </div>
+
+                {/* 3. Curated Bridal Craftsmanship Visual Grid */}
+                <div className="grid grid-cols-2 gap-3">
+                  {BRIDAL_GALLERY_ITEMS.map((item) => (
+                    <div
+                      key={item.title}
+                      className="relative h-28 sm:h-32 overflow-hidden border border-[#C89B3C]/40 bg-[#2F0303] group"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#240202]/90 via-[#240202]/20 to-transparent" />
+                      <div className="absolute bottom-2 left-2.5 right-2.5">
+                        <p className="font-serif text-xs sm:text-[13px] text-[#FFFDF8] leading-tight">
+                          {item.title}
+                        </p>
+                        <p className="font-sans text-[10px] text-[#E7C982] tracking-wide">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* 4. Trust & Brand Highlights */}
+                <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#E7C982]/20">
+                  {BRAND_HIGHLIGHTS.map(({ icon: Icon, label }) => (
+                    <div
+                      key={label}
+                      className="flex items-center gap-2 px-3 py-2.5 bg-[#2B0303]/60 border border-[#C89B3C]/25 text-[#F5EFE5]"
+                    >
+                      <Icon className="w-3.5 h-3.5 text-[#E7C982] shrink-0" />
+                      <span className="font-sans text-[11px] leading-tight text-[#F5EFE5]/95">
+                        {label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* 5. Premium CTA */}
+                <div className="pt-1 pb-1">
+                  <Link
+                    to="/shop?category=Bridal+%2F+Wedding"
+                    className="w-full inline-flex items-center justify-center gap-2.5 min-h-[46px] px-6 py-3 bg-gradient-to-r from-[#C89B3C] via-[#DFB75B] to-[#C89B3C] hover:from-[#DFB75B] hover:to-[#E7C982] text-[#2B0303] text-xs font-bold uppercase tracking-[0.22em] transition-all duration-300 shadow-lg"
+                  >
+                    <span>EXPLORE THE COLLECTION</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
