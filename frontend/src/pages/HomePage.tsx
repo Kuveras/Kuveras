@@ -1,4 +1,5 @@
 import React from 'react';
+import { SeoHead } from '../components/common/SeoHead';
 import { HeroSection } from '../components/home/HeroSection';
 import { LatestProductsTabs } from '../components/home/LatestProductsTabs';
 import { BridalJewellerySection } from '../components/home/BridalJewellerySection';
@@ -15,8 +16,33 @@ import { InstagramSection } from '../components/home/InstagramSection';
 import { BrandStorySection } from '../components/home/BrandStorySection';
 
 export const HomePage: React.FC = () => {
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://kuverasshop.com';
   return (
     <div className="animate-fade-in bg-[#FFFDF8]">
+      <SeoHead
+        title="Kuveras | Premium Luxury Indian & Ethnic Jewellery Boutique"
+        description="Discover Kuveras - Where heritage becomes eternal elegance. Buy or rent handcrafted Kundan, Rajwadi, Temple, Cubic Zirconia & Ethnic Bridal Jewellery Sets online."
+        canonicalPath="/"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'JewelryStore',
+            name: 'Kuveras',
+            description: 'Handcrafted Kundan, Rajwadi, Temple, Cubic Zirconia & Bridal Jewellery Sets to buy or rent across Delhi NCR & Pan-India.',
+            url: origin,
+            logo: `${origin}/kuveras-logo.png`,
+            telephone: '+91-88104-61628',
+            priceRange: '₹₹',
+            areaServed: 'IN',
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'Kuveras',
+            url: origin,
+          },
+        ]}
+      />
       {/* 1. Full-Width Editorial Hero Section with Rent & Buy spotlights */}
       <HeroSection />
 

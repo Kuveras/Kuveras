@@ -6,6 +6,7 @@ import { SafeImage } from '../components/common/SafeImage';
 import { ProductLightboxModal } from '../components/modals/ProductLightboxModal';
 import { Accordion } from '../components/common/Accordion';
 import { StarRating } from '../components/common/StarRating';
+import { SeoHead } from '../components/common/SeoHead';
 import {
   formatINR,
   generateWhatsAppLink,
@@ -338,8 +339,70 @@ export const ProductDetailPage: React.FC = () => {
     },
   ];
 
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://kuverasshop.com';
+  const productUrl = `${origin}/product/${product.slug}`;
+  const productImages = (product.images || []).map((img) =>
+    img.startsWith('http') ? img : `${origin}${img.startsWith('/') ? img : `/${img}`}`
+  );
+  const seoTitle = product.seoTitle || `${product.name} | Kuveras Fine Jewellery`;
+  const seoDescription = product.metaDescription || product.shortDescription || product.description;
+
+  const productSchema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    image: productImages,
+    description: product.description || product.shortDescription,
+    sku: product.sku || product.id,
+    category: product.category,
+    brand: {
+      '@type': 'Brand',
+      name: 'Kuveras',
+    },
+    offers: {
+      '@type': 'Offer',
+      url: productUrl,
+      priceCurrency: 'INR',
+      price: product.salePrice,
+      availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      itemCondition: 'https://schema.org/NewCondition',
+    },
+  };
+
+  if (product.reviewCount > 0) {
+    productSchema.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: Number(product.rating.toFixed(1)),
+      reviewCount: product.reviewCount,
+    };
+  }
+
+  const breadcrumbSchema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Shop', item: `${origin}/shop` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: product.category,
+        item: `${origin}/shop?category=${encodeURIComponent(product.category)}`,
+      },
+      { '@type': 'ListItem', position: 4, name: product.name, item: productUrl },
+    ],
+  };
+
   return (
     <div className="py-8 bg-[#FFFDF8] min-h-screen animate-fade-in text-[#171512]">
+      <SeoHead
+        title={seoTitle}
+        description={seoDescription}
+        canonicalPath={`/product/${product.slug}`}
+        ogType="product"
+        ogImage={product.images?.[0]}
+        jsonLd={[productSchema, breadcrumbSchema]}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Breadcrumbs */}

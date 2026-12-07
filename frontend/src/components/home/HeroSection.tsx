@@ -16,59 +16,59 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: 'smrutiya-kundan-haar',
-    eyebrow: 'THE BRIDAL EDIT',
-    headline: 'A legacy, made yours.',
-    tagline: 'Discover the beauty of Kuveras Kundan',
-    productName: 'Smrutiya Kundan Haar',
-    image: '/banners/banner-1-smrutiya-kundan.jpg',
-    link: '/product/smrutiya-kundan-haar',
-    alt: 'KUVERAS The Bridal Edit - Smrutiya Kundan Haar - A legacy, made yours.',
-    themeColor: '#200204',
+    id: 'bridal-heirlooms',
+    eyebrow: 'RENT OR OWN',
+    headline: 'Bridal Heirlooms',
+    tagline: 'Rent from 30% of the selling price',
+    productName: 'Bridal Heirlooms Collection',
+    image: '/banners/Kuveras-New-1-Bridal-Heirlooms-button-1920x1080.png',
+    link: '/shop?category=Bridal%20%2F%20Wedding',
+    alt: 'KUVERAS Bridal Heirlooms — Rent or Own from 30% of the selling price',
+    themeColor: '#26090B',
   },
   {
-    id: 'amritavasini',
-    eyebrow: 'THE SIGNATURE SELECTION',
-    headline: 'Heritage, in every layer.',
-    tagline: 'Meet Amritavasini. Cascading gold tones and rich detail',
-    productName: 'Amritavasini',
-    image: '/banners/banner-2-amritavasini.jpg',
-    link: '/product/amritavasini',
-    alt: 'KUVERAS The Signature Selection - Amritavasini Kundan Necklace - Heritage in every layer.',
-    themeColor: '#172818',
+    id: 'royal-kundan',
+    eyebrow: 'THE WEDDING COLLECTION',
+    headline: 'Royal Kundan',
+    tagline: 'Handcrafted sets for your grandest day',
+    productName: 'Royal Kundan Collection',
+    image: '/banners/Kuveras-New-2-Royal-Kundan-button-1920x1080.png',
+    link: '/shop?category=Kundan',
+    alt: 'KUVERAS Royal Kundan — The Wedding Collection, Rent or Own',
+    themeColor: '#0B1A12',
   },
   {
-    id: 'nilaya-chandrika',
-    eyebrow: "AFTER DARK' IN KUVERAS",
-    headline: 'Own the evening.',
-    tagline: 'An expressive silhouette. Make an entrance in Nilaya Chandrika',
-    productName: 'Nilaya Chandrika Set',
-    image: '/banners/banner-3-nilaya-chandrika.jpg',
-    link: '/product/nilaya-chandrika-set',
-    alt: 'KUVERAS After Dark in Kuveras - Nilaya Chandrika Cubic Zirconia Set - Own the evening.',
-    themeColor: '#050505',
+    id: 'festive-glow',
+    eyebrow: 'RENT ROYAL JEWELLERY',
+    headline: 'Festive Glow',
+    tagline: 'Free doorstep delivery across Delhi NCR & Pan-India',
+    productName: 'Festive Jewellery Collection',
+    image: '/banners/Kuveras-New-3-Festive-Glow-button-1920x1080.png',
+    link: '/shop?occasion=Festive',
+    alt: 'KUVERAS Festive Glow — Rent Royal Jewellery with Free Doorstep Delivery',
+    themeColor: '#120B07',
   },
   {
-    id: 'charulata-crimson',
-    eyebrow: 'FOR SOMEONE UNFORGETTABLE',
-    headline: 'Some gifts say everything.',
-    tagline: 'A little colour. A beautiful memory. Give her Charulata Crimson',
-    productName: 'Charulata Crimson Necklace',
-    image: '/banners/banner-4-charulata-crimson.jpg',
-    link: '/product/charulata-crimson-necklace',
-    alt: 'KUVERAS The Gifting Edit - Charulata Crimson Necklace - Some gifts say everything.',
-    themeColor: '#14020E',
+    id: 'buy-vs-rent-ishvika',
+    eyebrow: 'BUY OR RENT',
+    headline: 'Wear the royal look for far less.',
+    tagline: 'Ishvika Chandrakanta Set · Cubic Zirconia',
+    productName: 'Ishvika Chandrakanta Set',
+    image: '/banners/Kuveras-Rent-Creative-2-Buy-vs-Rent-1920x1080.png',
+    link: '/product/ishvika-chandrakanta-set',
+    alt: 'KUVERAS Buy or Rent — Ishvika Chandrakanta Set at 30% Rental Price',
+    themeColor: '#33090E',
   },
   {
-    id: 'keyura-mint',
-    eyebrow: 'A KUVERAS BESTSELLER',
-    headline: 'Your next signature.',
-    tagline: 'Meet Keyura Mint. Refined sparkle, fresh colour and considered detail',
-    productName: 'Keyura Mint Necklace',
-    image: '/banners/banner-5-keyura-mint.jpg',
-    link: '/product/keyura-mint-necklace',
-    alt: 'KUVERAS Bestseller - Keyura Mint Cubic Zirconia Necklace - Your next signature.',
-    themeColor: '#021011',
+    id: 'rental-benefits',
+    eyebrow: 'JEWELLERY RENTAL',
+    headline: 'Rent royal jewellery.',
+    tagline: '30% of selling price · Free doorstep delivery · UV-C sanitized',
+    productName: 'Rental Guide & Benefits',
+    image: '/banners/Kuveras-Rent-Creative-3-Benefits-1920x1080_1.png',
+    link: '/rent-info',
+    alt: 'KUVERAS Jewellery Rental — 30% of Selling Price, Free Doorstep Delivery & UV-C Sanitized',
+    themeColor: '#13331F',
   },
 ];
 
@@ -129,11 +129,11 @@ export const HeroSection: React.FC = () => {
         }}
       />
 
-      {/* ─── Carousel Stage (Constrained to max width with exact 1024:506 banner aspect ratio) ─── */}
+      {/* ─── Carousel Stage (Constrained to max width with exact 1920:1080 banner aspect ratio) ─── */}
       <div className="relative max-w-[1520px] mx-auto w-full">
         <div
           className="relative w-full overflow-hidden"
-          style={{ aspectRatio: '1024 / 506' }}
+          style={{ aspectRatio: '16 / 9' }}
         >
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === currentIndex;
@@ -154,12 +154,12 @@ export const HeroSection: React.FC = () => {
                   <img
                     src={slide.image}
                     alt={slide.alt}
-                    width={1024}
-                    height={506}
+                    width={1920}
+                    height={1080}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                     fetchPriority={idx === 0 ? 'high' : 'auto'}
                     decoding="async"
-                    className="w-full h-full object-cover sm:object-contain object-center block group-hover:scale-[1.008] transition-transform duration-700 ease-out"
+                    className="w-full h-full object-contain object-center block group-hover:scale-[1.008] transition-transform duration-700 ease-out"
                   />
                   {/* Subtle luxury edge vignette */}
                   <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-white/10" />

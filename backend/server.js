@@ -9,6 +9,7 @@ import productRoutes from './routes/productRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import sheetRoutes from './routes/sheetRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
+import { getSiteOrigin, renderRobotsTxt, renderSitemapXml, renderSeoHtml } from './services/seoService.js';
 
 dotenv.config();
 
@@ -45,7 +46,15 @@ const parentDistPath = path.join(__dirname, '../frontend/dist');
 const distPath = fs.existsSync(parentDistPath) ? parentDistPath : localDistPath;
 
 console.log(`📁 Serving static assets from: ${distPath}`);
-app.use(express.static(distPath));
+app.use(express.static(distPath, { index: false }));
+
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send(renderRobotsTxt(getSiteOrigin(req)));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml').send(renderSitemapXml(getSiteOrigin(req)));
+});
 
 app.get('*', (req, res, next) => {
   if (req.originalUrl.startsWith('/api')) {
@@ -53,7 +62,9 @@ app.get('*', (req, res, next) => {
   }
   const indexPath = path.join(distPath, 'index.html');
   if (fs.existsSync(indexPath)) {
-    res.sendFile(indexPath);
+    const templateHtml = fs.readFileSync(indexPath, 'utf8');
+    const renderedHtml = renderSeoHtml(req, templateHtml);
+    res.type('text/html').send(renderedHtml);
   } else {
     res.status(200).send('Kuveras Fine Jewellery MERN Backend is active.');
   }

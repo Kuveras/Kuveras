@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useProducts } from '../context/ProductContext';
 import { ProductCard } from '../components/common/ProductCard';
+import { SeoHead } from '../components/common/SeoHead';
 import { SlidersHorizontal, ChevronRight, X, RotateCcw } from 'lucide-react';
 
 export const ShopPage: React.FC = () => {
@@ -119,8 +120,44 @@ export const ShopPage: React.FC = () => {
     setSortBy('featured');
   };
 
+  const seoTitle =
+    selectedCategory !== 'All'
+      ? `${selectedCategory} Jewellery | Buy & Rent | Kuveras`
+      : 'Shop Fine Indian Jewellery | Buy & Rent | Kuveras';
+  const seoDescription =
+    selectedCategory !== 'All'
+      ? `Explore handcrafted ${selectedCategory} jewellery sets at Kuveras. Available to buy or rent at 30% of selling price with doorstep delivery.`
+      : 'Explore Kuveras fine Indian jewellery collection. Shop or rent Kundan, Cubic Zirconia, Rajwadi, Temple, Choker, and Bridal jewellery sets online.';
+  const canonicalPath =
+    selectedCategory !== 'All'
+      ? `/shop?category=${encodeURIComponent(selectedCategory)}`
+      : '/shop';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://kuverasshop.com';
+
   return (
     <div className="py-8 bg-[#FAF8F5] min-h-screen">
+      <SeoHead
+        title={seoTitle}
+        description={seoDescription}
+        canonicalPath={canonicalPath}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: seoTitle,
+          description: seoDescription,
+          url: `${origin}${canonicalPath}`,
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: filteredProducts.length,
+            itemListElement: filteredProducts.slice(0, 24).map((p, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              url: `${origin}/product/${p.slug}`,
+              name: p.name,
+            })),
+          },
+        }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <div className="flex items-center gap-2 text-xs text-[#7A736E] mb-6">

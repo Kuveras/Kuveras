@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -12,7 +12,6 @@ import { MobileMenu } from './components/layout/MobileMenu';
 import { Footer } from './components/layout/Footer';
 import { FloatingWhatsApp } from './components/common/FloatingWhatsApp';
 import { Toast } from './components/common/Toast';
-import { LoadingScreen } from './components/common/LoadingScreen';
 
 // Modals
 import { CartDrawer } from './components/modals/CartDrawer';
@@ -45,19 +44,6 @@ const ScrollToTop: React.FC = () => {
 };
 
 export const AppContent: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 900);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (isLoading) {
-    return <LoadingScreen />;
-  }
-
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#171512] font-sans antialiased">
       <ScrollToTop />

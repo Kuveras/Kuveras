@@ -22,6 +22,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { KuverasLogo } from '../components/common/KuverasLogo';
+import { SeoHead } from '../components/common/SeoHead';
 
 /* ─────────────── Helpers ─────────────── */
 const formatINR = (n: number) =>
@@ -127,6 +128,11 @@ export const RentInfoPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FFFDF8] text-[#171512] animate-fade-in">
+      <SeoHead
+        title="Jewellery Rental Guide & Pricing | 30% of Selling Price | Kuveras"
+        description="Rent royal Kundan, Rajwadi, and Bridal jewellery sets at 30% of selling price with doorstep delivery across Delhi NCR & Pan-India and 100% refundable security deposit."
+        canonicalPath="/rent-info"
+      />
 
       {/* ══════════════════════════════════
           HERO BANNER - Sophisticated Deep Maroon & Gold
@@ -167,14 +173,23 @@ export const RentInfoPage: React.FC = () => {
                 {RENTAL_RATE_PCT}% OF SELLING PRICE
               </span>
               <div className="text-left">
-                <p className="text-[#E7C982] text-xs mb-0.5">Rental Formula: 30% of Bold Selling Price</p>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-3xl font-bold text-[#E7C982]">{formatINR(EXAMPLE_RENTAL_PRICE)}</span>
-                  <span className="text-white/60 text-xs line-through font-sans">
-                    MRP {formatINR(EXAMPLE_ORIGINAL_PRICE)}
+                <p className="text-[#E7C982] text-xs mb-0.5 font-medium">Rental Formula: 30% of Selling Price</p>
+                <p className="text-white/80 text-[11px] mb-1 font-sans">
+                  Sample Product:{' '}
+                  <Link to="/product/meharika-tara-set" className="underline decoration-[#C89B3C]/60 hover:text-[#E7C982] transition-colors">
+                    Meharika Tara Set
+                  </Link>
+                </p>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-serif text-2xl sm:text-3xl font-bold text-[#E7C982]">
+                    {formatINR(EXAMPLE_RENTAL_PRICE)}{' '}
+                    <span className="text-xs font-sans font-semibold uppercase tracking-wider text-[#E7C982]/90">Rental Price</span>
+                  </span>
+                  <span className="text-white/60 text-xs font-sans">
+                    MRP: <span className="line-through">{formatINR(EXAMPLE_ORIGINAL_PRICE)}</span>
                   </span>
                   <span className="text-white/90 text-xs font-sans font-medium">
-                    (Selling {formatINR(EXAMPLE_SELLING_PRICE)})
+                    Selling Price: {formatINR(EXAMPLE_SELLING_PRICE)}
                   </span>
                 </div>
               </div>
@@ -310,9 +325,9 @@ export const RentInfoPage: React.FC = () => {
           <div className="flex items-center gap-3 bg-[#7A1010] text-white px-4 py-3 mb-5 shadow-xs">
             <BadgePercent className="w-5 h-5 text-[#E7C982] shrink-0" />
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#E7C982]">Rental Rule: Exactly 30% of Bold Selling Price</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#E7C982]">Rental Formula: 30% of Selling Price</p>
               <p className="text-[11px] text-white/90 mt-0.5 font-sans">
-                Formula: <strong>Rental Price = Bold Selling Price × 0.30</strong>. Preserves existing catalogue pricing rules.
+                Formula: <strong>Rental Price = Selling Price × 0.30</strong>. Preserves existing catalogue pricing rules.
               </p>
             </div>
           </div>
@@ -329,7 +344,12 @@ export const RentInfoPage: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-[#EDE3D4]">
                 <tr className="bg-[#FAF7F0]">
-                  <td className="px-4 py-3 font-medium text-[#171512]">Jewellery Rental (3-Day Window)</td>
+                  <td className="px-4 py-3 font-medium text-[#171512]">
+                    Jewellery Rental (3-Day Window)
+                    <span className="block text-[11px] text-[#6F675E] font-normal">
+                      Sample Product: Meharika Tara Set (MRP {formatINR(EXAMPLE_ORIGINAL_PRICE)})
+                    </span>
+                  </td>
                   <td className="px-4 py-3 text-right text-[#171512] font-semibold">{formatINR(EXAMPLE_SELLING_PRICE)}</td>
                   <td className="px-4 py-3 text-right text-[#0B5D3B] font-bold">30% OF SELLING</td>
                   <td className="px-4 py-3 text-right font-bold text-[#7A1010] text-base">{formatINR(EXAMPLE_RENTAL_PRICE)}</td>

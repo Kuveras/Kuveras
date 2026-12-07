@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { ChevronDown, MessageCircle, HelpCircle, Search, ShieldCheck, Sparkles, Phone } from 'lucide-react';
+import { SeoHead } from '../components/common/SeoHead';
 
 interface FaqItem {
   id: string;
@@ -105,6 +106,23 @@ export const FaqPage: React.FC = () => {
 
   return (
     <div className="py-14 sm:py-20 bg-[#FFFDF8] min-h-screen animate-fade-in">
+      <SeoHead
+        title="Frequently Asked Questions | Kuveras Fine Jewellery"
+        description="Answers to common questions about Kuveras jewellery rental, purchase, doorstep delivery, UV-C sanitization, and refundable security deposits."
+        canonicalPath="/faqs"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: ALL_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}

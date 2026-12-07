@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, ArrowRight, ShieldCheck, Heart, Award, Gem } from 'lucide-react';
 import { SafeImage } from '../components/common/SafeImage';
+import { SeoHead } from '../components/common/SeoHead';
 
 export const AboutPage: React.FC = () => {
   const categories = [
@@ -45,6 +46,11 @@ export const AboutPage: React.FC = () => {
 
   return (
     <div className="py-12 sm:py-20 bg-[#FFFDF8] min-h-screen animate-fade-in">
+      <SeoHead
+        title="About Kuveras | Heritage & Craftsmanship"
+        description="Discover the story of Kuveras — handcrafted Kundan, Rajwadi, Temple, and Bridal jewellery celebrating Indian heritage and modern elegance."
+        canonicalPath="/about"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Banner Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16 sm:mb-20">
