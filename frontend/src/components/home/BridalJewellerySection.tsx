@@ -77,19 +77,19 @@ export const BridalJewellerySection: React.FC = () => {
             {/* Existing Bridal Concierge Card (unchanged) */}
             <div className="w-full bg-[#4A0606] border border-[#C89B3C]/60 shadow-2xl overflow-hidden flex flex-col">
               {/* Editorial Bridal Showcase Image */}
-              <div className="relative h-60 sm:h-72 lg:h-[340px] w-full overflow-hidden border-b border-[#C89B3C]/40 group">
+              <div className="relative aspect-[710/460] w-full overflow-hidden border-b border-[#C89B3C]/40 group">
                 <img
-                  src="/images/04/IMG_1897-scaled.jpg"
+                  src="/images/bridal/royal-trousseau-bridal.jpg"
                   alt="Kuveras Royal Bridal Trousseau Collection"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#4A0606] via-[#4A0606]/25 to-transparent" />
-                <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between">
+                <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-[10px] font-sans font-semibold uppercase tracking-[0.25em] text-[#E7C982]">
-                    <Crown className="w-3.5 h-3.5 text-[#C89B3C]" />
-                    <span>The Royal Trousseau Edit</span>
+                    <Crown className="w-3.5 h-3.5 text-[#C89B3C] shrink-0" />
+                    <span>THE ROYAL TROUSSEAU EDIT</span>
                   </span>
-                  <span className="text-[10px] font-serif italic text-[#F5EFE5]/90">
+                  <span className="text-[10px] sm:text-xs font-serif italic text-[#F5EFE5]/90">
                     Handcrafted Heritage
                   </span>
                 </div>

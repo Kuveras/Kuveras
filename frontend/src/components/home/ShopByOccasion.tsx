@@ -17,48 +17,48 @@ const OCCASIONS: Occasion[] = [
     name: 'Party Nights',
     subtitle: 'Minimal Solitaires & Fine Chains',
     href: '/shop?occasion=Daily+Wear',
-    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
-    alt: 'Kuveras Office Wear Jewellery Collection',
+    image: '/images/occasions/Kuveras-PartyNights-Catalog-478x637-1x-native.jpg',
+    alt: 'Kuveras Party Nights Jewellery Collection',
   },
   {
     id: 'daily-wear',
     name: 'Weddings',
     subtitle: 'Lightweight Kundan & Everyday Pearl Accents',
     href: '/shop?occasion=Daily+Wear',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
-    alt: 'Kuveras Daily Wear Jewellery Collection',
+    image: '/images/occasions/Kuveras-Weddings-Catalog-1080x1440.jpg',
+    alt: 'Kuveras Weddings Jewellery Collection',
   },
   {
     id: 'party-wear',
     name: 'Bridals',
     subtitle: 'Shimmering CZ Diamonds & Statement Chokers',
     href: '/shop?occasion=Party+Wear',
-    image: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80',
-    alt: 'Kuveras Party Wear Jewellery Collection',
+    image: '/images/occasions/Kuveras-Bridals-Catalog-1440x1920.jpg',
+    alt: 'Kuveras Bridals Jewellery Collection',
   },
   {
     id: 'date-night',
     name: 'Occasional',
     subtitle: 'Romantic Ruby Lotus & Pastel Crystals',
     href: '/shop?occasion=Date+Night',
-    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
-    alt: 'Kuveras Date Night Jewellery Collection',
+    image: '/images/occasions/Kuveras-Occasional-Catalog-478x637-1x-native.jpg',
+    alt: 'Kuveras Occasional Jewellery Collection',
   },
   {
     id: 'wedding',
     name: 'Festives',
     subtitle: 'Royal Rajasthani Kundan & Heritage Polki Sets',
     href: '/shop?category=Bridal+%2F+Wedding',
-    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80',
-    alt: 'Kuveras Bridal & Wedding Jewellery Collection',
+    image: '/images/occasions/Kuveras-Festive-Catalog-478x637-1x-native.jpg',
+    alt: 'Kuveras Festives Jewellery Collection',
   },
   {
     id: 'day-out',
     name: 'Cultural & Traditionals',
     subtitle: 'Fresh Mint & Champagne Pearl Drops',
     href: '/shop?occasion=Day+Out',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
-    alt: 'Kuveras Day Out Jewellery Collection',
+    image: '/images/occasions/Kuveras-CulturalTraditional-Catalog-478x637-1x-native.jpg',
+    alt: 'Kuveras Cultural & Traditionals Jewellery Collection',
   },
 ];
 
@@ -66,11 +66,21 @@ export const ShopByOccasion: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [windowWidth, setWindowWidth] = useState<number>(
+    typeof window !== 'undefined' ? window.innerWidth : 1280
+  );
 
   const touchStartXRef = useRef<number | null>(null);
   const touchEndXRef = useRef<number | null>(null);
   const isSwipingRef = useRef(false);
   const navigate = useNavigate();
+
+  // Track viewport width for responsive 3D carousel offsets
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Check prefers-reduced-motion
   useEffect(() => {
@@ -172,62 +182,46 @@ export const ShopByOccasion: React.FC = () => {
     if (diff > total / 2) diff -= total;
     if (diff < -total / 2) diff += total;
 
-    // Responsive scaling offsets
-    const isMobile = window.innerWidth < 768;
+    const isMobile = windowWidth < 640;
+    const isTablet = windowWidth >= 640 && windowWidth < 1024;
 
     if (diff === 0) {
-      // CENTER CARD (Front facing)
+      // CENTER CARD (Front facing, 466x620 on desktop)
       return {
         transform: 'translateX(0px) translateZ(0px) rotateY(0deg) scale(1)',
         opacity: 1,
         zIndex: 30,
         pointerEvents: 'auto' as const,
       };
-    } else if (diff === 1) {
-      // ONE RIGHT
-      const translateX = isMobile ? '120px' : '230px';
-      const rotateY = isMobile ? '-14deg' : '-22deg';
+    } else if (diff === 1 || diff === -1) {
+      // ADJACENT SIDE CARDS (~533px high on desktop, partially visible on both sides)
+      const sign = diff > 0 ? 1 : -1;
+      const translateX = isMobile ? 105 * sign : isTablet ? 195 * sign : 275 * sign;
+      const rotateY = isMobile ? -12 * sign : isTablet ? -16 * sign : -16 * sign;
+      const scale = isMobile ? 0.84 : 0.86;
       return {
-        transform: `translateX(${translateX}) translateZ(-80px) rotateY(${rotateY}) scale(0.91)`,
-        opacity: 0.88,
+        transform: `translateX(${translateX}px) translateZ(-70px) rotateY(${rotateY}deg) scale(${scale})`,
+        opacity: isMobile ? 0.65 : 0.9,
         zIndex: 20,
         pointerEvents: 'auto' as const,
       };
-    } else if (diff === -1) {
-      // ONE LEFT
-      const translateX = isMobile ? '-120px' : '-230px';
-      const rotateY = isMobile ? '14deg' : '22deg';
+    } else if (diff === 2 || diff === -2) {
+      // OUTER OVERLAPPING CARDS
+      const sign = diff > 0 ? 1 : -1;
+      const translateX = isMobile ? 185 * sign : isTablet ? 330 * sign : 475 * sign;
+      const rotateY = isMobile ? -22 * sign : -26 * sign;
+      const scale = isMobile ? 0.72 : 0.74;
       return {
-        transform: `translateX(${translateX}) translateZ(-80px) rotateY(${rotateY}) scale(0.91)`,
-        opacity: 0.88,
-        zIndex: 20,
-        pointerEvents: 'auto' as const,
-      };
-    } else if (diff === 2) {
-      // TWO RIGHT
-      const translateX = isMobile ? '200px' : '410px';
-      const rotateY = isMobile ? '-25deg' : '-35deg';
-      return {
-        transform: `translateX(${translateX}) translateZ(-160px) rotateY(${rotateY}) scale(0.82)`,
-        opacity: 0.48,
+        transform: `translateX(${translateX}px) translateZ(-150px) rotateY(${rotateY}deg) scale(${scale})`,
+        opacity: isMobile ? 0 : 0.55,
         zIndex: 10,
-        pointerEvents: 'auto' as const,
-      };
-    } else if (diff === -2) {
-      // TWO LEFT
-      const translateX = isMobile ? '-200px' : '-410px';
-      const rotateY = isMobile ? '25deg' : '35deg';
-      return {
-        transform: `translateX(${translateX}) translateZ(-160px) rotateY(${rotateY}) scale(0.82)`,
-        opacity: 0.48,
-        zIndex: 10,
-        pointerEvents: 'auto' as const,
+        pointerEvents: isMobile ? ('none' as const) : ('auto' as const),
       };
     } else {
       // HIDDEN BEYOND RANGE
-      const direction = diff > 0 ? '550px' : '-550px';
+      const direction = diff > 0 ? '560px' : '-560px';
       return {
-        transform: `translateX(${direction}) translateZ(-250px) rotateY(0deg) scale(0.7)`,
+        transform: `translateX(${direction}) translateZ(-240px) rotateY(0deg) scale(0.68)`,
         opacity: 0,
         zIndex: 0,
         pointerEvents: 'none' as const,
@@ -258,21 +252,26 @@ export const ShopByOccasion: React.FC = () => {
           </p>
         </div>
 
-        {/* 3D Tilted Arc Carousel Container */}
-        <div className="relative w-full h-[460px] sm:h-[540px] md:h-[580px] flex items-center justify-center perspective-[1200px] my-4">
-          
+        {/* 3D Overlapping Arc Carousel Container */}
+        <div
+          style={{ perspective: '1200px' }}
+          className="relative w-full h-[410px] sm:h-[510px] md:h-[570px] lg:h-[650px] flex items-center justify-center my-4"
+        >
           {/* Previous Arrow Button */}
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous occasion"
-            className="absolute left-2 sm:left-6 lg:left-12 z-40 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#FFFFFF] border border-[#E5E1DC] shadow-md hover:shadow-luxury-sm text-[#2B2723] hover:text-[#C89B3C] hover:border-[#C89B3C] flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
+            className="absolute left-1 sm:left-4 lg:left-8 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FFFFFF]/95 border border-[#E5E1DC] shadow-md hover:shadow-luxury-sm text-[#2B2723] hover:text-[#C89B3C] hover:border-[#C89B3C] flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
-          {/* 3D Cards Stage */}
-          <div className="relative w-full max-w-[340px] sm:max-w-[360px] md:max-w-[400px] h-full flex items-center justify-center transform-style-3d">
+          {/* 3D Cards Stage (3:4 Portrait Aspect Ratio: 466x620 on desktop) */}
+          <div
+            style={{ transformStyle: 'preserve-3d' }}
+            className="relative w-[280px] sm:w-[360px] md:w-[410px] lg:w-[466px] aspect-[3/4] flex items-center justify-center"
+          >
             {OCCASIONS.map((occ, idx) => {
               const cardStyle = getCardStyle(idx);
               const isCenter = idx === activeIndex;
@@ -288,18 +287,20 @@ export const ShopByOccasion: React.FC = () => {
                     pointerEvents: cardStyle.pointerEvents,
                     transition: 'all 550ms cubic-bezier(0.25, 1, 0.5, 1)',
                   }}
-                  className={`absolute inset-0 w-full h-[420px] sm:h-[500px] md:h-[530px] rounded-2xl overflow-hidden shadow-2xl border transition-all duration-500 cursor-pointer ${
+                  className={`absolute inset-0 w-full h-full rounded-2xl overflow-hidden border transition-all duration-500 cursor-pointer ${
                     isCenter
-                      ? 'border-[#C89B3C] ring-2 ring-[#C89B3C]/20 shadow-[0_20px_50px_rgba(40,30,20,0.2)]'
-                      : 'border-[#E5E1DC]'
+                      ? 'border-[#C89B3C] ring-2 ring-[#C89B3C]/25 shadow-[0_24px_55px_rgba(40,30,20,0.22)]'
+                      : 'border-[#E5E1DC] shadow-xl brightness-[0.88]'
                   }`}
                 >
-                  {/* High Quality Occasion Image */}
+                  {/* High Quality 3:4 Portrait Occasion Image */}
                   <img
                     src={occ.image}
                     alt={occ.alt}
                     loading={idx === 0 || idx === 1 ? 'eager' : 'lazy'}
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                    className={`w-full h-full object-cover object-center transition-transform duration-700 ${
+                      isCenter ? 'hover:scale-105' : ''
+                    }`}
                   />
 
                   {/* Dark Gradient Overlay for Typography Clarity */}
@@ -340,9 +341,9 @@ export const ShopByOccasion: React.FC = () => {
             type="button"
             onClick={handleNext}
             aria-label="Next occasion"
-            className="absolute right-2 sm:right-6 lg:right-12 z-40 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#FFFFFF] border border-[#E5E1DC] shadow-md hover:shadow-luxury-sm text-[#2B2723] hover:text-[#C89B3C] hover:border-[#C89B3C] flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
+            className="absolute right-1 sm:right-4 lg:right-8 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FFFFFF]/95 border border-[#E5E1DC] shadow-md hover:shadow-luxury-sm text-[#2B2723] hover:text-[#C89B3C] hover:border-[#C89B3C] flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
         </div>
 
