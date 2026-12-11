@@ -49,8 +49,8 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'faq-7',
     category: 'delivery',
-    question: 'How long does delivery take?',
-    answer: 'We provide Express Doorstep Delivery across Delhi NCR. For nationwide courier orders, all orders above ₹3,000 qualify for FREE Insured Express Shipping across India via Bluedart/Delhivery. Standard dispatch occurs within 24-48 hours with live tracking.',
+    question: 'How long does delivery take and what is the shipping fee?',
+    answer: 'We provide Free Express Doorstep Delivery across Delhi NCR. For nationwide courier orders, all orders above ₹3,000 qualify for FREE Insured Express Shipping across India via Bluedart/Delhivery (orders below ₹3,000 carry a flat ₹250 insured shipping fee). Standard dispatch occurs within 24–48 hours with live tracking.',
   },
   {
     id: 'faq-8',
@@ -62,7 +62,7 @@ const ALL_FAQS: FaqItem[] = [
     id: 'faq-9',
     category: 'purchase',
     question: 'Do you offer returns or exchanges for purchased jewellery?',
-    answer: 'Yes. If a purchased item arrives damaged or differs from your expectations, contact our concierge within 48 hours of delivery for a hassle-free replacement or store credit code.',
+    answer: 'Yes. If a purchased item arrives damaged, defective, or differs from your expectations, contact our concierge within 48 hours of delivery with an unboxing photo/video for a hassle-free replacement, exchange, or refund.',
   },
   {
     id: 'faq-10',
@@ -78,6 +78,24 @@ const ALL_FAQS: FaqItem[] = [
   },
   {
     id: 'faq-12',
+    category: 'purchase',
+    question: 'What payment methods do you accept?',
+    answer: 'We accept UPI (Google Pay, PhonePe, Paytm), Credit & Debit Cards (Visa, Mastercard, RuPay), NetBanking, and Cash on Delivery (COD) for eligible purchase orders.',
+  },
+  {
+    id: 'faq-13',
+    category: 'rental',
+    question: 'What happens if a rental return is delayed (late fees)?',
+    answer: 'To extend your 3-day rental, notify our concierge at least 24 hours before Day 3 — extensions are billed at 10% of the selling price per extra day. Unnotified late returns incur a late fee of 15% of the selling price per extra day, deducted from the security deposit.',
+  },
+  {
+    id: 'faq-14',
+    category: 'rental',
+    question: 'What if the rented jewellery gets damaged or a piece is missing?',
+    answer: 'Normal wear and tear is completely covered. Minor repairable issues (such as a loose clasp or missing small stone) are billed at actual nominal repair cost. Major irreparable damage or lost pieces are deducted from your refundable security deposit.',
+  },
+  {
+    id: 'faq-15',
     category: 'purchase',
     question: 'How can I contact the KUVERAS concierge?',
     answer: 'Our luxury customer concierge is available 7 days a week (9 AM – 9 PM IST) via WhatsApp at +91 99102 04680, Call at +91 88104 61628, or via email at kuverasoverseas@gmail.com.',

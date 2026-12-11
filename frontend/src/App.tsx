@@ -31,6 +31,7 @@ import { FaqPage } from './pages/FaqPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { WishlistPage } from './pages/WishlistPage';
+import { PolicyPage } from './pages/PolicyPage';
 
 // Scroll to top helper
 const ScrollToTop: React.FC = () => {
@@ -63,6 +64,11 @@ export const AppContent: React.FC = () => {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/shipping-policy" element={<PolicyPage type="shipping" />} />
+          <Route path="/returns-policy" element={<PolicyPage type="returns" />} />
+          <Route path="/rental-terms" element={<PolicyPage type="rental-terms" />} />
+          <Route path="/privacy-policy" element={<PolicyPage type="privacy" />} />
+          <Route path="/terms" element={<PolicyPage type="terms" />} />
         </Routes>
       </main>
 

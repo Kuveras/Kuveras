@@ -62,7 +62,7 @@ const RAW_PRODUCTS: Product[] = [
     "discount": 30,
     "rating": 4.8999999999999995,
     "reviewCount": 17,
-    "description": "This elegant collar necklace dazzles with its tightly woven diamond-like teardrops in a shimmering, symmetric layout. Paired with stunning layered jhumkas and a floral maang tikka that echoes the moon&#8217;s grace, this set speaks to timeless sophistication and poise.Includes: Necklace, matching earrings, and maang tikka.",
+    "description": "This elegant collar necklace dazzles with its tightly woven diamond-like teardrops in a shimmering, symmetric layout. Paired with stunning layered jhumkas and a floral maang tikka that echoes the moon’s grace, this set speaks to timeless sophistication and poise.Includes: Necklace, matching earrings, and maang tikka.",
     "shortDescription": "A brilliant diamond-look collar set with jhumka earrings and a regal, lotus-inspired maang tikka.",
     "images": [
       "/images/05/IMG_2391-scaled-e1746798958973.jpg",
@@ -814,7 +814,7 @@ const RAW_PRODUCTS: Product[] = [
     "discount": 30,
     "rating": 5,
     "reviewCount": 17,
-    "description": "The Sharvani Petalwork set features a dainty row of lotus-style floral motifs, each handcrafted to perfection in antique gold finish. At the centre hangs a regal pendant, adorned with deep red stones and fine filigree detailing, cascading into a vintage drop. Paired with charming earrings that echo the pendant&#8217;s silhouette, this set carries an air of temple elegance with a feminine flourish.Includes: Necklace, matching earrings.",
+    "description": "The Sharvani Petalwork set features a dainty row of lotus-style floral motifs, each handcrafted to perfection in antique gold finish. At the centre hangs a regal pendant, adorned with deep red stones and fine filigree detailing, cascading into a vintage drop. Paired with charming earrings that echo the pendant’s silhouette, this set carries an air of temple elegance with a feminine flourish.Includes: Necklace, matching earrings.",
     "shortDescription": "An antique-inspired floral necklace with a captivating central pendant, glowing in soft gold tones and garnet accents.",
     "images": [
       "/images/04/IMG_2216-scaled.jpg",
@@ -1145,7 +1145,7 @@ const RAW_PRODUCTS: Product[] = [
     "discount": 0,
     "rating": 4.8,
     "reviewCount": 12,
-    "description": "The Kanakavalli necklace set exudes timeless refinement with its rows of teardrop kundan set in antique gold tones. The smooth golden pearls add warmth and softness, creating a look that is both graceful and dignified. Lightweight yet striking, it&#8217;s an ideal choice for intimate occasions or layered bridal looks.Includes: Necklace, matching earrings.",
+    "description": "The Kanakavalli necklace set exudes timeless refinement with its rows of teardrop kundan set in antique gold tones. The smooth golden pearls add warmth and softness, creating a look that is both graceful and dignified. Lightweight yet striking, it’s an ideal choice for intimate occasions or layered bridal looks.Includes: Necklace, matching earrings.",
     "shortDescription": "A graceful kundan necklace framed with soft golden pearls, offering a radiant yet understated charm.",
     "images": [
       "/images/04/IMG_2159-scaled.jpg",
@@ -1754,7 +1754,7 @@ const RAW_PRODUCTS: Product[] = [
     "rating": 4.8999999999999995,
     "reviewCount": 37,
     "description": "A tribute to the grandeur of temple jewellery, this necklace features intricately textured gold-toned beads leading to a striking pendant inspired by ancient South Indian deities. Embellished with ruby accents and delicate danglers, it captures the soul of traditional craftsmanship. Complete with matching earrings, this set is perfect for auspicious occasions and heirloom-style ensembles.",
-    "shortDescription": "Drawing from South India&#8217;s regal legacy, the Kanchipuram Temple Necklace Set celebrates divine artistry with its bold pendant and traditional temple motifs.",
+    "shortDescription": "Drawing from South India’s regal legacy, the Kanchipuram Temple Necklace Set celebrates divine artistry with its bold pendant and traditional temple motifs.",
     "images": [
       "/images/04/IMG_2015-scaled.jpg",
       "/images/04/IMG_2016-scaled.jpg",
@@ -1784,7 +1784,7 @@ const RAW_PRODUCTS: Product[] = [
     "stone": "Synthetic Pearls & Gemstones",
     "color": "Gold / Kundan Multi",
     "seoTitle": "Kanchipuram Temple Necklace Set | Kuveras Shop Luxury Jewellery",
-    "metaDescription": "Drawing from South India&#8217;s regal legacy, the Kanchipuram Temple Necklace Set celebrates divine artistry with its bold pendant and traditional temple motifs."
+    "metaDescription": "Drawing from South India’s regal legacy, the Kanchipuram Temple Necklace Set celebrates divine artistry with its bold pendant and traditional temple motifs."
   },
   {
     "id": "kuveras-3119",
@@ -2063,7 +2063,7 @@ const RAW_PRODUCTS: Product[] = [
   {
     "id": "kuveras-3075",
     "slug": "sitara-rang-emerald-ruby-set",
-    "name": "Sitara Rang – Emerald &#038; Ruby Set",
+    "name": "Sitara Rang – Emerald & Ruby Set",
     "category": "Bridal / Wedding",
     "occasion": "Bridal",
     "price": 11350,
@@ -2101,7 +2101,7 @@ const RAW_PRODUCTS: Product[] = [
     "material": "Copper / High Gold Polish",
     "stone": "Synthetic Pearls & Gemstones",
     "color": "Gold / Kundan Multi",
-    "seoTitle": "Sitara Rang – Emerald &#038; Ruby Set | Kuveras Shop Luxury Jewellery",
+    "seoTitle": "Sitara Rang – Emerald & Ruby Set | Kuveras Shop Luxury Jewellery",
     "metaDescription": "A radiant blend of ruby red and antique green, Sitara Rang is a statement of royalty with a whisper of old-world charm."
   },
   {
@@ -2160,7 +2160,7 @@ const RAW_PRODUCTS: Product[] = [
     "discount": 30,
     "rating": 4.8999999999999995,
     "reviewCount": 42,
-    "description": "The SwarnSaaz Jewellery Set brings to life the timeless grandeur of Indian heritage. Inspired by royal courts and sacred rituals, this exquisite ensemble is a harmony of kundan artistry, delicate pearl drops, and rhythmic geometry. Each element is designed to capture tradition in motion — like the twirl of a lehenga or the beat of a dhol.\n\nWhether you&#8217;re dressing for a wedding celebration or an occasion of deep cultural significance, the SwarnSaaz Jewellery Set is not just an accessory — it is an heirloom of emotion, poetry, and pride. A piece that speaks without words and shines with purpose.1",
+    "description": "The SwarnSaaz Jewellery Set brings to life the timeless grandeur of Indian heritage. Inspired by royal courts and sacred rituals, this exquisite ensemble is a harmony of kundan artistry, delicate pearl drops, and rhythmic geometry. Each element is designed to capture tradition in motion — like the twirl of a lehenga or the beat of a dhol.\n\nWhether you’re dressing for a wedding celebration or an occasion of deep cultural significance, the SwarnSaaz Jewellery Set is not just an accessory — it is an heirloom of emotion, poetry, and pride. A piece that speaks without words and shines with purpose.1",
     "shortDescription": "An echo of regal charm, the SwarnSaaz Jewellery Set is crafted in gold-toned kundan brilliance — worn not just to be seen, but to be remembered.",
     "images": [
       "/images/04/IMG_1867-scaled.jpg",
@@ -2255,7 +2255,7 @@ const RAW_PRODUCTS: Product[] = [
     "discount": 30,
     "rating": 4.8,
     "reviewCount": 12,
-    "description": "A celebration of heritage and craftsmanship &#8211; this set features intricate floral motifs, enamel details, and classic pearl drops. Timeless gold tones meet vibrant green and red accents, making it a perfect pick for the bride who cherishes tradition with grace.",
+    "description": "A celebration of heritage and craftsmanship – this set features intricate floral motifs, enamel details, and classic pearl drops. Timeless gold tones meet vibrant green and red accents, making it a perfect pick for the bride who cherishes tradition with grace.",
     "shortDescription": "A heritage-inspired set with floral charm and intricate detailing.Perfect for weddings, who want tradition with a bold touch.",
     "images": [
       "/images/04/IMG_1824-scaled.jpg",

@@ -86,9 +86,11 @@ export const Footer: React.FC = () => {
               <li><Link to="/about">Our Story</Link></li>
               <li><Link to="/rent-info">Rent Information</Link></li>
               <li><Link to="/faqs">Help &amp; FAQs</Link></li>
-              <li><Link to="/cart">Track Your Order</Link></li>
-              <li><Link to="/wishlist">Wishlist</Link></li>
-              <li><Link to="/faqs">My Account</Link></li>
+              <li><Link to="/shipping-policy">Shipping Policy</Link></li>
+              <li><Link to="/returns-policy">Returns &amp; Refunds</Link></li>
+              <li><Link to="/rental-terms">Rental Terms</Link></li>
+              <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link to="/terms">Terms &amp; Conditions</Link></li>
             </ul>
             <Link className="kv-viewall" to="/faqs">
               Visit help centre
@@ -116,7 +118,7 @@ export const Footer: React.FC = () => {
               </span>
               <span className="kv-crow-tx">
                 <small>CHAT ON WHATSAPP</small>
-                <b>+91 88104 61628</b>
+                <b>+91 99102 04680</b>
               </span>
             </a>
 
@@ -129,6 +131,16 @@ export const Footer: React.FC = () => {
                 <b className="kv-mail">Kuverasoverseas@gmail.com</b>
               </span>
             </a>
+
+            <div className="kv-crow" style={{ cursor: 'default' }}>
+              <span className="kv-crow-ic">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5Z"></path></svg>
+              </span>
+              <span className="kv-crow-tx">
+                <small>STUDIO &amp; DISPATCH</small>
+                <b>Delhi NCR, India</b>
+              </span>
+            </div>
 
             <a
               className="kv-follow"

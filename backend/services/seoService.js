@@ -83,6 +83,11 @@ export function renderSitemapXml(origin) {
     { loc: `${origin}/rent-info`, changefreq: 'weekly', priority: '0.8' },
     { loc: `${origin}/about`, changefreq: 'monthly', priority: '0.7' },
     { loc: `${origin}/faqs`, changefreq: 'monthly', priority: '0.7' },
+    { loc: `${origin}/shipping-policy`, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${origin}/returns-policy`, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${origin}/rental-terms`, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${origin}/privacy-policy`, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${origin}/terms`, changefreq: 'monthly', priority: '0.4' },
   ];
 
   for (const cat of categories) {
@@ -130,6 +135,26 @@ function renderSharedHeader(categories) {
   </nav>
   <nav aria-label="Jewellery Categories">${catLinks}</nav>
 </header>`;
+}
+
+function renderSharedFooter() {
+  return `<footer>
+  <section aria-label="Contact Information">
+    <h2>Contact Kuveras</h2>
+    <p>Phone: <a href="tel:+918810461628">+91 88104 61628</a> | WhatsApp: <a href="https://wa.me/919910204680">+91 99102 04680</a> | Email: <a href="mailto:kuverasoverseas@gmail.com">kuverasoverseas@gmail.com</a></p>
+    <p>Studio &amp; Dispatch: Delhi NCR, India (Pan-India Insured Delivery) | Instagram: <a href="https://www.instagram.com/kuverasjewellery">@kuverasjewellery</a></p>
+  </section>
+  <nav aria-label="Footer Policies">
+    <a href="/about">Our Story</a> |
+    <a href="/rent-info">Rent Information</a> |
+    <a href="/faqs">FAQs</a> |
+    <a href="/shipping-policy">Shipping Policy</a> |
+    <a href="/returns-policy">Returns &amp; Refunds</a> |
+    <a href="/rental-terms">Rental Terms</a> |
+    <a href="/privacy-policy">Privacy Policy</a> |
+    <a href="/terms">Terms &amp; Conditions</a>
+  </nav>
+</footer>`;
 }
 
 function renderProductCardHtml(p) {
@@ -195,6 +220,7 @@ export function renderSeoHtml(req, templateHtml) {
   let bodyHtml = '';
 
   const headerHtml = renderSharedHeader(categories);
+  const footerHtml = renderSharedFooter();
 
   if (pathname.startsWith('/product/')) {
     const slug = decodeURIComponent(pathname.replace(/^\/product\//, '').replace(/\/+$/, ''));
@@ -274,11 +300,14 @@ export function renderSeoHtml(req, templateHtml) {
   <p>SKU: ${escapeHtml(product.sku || product.id)} | Category: ${escapeHtml(product.category)}</p>
   <img src="${escapeHtml(imgs[0] || '/kuveras-logo.png')}" alt="${escapeHtml(product.name)}" />
   <p>Selling Price: ${escapeHtml(formatINR(product.salePrice))} (MRP: ${escapeHtml(formatINR(product.price))}, ${escapeHtml(product.discount)}% OFF)</p>
-  <p>Rental Price (30% of Selling Price): ${escapeHtml(formatINR(product.rentalPrice))} for 3 days</p>
+  <p>Rental Price (30% of Selling Price): ${escapeHtml(formatINR(product.rentalPrice))} for 3 days | Refundable Security Deposit (40%): ${escapeHtml(formatINR(Math.round((product.salePrice || 0) * 0.4)))}</p>
+  <p>Options: Buy Now or Rent (3-Day Window with Date Picker) | Availability: ${product.stock > 0 ? 'In Stock' : 'Out of Stock'} | Fit: Adjustable Dori / Band</p>
+  <p>Delivery: Free Insured Shipping above ₹3,000 (Delhi NCR Express &amp; Pan-India Courier)</p>
+  ${product.reviewCount > 0 ? `<p>Customer Rating: ${Number(product.rating).toFixed(1)} / 5 (${product.reviewCount} reviews)</p>` : ''}
   <p>${escapeHtml(product.description || product.shortDescription)}</p>
   <table><tbody>${specsRows}</tbody></table>
   <section><h2>Related Jewellery Sets</h2>${related}</section>
-</main>`;
+</main>${footerHtml}`;
     } else {
       robots = 'noindex, follow';
       title = 'Product Not Found | Kuveras Fine Jewellery';
@@ -324,7 +353,7 @@ export function renderSeoHtml(req, templateHtml) {
   <h1>${escapeHtml(selectedCategory !== 'All' ? `${selectedCategory} Jewellery` : 'All Fine Jewellery')}</h1>
   <p>Showing ${filtered.length} handcrafted Indian jewellery sets available to buy or rent.</p>
   <section>${itemsHtml}</section>
-</main>`;
+</main>${footerHtml}`;
   } else if (pathname === '/rent-info') {
     title = 'Jewellery Rental Guide & Pricing | 30% of Selling Price | Kuveras';
     description =
@@ -332,11 +361,14 @@ export function renderSeoHtml(req, templateHtml) {
     bodyHtml = `${headerHtml}
 <main>
   <h1>Rent Royal Indian Jewellery — Doorstep Delivery</h1>
-  <p>Rental Formula: 30% of Selling Price</p>
-  <p>Sample Product: <a href="/product/meharika-tara-set">Meharika Tara Set</a> — Rental Price: ₹2,459 | MRP: ₹11,710 | Selling Price: ₹8,197</p>
-  <p>Standard 3-day rental window with medical-grade UV-C sanitization and 100% refundable security deposit.</p>
-  <p><a href="/shop">Explore Jewellery Catalogue</a></p>
-</main>`;
+  <p>Rental Formula: 30% of Selling Price for a 3-day window (Day 1 Delivery, Day 2 Occasion, Day 3 Return Pickup by 11:00 AM).</p>
+  <p>Refundable Security Deposit: 40% of Selling Price, 100% refunded within 24–48 hours of return inspection.</p>
+  <p>Delivery Fee &amp; Timeline: Free doorstep delivery &amp; pickup in Delhi NCR; Pan-India insured courier is free above ₹3,000 (₹250 below ₹3,000), arriving 24–48 hours before your event.</p>
+  <p>How to Book &amp; Return: Select your rental dates directly on any product page or book via WhatsApp (+91 99102 04680). Pack items back in the velvet box, seal with the tamper-evident tag, and hand over to our courier on Day 3.</p>
+  <p>Extensions &amp; Late Fees: Planned extensions are 10% of selling price per extra day; unnotified late returns incur 15% per extra day. Minor wear is covered; major damage or missing pieces are deducted from the deposit.</p>
+  <p>Sample Product: <a href="/product/meharika-tara-set">Meharika Tara Set</a> — Rental Price: ₹2,459 | MRP: ₹11,710 | Selling Price: ₹8,197 | Deposit: ₹3,279</p>
+  <p><a href="/shop">Explore Jewellery Catalogue</a> | <a href="/rental-terms">Read Full Rental Terms</a></p>
+</main>${footerHtml}`;
   } else if (pathname === '/about') {
     title = 'About Kuveras | Heritage & Craftsmanship';
     description =
@@ -345,23 +377,93 @@ export function renderSeoHtml(req, templateHtml) {
 <main>
   <h1>Where Every Jewel Carries a Legacy</h1>
   <p>Rooted in Indian heritage and elevated by contemporary finesse, Kuveras crafts Kundan, Rajwadi, Temple, and Cubic Zirconia bridal jewellery.</p>
+  <p>Studio &amp; Concierge: Delhi NCR, India | Call: +91 88104 61628 | WhatsApp: +91 99102 04680 | Email: kuverasoverseas@gmail.com</p>
   <p><a href="/shop">Explore Collections</a></p>
-</main>`;
+</main>${footerHtml}`;
   } else if (pathname === '/faqs' || pathname === '/faq') {
     title = 'Frequently Asked Questions | Kuveras Fine Jewellery';
     description =
       'Answers to common questions about Kuveras jewellery rental, purchase, doorstep delivery, UV-C sanitization, and refundable security deposits.';
     canonicalUrl = `${origin}/faqs`;
+    const seoFaqs = [
+      { q: 'What materials are used in KUVERAS jewellery?', a: 'Handcrafted brass and copper alloys finished with 22K Gold Tone Polish, uncut Kundan/Polki stones, AAA cubic zirconia, freshwater pearls, and meenakari enameling.' },
+      { q: 'Do you offer jewellery rental?', a: 'Yes, 3-day luxury rental at 30% of the selling price with doorstep delivery across Delhi NCR and Pan-India.' },
+      { q: 'How does jewellery rental work?', a: 'Select rental dates on any product page or tap Rent Via WhatsApp. Delivered 1 day prior to your event and picked up the day after.' },
+      { q: 'What is the security deposit and when is it refunded?', a: 'A 100% refundable security deposit of 40% of the selling price is refunded within 24–48 hours after return inspection.' },
+      { q: 'How long does delivery take and what is the shipping fee?', a: 'Free Express Doorstep Delivery in Delhi NCR. Pan-India orders above ₹3,000 qualify for free insured shipping (₹250 below ₹3,000); dispatched in 24–48 hours.' },
+      { q: 'Do you offer returns or exchanges for purchased jewellery?', a: 'Yes, contact our concierge within 48 hours of delivery with an unboxing photo/video for replacement, exchange, or refund.' },
+      { q: 'What happens if a rental return is delayed (late fees)?', a: 'Planned extensions are 10% of selling price per extra day; unnotified late returns incur 15% per extra day deducted from the deposit.' },
+      { q: 'What if rented jewellery gets damaged or a piece is missing?', a: 'Normal wear is covered. Minor repairable damage is billed at actual cost; major damage or lost pieces are deducted from the security deposit.' },
+      { q: 'What payment methods do you accept?', a: 'UPI (GPay, PhonePe, Paytm), Credit/Debit Cards, NetBanking, and COD for eligible purchase orders.' },
+      { q: 'How do I choose the right size for chokers and rings?', a: 'Rings have concealed adjustable bands; chokers, necklaces, and rani haars include handwoven adjustable gold dori drawstrings.' },
+      { q: 'How can I contact the KUVERAS concierge?', a: 'WhatsApp +91 99102 04680, Call +91 88104 61628, or Email kuverasoverseas@gmail.com (9 AM – 9 PM IST, 7 days).' },
+    ];
+    jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: seoFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    };
+    const faqListHtml = seoFaqs
+      .map((f) => `<article><h2>${escapeHtml(f.q)}</h2><p>${escapeHtml(f.a)}</p></article>`)
+      .join('\n');
     bodyHtml = `${headerHtml}
 <main>
   <h1>Frequently Asked Questions</h1>
   <p>Everything you need to know about buying, renting, doorstep delivery, and jewellery care at Kuveras.</p>
+  <section>${faqListHtml}</section>
   <p><a href="/rent-info">View Rental Guide</a> | <a href="/shop">Shop Jewellery</a></p>
-</main>`;
+</main>${footerHtml}`;
+  } else if (
+    pathname === '/shipping-policy' ||
+    pathname === '/returns-policy' ||
+    pathname === '/rental-terms' ||
+    pathname === '/privacy-policy' ||
+    pathname === '/terms'
+  ) {
+    const policyMap = {
+      '/shipping-policy': {
+        t: 'Shipping & Delivery Policy | Kuveras Fine Jewellery',
+        h: 'Shipping & Delivery Policy',
+        d: 'Free insured shipping above ₹3,000 (₹250 below ₹3,000), free Delhi NCR rental delivery, and 24–48 hour dispatch.',
+      },
+      '/returns-policy': {
+        t: 'Returns & Refunds Policy | Kuveras Fine Jewellery',
+        h: 'Returns, Exchanges & Refund Policy',
+        d: '48-hour return/exchange window for damaged or incorrect purchases and 24–48 hour rental deposit refunds.',
+      },
+      '/rental-terms': {
+        t: 'Rental Terms & Conditions | Kuveras Fine Jewellery',
+        h: 'Rental Terms & Conditions',
+        d: '3-day rental window at 30% of selling price, 40% refundable deposit, 10%/15% extra-day rates, and care guidelines.',
+      },
+      '/privacy-policy': {
+        t: 'Privacy Policy | Kuveras Fine Jewellery',
+        h: 'Privacy Policy',
+        d: 'How Kuveras collects, uses, and protects your contact, shipping, and payment data.',
+      },
+      '/terms': {
+        t: 'Terms & Conditions | Kuveras Fine Jewellery',
+        h: 'Terms & Conditions',
+        d: 'General terms of service for using kuverasshop.com, pricing in INR, and governing law in New Delhi, India.',
+      },
+    };
+    const pm = policyMap[pathname];
+    title = pm.t;
+    description = pm.d;
+    bodyHtml = `${headerHtml}
+<main>
+  <h1>${escapeHtml(pm.h)}</h1>
+  <p>${escapeHtml(pm.d)}</p>
+  <p>Contact: +91 88104 61628 | WhatsApp: +91 99102 04680 | kuverasoverseas@gmail.com | Delhi NCR, India</p>
+</main>${footerHtml}`;
   } else if (pathname === '/cart' || pathname === '/checkout' || pathname === '/wishlist') {
     robots = 'noindex, nofollow';
     title = 'Kuveras | Luxury Indian & Ethnic Jewellery';
-    bodyHtml = `${headerHtml}<main><h1>Kuveras Fine Jewellery</h1></main>`;
+    bodyHtml = `${headerHtml}<main><h1>Kuveras Fine Jewellery</h1></main>${footerHtml}`;
   } else {
     // HomePage (/)
     jsonLd = [
@@ -395,7 +497,7 @@ export function renderSeoHtml(req, templateHtml) {
     <h2>Featured Jewellery Sets</h2>
     ${itemsHtml}
   </section>
-</main>`;
+</main>${footerHtml}`;
   }
 
   const headTags = [

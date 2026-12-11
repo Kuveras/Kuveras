@@ -68,6 +68,33 @@ export const ProductDetailPage: React.FC = () => {
   const defaultStartISO = addDaysToISO(todayISO, 1);
   const [rentalStartDate, setRentalStartDate] = useState<string>(defaultStartISO);
   const [rentalEndDate, setRentalEndDate] = useState<string>(addDaysToISO(defaultStartISO, 2));
+  const [pincode, setPincode] = useState('');
+  const [pincodeResult, setPincodeResult] = useState<{ ok: boolean; msg: string } | null>(null);
+
+  const handleCheckPincode = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = pincode.trim();
+    if (!/^[1-9][0-9]{5}$/.test(cleaned)) {
+      setPincodeResult({ ok: false, msg: 'Please enter a valid 6-digit Indian pincode.' });
+      return;
+    }
+    if (/^(110|121|122|201)/.test(cleaned)) {
+      setPincodeResult({
+        ok: true,
+        msg: `Delivery to ${cleaned}: Delhi NCR Express Doorstep Delivery in 1–2 days (Free on rentals & orders ≥ ₹3,000).`,
+      });
+    } else if (/^(400|560|500|600|700|411|380|302|160)/.test(cleaned)) {
+      setPincodeResult({
+        ok: true,
+        msg: `Delivery to ${cleaned}: Insured Express Courier in 2–4 business days (Free above ₹3,000).`,
+      });
+    } else {
+      setPincodeResult({
+        ok: true,
+        msg: `Delivery to ${cleaned}: Insured Pan-India Courier in 4–6 business days via Bluedart/Delhivery.`,
+      });
+    }
+  };
 
   const handlePdpMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (pdpTouchScale > 1) return;
@@ -856,8 +883,38 @@ export const ProductDetailPage: React.FC = () => {
                 </div>
               )}
 
+              {/* Pincode Delivery Check */}
+              <div className="mt-5 pt-4 border-t border-[#E8E1D8]">
+                <form onSubmit={handleCheckPincode} className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    value={pincode}
+                    onChange={(e) => {
+                      setPincode(e.target.value.replace(/\D/g, '').slice(0, 6));
+                      if (pincodeResult) setPincodeResult(null);
+                    }}
+                    placeholder="Enter 6-digit pincode for delivery"
+                    aria-label="Delivery pincode"
+                    className="flex-1 px-3 py-2 text-xs bg-[#FFFFFF] border border-[#E8E1D8] focus:border-[#C89B3C] outline-none text-[#171512]"
+                  />
+                  <button
+                    type="submit"
+                    className="px-4 py-2 bg-[#171512] hover:bg-[#7A1010] text-white text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    Check
+                  </button>
+                </form>
+                {pincodeResult && (
+                  <p className={`mt-2 text-xs font-medium ${pincodeResult.ok ? 'text-[#2f7d4f]' : 'text-[#b3261e]'}`}>
+                    {pincodeResult.msg}
+                  </p>
+                )}
+              </div>
+
               {/* Trust Strip */}
-              <div className="mt-5 pt-4 border-t border-[#E8E1D8] space-y-2 text-xs text-[#6F675E]">
+              <div className="mt-4 pt-4 border-t border-[#E8E1D8] space-y-2 text-xs text-[#6F675E]">
                 <div className="flex items-center gap-2 text-[#171512] font-semibold">
                   <Truck className="w-4 h-4 text-[#C89B3C]" />
                   <span>Doorstep Delivery Across Delhi NCR &amp; Insured Pan-India</span>

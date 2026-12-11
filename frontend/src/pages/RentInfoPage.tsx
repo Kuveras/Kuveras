@@ -283,45 +283,60 @@ export const RentInfoPage: React.FC = () => {
         </div>
 
         {/* ── 1. Booking Your Jewellery ── */}
-        <SectionCard icon={Sparkles} title="Booking Your Jewellery" number="01" accent="gold">
-          <Bullet>Browse our collection on the website and select your desired jewellery set.</Bullet>
-          <Bullet>Click <strong>"Rent Via WhatsApp"</strong> on any product page to chat directly with our concierge.</Bullet>
-          <Bullet>Our team confirms date availability, rental fee calculation, security deposit, and matching accessories.</Bullet>
+        <SectionCard icon={Sparkles} title="Booking Your Jewellery & Selecting Dates" number="01" accent="gold">
+          <Bullet>Browse our collection on the website and open any product page.</Bullet>
+          <Bullet>Switch to <strong>"Rent (30%)"</strong>, pick your <strong>Rental Start Date &amp; Return Date</strong> directly on the product page, and add to bag — or tap <strong>"Rent Via WhatsApp"</strong> to book with our concierge.</Bullet>
+          <Bullet>Our team confirms date availability, rental fee (30% of selling price), refundable security deposit (40% of selling price), and matching accessories.</Bullet>
           <Bullet>Booking is confirmed upon payment of the rental fee + refundable security deposit.</Bullet>
           <Bullet>Accepted payment modes: <strong>UPI (GPay, PhonePe, Paytm), NetBanking, Credit/Debit Cards</strong>.</Bullet>
           <Bullet highlight icon={AlertTriangle}>
-            Bookings are reserved for your specific event date. Please confirm your occasion dates with our concierge.
+            Bookings are reserved for your specific event date. Please book at least 3–5 days in advance for Pan-India deliveries.
           </Bullet>
         </SectionCard>
 
         {/* ── 2. Security Deposit & Verification ── */}
         <SectionCard icon={Lock} title="Security Deposit & Verification" number="02" accent="emerald">
-          <Bullet>A fully <strong>refundable security deposit</strong> (typically 30–50% of retail value) is held as collateral during the rental period.</Bullet>
+          <Bullet>A <strong>100% refundable security deposit of 40% of the selling price</strong> (within our 30–50% collateral policy) is held during the rental period. For example, on a ₹8,197 set, the deposit is ₹3,279.</Bullet>
           <Bullet>Valid government photo ID (Aadhaar Card, PAN Card, or Passport) is verified prior to dispatch.</Bullet>
-          <Bullet>The exact deposit amount is clearly communicated upfront before payment.</Bullet>
+          <Bullet>The exact deposit amount is clearly displayed on every product page and at checkout before payment.</Bullet>
           <Bullet highlight icon={ShieldCheck}>
             Your security deposit is 100% refunded to your original payment method within 24–48 hours of return inspection.
           </Bullet>
         </SectionCard>
 
-        {/* ── 3. Rental Duration & Extensions ── */}
-        <SectionCard icon={CalendarDays} title="Rental Duration & Extensions" number="03" accent="gold">
-          <Bullet>Our standard rental window is <strong>3 calendar days</strong>: Day 1 (Delivery), Day 2 (Occasion), Day 3 (Pickup).</Bullet>
-          <Bullet>Extended rental days can be arranged via WhatsApp subject to set availability.</Bullet>
+        {/* ── 3. Delivery, Pickup & Return Steps ── */}
+        <SectionCard icon={Truck} title="Delivery Fees, Timelines & Return Steps" number="03" accent="gold">
+          <Bullet><strong>Delhi NCR Doorstep Delivery &amp; Pickup:</strong> FREE express delivery 24 hours before your event and scheduled pickup on Day 3.</Bullet>
+          <Bullet><strong>Pan-India Insured Courier:</strong> FREE on orders above ₹3,000 (₹250 flat insured shipping below ₹3,000). Dispatched via Bluedart/Delhivery to arrive 24–48 hours before your event.</Bullet>
+          <Bullet><strong>How to Return (3 Simple Steps):</strong> (1) Gently wipe the jewellery with the provided soft cloth, (2) place every piece back in the velvet box, and (3) seal with the provided tamper-evident tag and hand over to our courier on Day 3 by 11:00 AM.</Bullet>
+        </SectionCard>
+
+        {/* ── 4. Rental Duration, Extensions & Late Fees ── */}
+        <SectionCard icon={CalendarDays} title="Rental Duration, Extensions & Late Fees" number="04" accent="gold">
+          <Bullet>Our standard rental window is <strong>3 calendar days</strong>: Day 1 (Delivery), Day 2 (Occasion), Day 3 (Pickup by 11:00 AM).</Bullet>
+          <Bullet><strong>Planned Extensions:</strong> Need extra days? Select additional days on the product page or notify us on WhatsApp at least 24 hours before Day 3 — billed at <strong>10% of the selling price per extra day</strong>.</Bullet>
           <Bullet highlight icon={Clock}>
-            Pickup is scheduled on Day 3 by 11:00 AM. In case of unexpected schedule changes, notify our concierge on WhatsApp.
+            <strong>Late Return Fee:</strong> Unnotified late returns beyond Day 3 incur a late fee of <strong>15% of the selling price per extra day</strong>, deducted from the security deposit.
           </Bullet>
         </SectionCard>
 
-        {/* ── 4. Hygiene, Sanitization & Safe Delivery ── */}
-        <SectionCard icon={RefreshCw} title="100% Medical-Grade UV-C Sanitization" number="04" accent="maroon">
+        {/* ── 5. Damage & Care Policy ── */}
+        <SectionCard icon={AlertTriangle} title="Damage & Care Rules" number="05" accent="maroon">
+          <Bullet><strong>Normal Wear Covered:</strong> Minor surface wear from normal occasion use is completely covered at no extra charge.</Bullet>
+          <Bullet><strong>Care Guidelines:</strong> Avoid direct contact with perfume, hairspray, water, or harsh chemicals, and always store in the provided velvet box.</Bullet>
+          <Bullet><strong>Repairable Damage:</strong> Minor repairable issues (e.g., a loose clasp or fallen small stone) are billed only at actual nominal repair cost.</Bullet>
+          <Bullet><strong>Major Damage or Missing Pieces:</strong> Irreparable damage or lost items/pieces are deducted from the security deposit up to the replacement value.</Bullet>
+        </SectionCard>
+
+        {/* ── 6. Hygiene & Sanitization ── */}
+        <SectionCard icon={RefreshCw} title="100% Medical-Grade UV-C Sanitization" number="06" accent="maroon">
           <Bullet>Every jewellery set undergoes <strong>medical-grade UV-C sterilization and ultrasonic cleaning</strong> before dispatch.</Bullet>
           <Bullet>Jewellery is sealed in a tamper-evident velvet box ensuring 100% hygiene and pristine polish.</Bullet>
           <Bullet>Includes certificate of quality and soft microfiber storage pouch.</Bullet>
         </SectionCard>
 
-        {/* ── 5. Pricing Formula & Calculation Table ── */}
-        <SectionCard icon={BadgePercent} title="Rental Pricing & Calculation (30% Rule)" number="05" accent="gold">
+        {/* ── 7. Pricing Formula & Calculation Table ── */}
+        <SectionCard icon={BadgePercent} title="Rental Pricing & Calculation (30% Rule)" number="07" accent="gold">
           <div className="flex items-center gap-3 bg-[#7A1010] text-white px-4 py-3 mb-5 shadow-xs">
             <BadgePercent className="w-5 h-5 text-[#E7C982] shrink-0" />
             <div>
@@ -361,10 +376,16 @@ export const RentInfoPage: React.FC = () => {
                   <td className="px-4 py-3 text-right font-bold text-[#7A1010]">FREE</td>
                 </tr>
                 <tr className="bg-[#FAF0F0]">
-                  <td className="px-4 py-3 font-medium text-[#171512]">Refundable Security Deposit</td>
-                  <td className="px-4 py-3 text-right text-[#6F675E]">Per Product</td>
-                  <td className="px-4 py-3 text-right text-[#6F675E]">Collateral</td>
-                  <td className="px-4 py-3 text-right font-semibold text-[#171512]">100% Refundable</td>
+                  <td className="px-4 py-3 font-medium text-[#171512]">Refundable Security Deposit (40% of Selling Price)</td>
+                  <td className="px-4 py-3 text-right text-[#6F675E]">{formatINR(EXAMPLE_SELLING_PRICE)}</td>
+                  <td className="px-4 py-3 text-right text-[#6F675E]">40% Collateral</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[#171512]">{formatINR(Math.round(EXAMPLE_SELLING_PRICE * 0.4))} (100% Refundable)</td>
+                </tr>
+                <tr className="bg-[#FFFFFF]">
+                  <td className="px-4 py-3 font-medium text-[#171512]">Pan-India Insured Courier (Orders ≥ ₹3,000 / &lt; ₹3,000)</td>
+                  <td className="px-4 py-3 text-right text-[#6F675E]">—</td>
+                  <td className="px-4 py-3 text-right text-[#6F675E]">Two-Way Insured</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[#171512]">FREE / ₹250</td>
                 </tr>
               </tbody>
             </table>
