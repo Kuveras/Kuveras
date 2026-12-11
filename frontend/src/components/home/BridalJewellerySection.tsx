@@ -41,10 +41,35 @@ const BRAND_HIGHLIGHTS = [
 
 export const BridalJewellerySection: React.FC = () => {
   const { products } = useProducts();
-  // Filter products for bridal or occasions
-  const bridalProducts = products.filter(
-    (p) => p.category === 'Bridal / Wedding' || p.category === 'Kundan' || p.tags.some(t => t.toLowerCase().includes('bridal'))
-  ).slice(0, 4);
+
+  // Curate 6 diverse bridal & heritage pieces so the right column balances the left editorial column
+  const bridalProducts = React.useMemo(() => {
+    const preferredCategories = ['Bridal / Wedding', 'Kundan', 'Temple', 'Choker', 'Rajwadi'];
+    const picked: typeof products = [];
+    const seenIds = new Set<string>();
+
+    for (const cat of preferredCategories) {
+      const match = products.find((p) => p.category === cat && !seenIds.has(p.id));
+      if (match) {
+        picked.push(match);
+        seenIds.add(match.id);
+      }
+    }
+
+    for (const p of products) {
+      if (picked.length >= 6) break;
+      if (
+        !seenIds.has(p.id) &&
+        (preferredCategories.includes(p.category) ||
+          p.tags.some((t) => t.toLowerCase().includes('bridal')))
+      ) {
+        picked.push(p);
+        seenIds.add(p.id);
+      }
+    }
+
+    return picked.slice(0, 6);
+  }, [products]);
 
   return (
     <section className="py-16 sm:py-20 bg-gradient-to-b from-[#FFFDF8] via-[#FAF0F0]/50 to-[#FFFDF8] border-b border-[#E8E1D8] relative overflow-hidden">
@@ -269,11 +294,31 @@ export const BridalJewellerySection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Grid of Bridal Products */}
-          <div className="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6">
-            {bridalProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+          {/* Right Column: Curated Jewellery Showcase Grid */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#E8E1D8]">
+              <div>
+                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.25em] text-[#C89B3C] block mb-1">
+                  Curated Heritage Showcase
+                </span>
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#171512] font-normal">
+                  Bridal, Kundan, Temple &amp; Choker Sets
+                </h3>
+              </div>
+              <Link
+                to="/shop?category=Bridal+%2F+Wedding"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#7A1010] hover:text-[#C89B3C] transition-colors shrink-0"
+              >
+                <span>View All Sets</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+              {bridalProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
           </div>
         </div>
 
