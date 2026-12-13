@@ -75,7 +75,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
   // Handle click outside & Escape key
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
+    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
       if (
         containerRef.current &&
         !containerRef.current.contains(e.target as Node)
@@ -93,10 +93,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     };
 
     document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isFocused]);
@@ -174,14 +176,16 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     }
   };
 
-  const handleBlur = () => {
-    if (!query) {
-      emptyTimeoutRef.current = setTimeout(() => {
-        setIsFocused(false);
-      }, 1000);
-    } else {
-      setIsFocused(false);
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    if (e.relatedTarget && containerRef.current?.contains(e.relatedTarget as Node)) {
+      return;
     }
+    if (emptyTimeoutRef.current) {
+      clearTimeout(emptyTimeoutRef.current);
+    }
+    emptyTimeoutRef.current = setTimeout(() => {
+      setIsFocused(false);
+    }, query ? 180 : 1000);
   };
 
   return (
