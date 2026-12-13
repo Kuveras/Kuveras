@@ -233,9 +233,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const subtotal = buySubtotal + rentalSubtotal;
   const discountAmount = calculateDiscount(subtotal, activeCoupon);
-  const freeShippingThreshold = 3000; // Free shipping above ₹3000
-  const shippingFee = subtotal >= freeShippingThreshold || subtotal === 0 ? 0 : 250;
-  const amountNeededForFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
+  const freeShippingThreshold = 3000; // Free shipping strictly above ₹3,000
+  const isFreeShipping = subtotal > freeShippingThreshold;
+  const shippingFee = isFreeShipping || subtotal === 0 ? 0 : 250;
+  const amountNeededForFreeShipping = isFreeShipping ? 0 : freeShippingThreshold + 1 - subtotal;
   const total = Math.max(0, subtotal - discountAmount + shippingFee + depositTotal);
   const totalItemCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 

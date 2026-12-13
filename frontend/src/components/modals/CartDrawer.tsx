@@ -95,7 +95,7 @@ export const CartDrawer: React.FC = () => {
                   style={{
                     width: `${Math.min(
                       100,
-                      ((3000 - amountNeededForFreeShipping) / 3000) * 100
+                      (subtotal / 3001) * 100
                     )}%`,
                   }}
                 />

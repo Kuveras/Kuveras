@@ -377,8 +377,16 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
               <h4 className="font-serif text-sm text-[#7A1010] uppercase tracking-[0.16em] pb-2 border-b border-[#E8E1D8] mb-3 font-semibold">
                 Craftsmanship &amp; Styles
               </h4>
-              <ul className="space-y-2 text-xs text-[#2B2723]">
-                {['Kundan', 'Temple', 'Cubic Zirconia'].map((item) => (
+              <ul className="space-y-1.5 text-xs text-[#2B2723]">
+                {[
+                  'Kundan',
+                  'Temple',
+                  'Cubic Zirconia',
+                  'Rajwadi',
+                  'Earrings',
+                  'Bracelets',
+                  'Bangles',
+                ].map((item) => (
                   <li key={item}>
                     <button
                       type="button"

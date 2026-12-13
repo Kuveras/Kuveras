@@ -158,7 +158,7 @@ export const createOrder = async (req, res) => {
 
     const subtotal = buySubtotal + rentalSubtotal;
     const { discountAmount, appliedCoupon } = calculateDiscount(subtotal, couponCode);
-    const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
+    const shippingFee = subtotal > FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
     const totalAmount = Math.max(0, subtotal - discountAmount + shippingFee + depositTotal);
     const orderNumber = `KVR-${Date.now().toString().slice(-6)}`;
 

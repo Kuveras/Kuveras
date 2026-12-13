@@ -155,6 +155,23 @@ export const MobileMenu: React.FC = () => {
                       {item}
                     </button>
                   ))}
+                  <div className="pt-2 mt-2 border-t border-[#E8E1D8]">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A1010] pb-1.5">
+                      Craftsmanship &amp; Styles
+                    </span>
+                    <div className="space-y-1 pl-2 border-l border-[#E8E1D8]">
+                      {['Kundan', 'Temple', 'Cubic Zirconia', 'Rajwadi', 'Earrings', 'Bracelets', 'Bangles'].map((item) => (
+                        <button
+                          key={item}
+                          type="button"
+                          onClick={() => handleNav(`/shop?category=${encodeURIComponent(item)}`)}
+                          className="block py-1 hover:text-[#7A1010] text-left w-full cursor-pointer"
+                        >
+                          {item}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>

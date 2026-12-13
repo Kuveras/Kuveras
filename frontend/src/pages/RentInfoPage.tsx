@@ -306,8 +306,8 @@ export const RentInfoPage: React.FC = () => {
 
         {/* ── 3. Delivery, Pickup & Return Steps ── */}
         <SectionCard icon={Truck} title="Delivery Fees, Timelines & Return Steps" number="03" accent="gold">
-          <Bullet><strong>Delhi NCR Doorstep Delivery &amp; Pickup:</strong> FREE express delivery 24 hours before your event and scheduled pickup on Day 3.</Bullet>
-          <Bullet><strong>Pan-India Insured Courier:</strong> FREE on orders above ₹3,000 (₹250 flat insured shipping below ₹3,000). Dispatched via Bluedart/Delhivery to arrive 24–48 hours before your event.</Bullet>
+          <Bullet><strong>Delhi NCR Doorstep Delivery &amp; Pickup:</strong> FREE Doorstep Delivery &amp; Pickup on Orders Above ₹3,000 (₹250 delivery fee for orders of ₹3,000 or below). Express delivery 24 hours before your event and scheduled pickup on Day 3.</Bullet>
+          <Bullet><strong>Pan-India Insured Courier:</strong> FREE on orders above ₹3,000 (₹250 flat insured shipping for orders of ₹3,000 or below). Dispatched via Bluedart/Delhivery to arrive 24–48 hours before your event.</Bullet>
           <Bullet><strong>How to Return (3 Simple Steps):</strong> (1) Gently wipe the jewellery with the provided soft cloth, (2) place every piece back in the velvet box, and (3) seal with the provided tamper-evident tag and hand over to our courier on Day 3 by 11:00 AM.</Bullet>
         </SectionCard>
 
@@ -370,10 +370,10 @@ export const RentInfoPage: React.FC = () => {
                   <td className="px-4 py-3 text-right font-bold text-[#7A1010] text-base">{formatINR(EXAMPLE_RENTAL_PRICE)}</td>
                 </tr>
                 <tr className="bg-[#FFFFFF]">
-                  <td className="px-4 py-3 font-medium text-[#171512]">Doorstep Delivery &amp; Pickup (Delhi NCR)</td>
+                  <td className="px-4 py-3 font-medium text-[#171512]">FREE Doorstep Delivery &amp; Pickup on Orders Above ₹3,000</td>
                   <td className="px-4 py-3 text-right text-[#6F675E]">—</td>
-                  <td className="px-4 py-3 text-right text-[#6F675E]">—</td>
-                  <td className="px-4 py-3 text-right font-bold text-[#7A1010]">FREE</td>
+                  <td className="px-4 py-3 text-right text-[#6F675E]">Orders &gt; ₹3,000 / ≤ ₹3,000</td>
+                  <td className="px-4 py-3 text-right font-bold text-[#7A1010]">FREE / ₹250</td>
                 </tr>
                 <tr className="bg-[#FAF0F0]">
                   <td className="px-4 py-3 font-medium text-[#171512]">Refundable Security Deposit (40% of Selling Price)</td>
@@ -382,7 +382,7 @@ export const RentInfoPage: React.FC = () => {
                   <td className="px-4 py-3 text-right font-semibold text-[#171512]">{formatINR(Math.round(EXAMPLE_SELLING_PRICE * 0.4))} (100% Refundable)</td>
                 </tr>
                 <tr className="bg-[#FFFFFF]">
-                  <td className="px-4 py-3 font-medium text-[#171512]">Pan-India Insured Courier (Orders ≥ ₹3,000 / &lt; ₹3,000)</td>
+                  <td className="px-4 py-3 font-medium text-[#171512]">Pan-India Insured Courier (Orders &gt; ₹3,000 / ≤ ₹3,000)</td>
                   <td className="px-4 py-3 text-right text-[#6F675E]">—</td>
                   <td className="px-4 py-3 text-right text-[#6F675E]">Two-Way Insured</td>
                   <td className="px-4 py-3 text-right font-semibold text-[#171512]">FREE / ₹250</td>
