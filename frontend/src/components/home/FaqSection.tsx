@@ -44,26 +44,26 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section className="py-16 sm:py-20 bg-[#FFFDF8] border-b border-[#E8E1D8]">
+    <section className="py-16 sm:py-20 bg-[#FAF6EF] border-b border-[#C6A15B]/35">
       <div className="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           
           {/* LEFT: Heading & Subtitle */}
           <div className="lg:col-span-5 space-y-4">
-            <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.22em] uppercase text-[#C89B3C] block">
+            <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.22em] uppercase text-[#C6A15B] block">
               HELP & CONCIERGE
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#2B2723] font-normal leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#4A291C] font-normal leading-tight">
               Frequently Asked Questions
             </h2>
-            <p className="font-sans text-sm sm:text-base text-[#6F6860] leading-relaxed max-w-md">
+            <p className="font-sans text-sm sm:text-base text-[#70432E] leading-relaxed max-w-md">
               Everything you need to know about your KUVERAS jewellery experience, luxury rentals, craftsmanship, and shipping.
             </p>
 
             <div className="pt-4">
               <Link
                 to="/faqs"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-sans font-semibold uppercase tracking-[0.18em] text-[#7A1010] hover:text-[#C89B3C] transition-colors cursor-pointer group"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-sans font-semibold uppercase tracking-[0.18em] text-[#70432E] hover:text-[#C6A15B] transition-colors cursor-pointer group"
               >
                 <span>VIEW ALL FAQS</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -72,7 +72,7 @@ export const FaqSection: React.FC = () => {
           </div>
 
           {/* RIGHT: Accordion Questions */}
-          <div className="lg:col-span-7 divide-y divide-[#E8E1D8] border-t border-b border-[#E8E1D8]">
+          <div className="lg:col-span-7 divide-y divide-[#C6A15B]/25 border-t border-b border-[#C6A15B]/35">
             {HOMEPAGE_FAQS.map((faq) => {
               const isOpen = openId === faq.id;
               return (
@@ -85,20 +85,20 @@ export const FaqSection: React.FC = () => {
                   >
                     <span
                       className={`font-serif text-lg sm:text-xl font-normal transition-colors ${
-                        isOpen ? 'text-[#C89B3C]' : 'text-[#2B2723] group-hover:text-[#C89B3C]'
+                        isOpen ? 'text-[#C6A15B]' : 'text-[#4A291C] group-hover:text-[#C6A15B]'
                       }`}
                     >
                       {faq.question}
                     </span>
                     <ChevronDown
                       className={`w-5 h-5 shrink-0 ml-4 transition-transform duration-300 ${
-                        isOpen ? 'transform rotate-180 text-[#C89B3C]' : 'text-[#6F6860] group-hover:text-[#C89B3C]'
+                        isOpen ? 'transform rotate-180 text-[#C6A15B]' : 'text-[#70432E] group-hover:text-[#C6A15B]'
                       }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="pt-2 pb-3 font-sans text-sm text-[#6F6860] leading-relaxed animate-fade-in pr-4">
+                    <div className="pt-2 pb-3 font-sans text-sm text-[#70432E] leading-relaxed animate-fade-in pr-4">
                       {faq.answer}
                     </div>
                   )}

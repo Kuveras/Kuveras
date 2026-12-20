@@ -214,7 +214,7 @@ export const PolicyPage: React.FC<{ type: PolicyType }> = ({ type }) => {
   const Icon = policy.icon;
 
   return (
-    <div className="py-14 sm:py-20 bg-[#FFFDF8] min-h-screen animate-fade-in">
+    <div className="py-14 sm:py-20 bg-[#FAF6EF] min-h-screen animate-fade-in">
       <SeoHead
         title={policy.seoTitle}
         description={policy.description}
@@ -224,26 +224,26 @@ export const PolicyPage: React.FC<{ type: PolicyType }> = ({ type }) => {
         <div className="mb-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#7A1010] hover:text-[#C89B3C] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#70432E] hover:text-[#C6A15B] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Home
           </Link>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#E8E1D8] p-7 sm:p-12 shadow-xs space-y-8">
-          <div className="space-y-3 border-b border-[#EDE3D4] pb-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#FAF0F0] border border-[#7A1010]/20 text-[#7A1010] text-[11px] font-sans font-semibold uppercase tracking-[0.22em] rounded-full">
-              <Icon className="w-3.5 h-3.5 text-[#C89B3C]" />
+        <div className="bg-[#FAF6EF] border border-[#C6A15B]/35 p-7 sm:p-12 shadow-xs space-y-8">
+          <div className="space-y-3 border-b border-[#C6A15B]/35 pb-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#FAF6EF] border border-[#70432E]/20 text-[#70432E] text-[11px] font-sans font-semibold uppercase tracking-[0.22em] rounded-full">
+              <Icon className="w-3.5 h-3.5 text-[#C6A15B]" />
               <span>{policy.eyebrow}</span>
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#171512] font-normal">
+            <h1 className="font-serif text-3xl sm:text-4xl text-[#4A291C] font-normal">
               {policy.title}
             </h1>
-            <p className="text-xs text-[#6F675E] uppercase tracking-wider">
+            <p className="text-xs text-[#70432E] uppercase tracking-wider">
               Last Updated: {policy.lastUpdated} · Kuveras Fine Jewellery (Delhi NCR, India)
             </p>
-            <p className="text-sm sm:text-base text-[#4A433C] leading-relaxed pt-1">
+            <p className="text-sm sm:text-base text-[#4A291C] leading-relaxed pt-1">
               {policy.intro}
             </p>
           </div>
@@ -251,12 +251,12 @@ export const PolicyPage: React.FC<{ type: PolicyType }> = ({ type }) => {
           <div className="space-y-7">
             {policy.sections.map((section) => (
               <section key={section.heading} className="space-y-2.5">
-                <h2 className="font-serif text-xl sm:text-2xl text-[#171512] font-semibold">
+                <h2 className="font-serif text-xl sm:text-2xl text-[#4A291C] font-semibold">
                   {section.heading}
                 </h2>
                 <div className="space-y-2">
                   {section.body.map((para, idx) => (
-                    <p key={idx} className="text-sm sm:text-base text-[#5E574F] leading-relaxed">
+                    <p key={idx} className="text-sm sm:text-base text-[#70432E] leading-relaxed">
                       {para}
                     </p>
                   ))}
@@ -265,12 +265,12 @@ export const PolicyPage: React.FC<{ type: PolicyType }> = ({ type }) => {
             ))}
           </div>
 
-          <div className="bg-[#FAF7F0] border border-[#C89B3C]/40 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#FAF6EF] border border-[#C6A15B]/40 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="font-serif text-lg text-[#171512] font-semibold">
+              <h3 className="font-serif text-lg text-[#4A291C] font-semibold">
                 Questions about this policy?
               </h3>
-              <p className="text-xs sm:text-sm text-[#6F675E] mt-1">
+              <p className="text-xs sm:text-sm text-[#70432E] mt-1">
                 Our concierge is available 7 days a week (9 AM – 9 PM IST).
               </p>
             </div>
@@ -279,21 +279,21 @@ export const PolicyPage: React.FC<{ type: PolicyType }> = ({ type }) => {
                 href="https://wa.me/919910204680"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#70432E] hover:bg-[#4A291C] border border-[#C6A15B]/50 text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 WhatsApp
               </a>
               <a
                 href="tel:+918810461628"
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#171512] hover:bg-[#7A1010] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#4A291C] hover:bg-[#70432E] text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />
                 Call
               </a>
               <a
                 href="mailto:kuverasoverseas@gmail.com"
-                className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#C89B3C] text-[#171512] hover:bg-[#C89B3C]/10 text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#C6A15B] text-[#4A291C] hover:bg-[#C6A15B]/10 text-xs font-bold uppercase tracking-wider transition-colors"
               >
                 <Mail className="w-3.5 h-3.5" />
                 Email

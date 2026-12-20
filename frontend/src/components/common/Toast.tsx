@@ -8,8 +8,8 @@ export const Toast: React.FC = () => {
   if (!toastMessage) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#111111] text-white px-5 py-3.5 rounded-none shadow-2xl border-l-4 border-[#D4AF37] animate-fade-in text-sm font-medium tracking-wide">
-      <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0" />
+    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#4A291C] text-white px-5 py-3.5 rounded-none shadow-2xl border-l-4 border-[#C6A15B] animate-fade-in text-sm font-medium tracking-wide">
+      <CheckCircle2 className="w-5 h-5 text-[#C6A15B] shrink-0" />
       <span>{toastMessage}</span>
     </div>
   );

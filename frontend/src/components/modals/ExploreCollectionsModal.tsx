@@ -63,14 +63,14 @@ export const ExploreCollectionsModal: React.FC<ExploreCollectionsModalProps> = (
     >
       <div onClick={onClose} className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" />
 
-      <div className="relative w-full max-w-4xl bg-[#FFFFFF] border border-[#E5E1DC] rounded-[4px] shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col animate-fade-in">
+      <div className="relative w-full max-w-4xl bg-[#FAF6EF] border border-[#C6A15B]/35 rounded-[4px] shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col animate-fade-in">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#EEEAE4] flex items-center justify-between bg-[#FFFDF8]">
+        <div className="px-6 py-5 border-b border-[#C6A15B]/35 flex items-center justify-between bg-[#FAF6EF]">
           <div>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-[#C89B3C] block">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-[#C6A15B] block">
               Editorial Highlights
             </span>
-            <h3 className="font-serif text-2xl font-normal text-[#2B2723]">
+            <h3 className="font-serif text-2xl font-normal text-[#4A291C]">
               Explore Collections
             </h3>
           </div>
@@ -78,7 +78,7 @@ export const ExploreCollectionsModal: React.FC<ExploreCollectionsModalProps> = (
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="p-1.5 text-[#7A736E] hover:text-[#2B2723] rounded transition-colors"
+            className="p-1.5 text-[#70432E] hover:text-[#4A291C] rounded transition-colors"
           >
             <X className="w-5 h-5 stroke-[1.5]" />
           </button>
@@ -91,9 +91,9 @@ export const ExploreCollectionsModal: React.FC<ExploreCollectionsModalProps> = (
               <div
                 key={col.title}
                 onClick={() => handleExplore(col.category)}
-                className="group relative bg-[#FFFDF8] border border-[#EEEAE4] hover:border-[#C89B3C] rounded overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between"
+                className="group relative bg-[#FAF6EF] border border-[#C6A15B]/35 hover:border-[#C6A15B] rounded overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between"
               >
-                <div className="aspect-[16/9] w-full bg-[#FAF8F5] overflow-hidden">
+                <div className="aspect-[16/9] w-full bg-[#FAF6EF] overflow-hidden">
                   <img
                     src={col.image}
                     alt={col.title}
@@ -102,14 +102,14 @@ export const ExploreCollectionsModal: React.FC<ExploreCollectionsModalProps> = (
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h4 className="font-serif text-lg font-normal text-[#2B2723] group-hover:text-[#C89B3C] transition-colors mb-1.5">
+                    <h4 className="font-serif text-lg font-normal text-[#4A291C] group-hover:text-[#C6A15B] transition-colors mb-1.5">
                       {col.title}
                     </h4>
-                    <p className="text-xs text-[#7A736E] leading-relaxed mb-4">
+                    <p className="text-xs text-[#70432E] leading-relaxed mb-4">
                       {col.desc}
                     </p>
                   </div>
-                  <div className="text-xs font-medium uppercase tracking-[0.18em] text-[#2B2723] group-hover:text-[#C89B3C] flex items-center gap-1.5 transition-colors pt-3 border-t border-[#EEEAE4]">
+                  <div className="text-xs font-medium uppercase tracking-[0.18em] text-[#4A291C] group-hover:text-[#C6A15B] flex items-center gap-1.5 transition-colors pt-3 border-t border-[#C6A15B]/35">
                     <span>Explore Collection</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>

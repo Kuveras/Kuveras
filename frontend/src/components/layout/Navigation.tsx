@@ -78,7 +78,7 @@ export const Navigation: React.FC = () => {
       ref={navRef}
       role="navigation"
       aria-label="Kuveras Main Navigation"
-      className="hidden lg:block bg-[#FFFDF8] border-b border-[#E8E1D8] relative z-30 font-sans text-[12px] xl:text-[13px] tracking-[0.14em] uppercase font-medium text-[#171512]"
+      className="hidden lg:block bg-[#FAF6EF] border-b border-[#C6A15B]/35 relative z-30 font-sans text-[12px] xl:text-[13px] tracking-[0.14em] uppercase font-medium text-[#4A291C]"
     >
       <div className="max-w-[1340px] mx-auto px-6 h-[46px] flex items-center justify-center">
         <ul className="flex items-center gap-6 xl:gap-8 h-full">
@@ -91,12 +91,12 @@ export const Navigation: React.FC = () => {
                   <Link
                     to={item.path}
                     className={`group relative h-full flex items-center gap-1 transition-colors duration-180 cursor-pointer whitespace-nowrap ${
-                      isActive ? 'text-[#7A1010] font-semibold' : 'text-[#171512] hover:text-[#7A1010]'
+                      isActive ? 'text-[#70432E] font-semibold' : 'text-[#4A291C] hover:text-[#C6A15B]'
                     }`}
                   >
                     <span>{item.label}</span>
                     <span
-                      className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#7A1010] transition-transform duration-250 ease-out origin-left ${
+                      className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#C6A15B] transition-transform duration-250 ease-out origin-left ${
                         isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
@@ -118,12 +118,12 @@ export const Navigation: React.FC = () => {
                   aria-haspopup="true"
                   onClick={() => handleItemClick(item.id as MegaMenuType, item.path)}
                   className={`group relative h-full flex items-center gap-1 transition-colors duration-180 cursor-pointer whitespace-nowrap ${
-                    isActive ? 'text-[#7A1010] font-semibold' : 'text-[#171512] hover:text-[#7A1010]'
+                    isActive ? 'text-[#70432E] font-semibold' : 'text-[#4A291C] hover:text-[#C6A15B]'
                   }`}
                 >
                   <span>{item.label}</span>
                   <span
-                    className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#7A1010] transition-transform duration-250 ease-out origin-left ${
+                    className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#C6A15B] transition-transform duration-250 ease-out origin-left ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />

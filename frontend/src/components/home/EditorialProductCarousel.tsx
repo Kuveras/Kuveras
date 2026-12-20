@@ -82,19 +82,19 @@ export const EditorialProductCarousel: React.FC<EditorialProductCarouselProps> =
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-[#FFFDF9] overflow-hidden select-none">
+    <section className="py-16 sm:py-24 bg-[#FAF6EF] overflow-hidden select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#F2EDE4]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#FAF6EF]">
           <div className="max-w-2xl">
-            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C89B3C] block mb-2">
+            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C6A15B] block mb-2">
               Curated Masterpieces
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#2B2723] font-normal tracking-wide">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#4A291C] font-normal tracking-wide">
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-2 font-sans text-xs sm:text-sm text-[#7A736E] font-normal max-w-lg leading-relaxed">
+              <p className="mt-2 font-sans text-xs sm:text-sm text-[#70432E] font-normal max-w-lg leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -104,7 +104,7 @@ export const EditorialProductCarousel: React.FC<EditorialProductCarouselProps> =
           <div className="mt-6 md:mt-0 flex items-center justify-between md:justify-end gap-6">
             <Link
               to={viewAllLink}
-              className="text-xs font-medium uppercase tracking-[0.2em] text-[#2B2723] hover:text-[#C89B3C] transition-colors flex items-center gap-1.5 group"
+              className="text-xs font-medium uppercase tracking-[0.2em] text-[#4A291C] hover:text-[#C6A15B] transition-colors flex items-center gap-1.5 group"
             >
               <span>View All</span>
               <span className="text-sm transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -115,14 +115,14 @@ export const EditorialProductCarousel: React.FC<EditorialProductCarouselProps> =
               <button
                 onClick={() => scroll('left')}
                 aria-label="Previous products"
-                className="w-10 h-10 rounded-full border border-[#E5E1DC] flex items-center justify-center text-[#2B2723] hover:border-[#C89B3C] hover:text-[#C89B3C] transition-all duration-200 bg-white/80 active:scale-95 shadow-xs"
+                className="w-10 h-10 rounded-full border border-[#C6A15B]/35 flex items-center justify-center text-[#4A291C] hover:border-[#C6A15B] hover:text-[#C6A15B] transition-all duration-200 bg-white/80 active:scale-95 shadow-xs"
               >
                 <ChevronLeft className="w-4 h-4 stroke-[1.5]" />
               </button>
               <button
                 onClick={() => scroll('right')}
                 aria-label="Next products"
-                className="w-10 h-10 rounded-full border border-[#E5E1DC] flex items-center justify-center text-[#2B2723] hover:border-[#C89B3C] hover:text-[#C89B3C] transition-all duration-200 bg-white/80 active:scale-95 shadow-xs"
+                className="w-10 h-10 rounded-full border border-[#C6A15B]/35 flex items-center justify-center text-[#4A291C] hover:border-[#C6A15B] hover:text-[#C6A15B] transition-all duration-200 bg-white/80 active:scale-95 shadow-xs"
               >
                 <ChevronRight className="w-4 h-4 stroke-[1.5]" />
               </button>
@@ -154,9 +154,9 @@ export const EditorialProductCarousel: React.FC<EditorialProductCarouselProps> =
 
         {/* Progress Indicator Bar */}
         <div className="mt-8 flex justify-center">
-          <div className="w-48 sm:w-64 h-[2px] bg-[#E5E1DC] rounded-full overflow-hidden">
+          <div className="w-48 sm:w-64 h-[2px] bg-[#C6A15B] rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#C89B3C] transition-all duration-300 ease-out"
+              className="h-full bg-[#C6A15B] transition-all duration-300 ease-out"
               style={{ width: `${Math.max(10, scrollProgress)}%` }}
             />
           </div>

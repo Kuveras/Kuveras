@@ -309,13 +309,13 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
     >
       {/* ─── Top Header Bar ─── */}
       <header
-        className="relative z-50 flex items-center justify-between px-4 sm:px-8 py-3.5 sm:py-4 border-b border-white/10 bg-[#0c0a09]/95 backdrop-blur-md shadow-md"
+        className="relative z-50 flex items-center justify-between px-4 sm:px-8 py-3.5 sm:py-4 border-b border-white/10 bg-[#4A291C]/95 backdrop-blur-md shadow-md"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left: Product branding */}
         <div className="flex flex-col max-w-[50%] sm:max-w-[60%]">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-[#D4AF37]">
+            <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-[#C6A15B]">
               {category || 'KUVERAS LUXURY JEWELLERY'}
             </span>
           </div>
@@ -326,7 +326,7 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
 
         {/* Center: Angle Counter */}
         <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/15 rounded-full text-xs text-white/90 tracking-widest font-sans shadow-xs">
-          <span className="text-[#D4AF37] font-semibold">{activeIndex + 1}</span>
+          <span className="text-[#C6A15B] font-semibold">{activeIndex + 1}</span>
           <span className="text-white/40">/</span>
           <span>{totalImages}</span>
         </div>
@@ -339,7 +339,7 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
             className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-full text-xs text-white transition-all cursor-pointer shadow-xs"
             title="Click to toggle magnification power"
           >
-            <ZoomIn className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <ZoomIn className="w-3.5 h-3.5 text-[#C6A15B]" />
             <span className="font-medium tracking-wider">{(zoomScale || 2.2).toFixed(1)}x Zoom</span>
           </button>
 
@@ -347,7 +347,7 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
           {(isHovering || mobileScale > 1) && (
             <button
               onClick={resetZoom}
-              className="flex items-center gap-1 px-2.5 py-1.5 bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 border border-[#D4AF37]/40 rounded-full text-xs text-[#D4AF37] transition-all cursor-pointer shadow-xs"
+              className="flex items-center gap-1 px-2.5 py-1.5 bg-[#C6A15B]/20 hover:bg-[#C6A15B]/30 border border-[#C6A15B]/40 rounded-full text-xs text-[#C6A15B] transition-all cursor-pointer shadow-xs"
               title="Reset Zoom"
             >
               <RotateCcw className="w-3 h-3" />
@@ -358,7 +358,7 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
           {/* Close (×) Button */}
           <button
             onClick={onClose}
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-[#D4AF37] text-white hover:text-[#111111] border border-white/20 hover:border-[#D4AF37] flex items-center justify-center transition-all duration-200 cursor-pointer shadow-xl group"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-[#C6A15B] text-white hover:text-[#4A291C] border border-white/20 hover:border-[#C6A15B] flex items-center justify-center transition-all duration-200 cursor-pointer shadow-xl group"
             aria-label="Close full-screen preview (Escape)"
             title="Close (ESC)"
           >
@@ -376,7 +376,7 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
         {totalImages > 1 && (
           <button
             onClick={handlePrev}
-            className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-[#D4AF37] text-white hover:text-[#111111] border border-white/20 hover:border-[#D4AF37] flex items-center justify-center backdrop-blur-md transition-all duration-200 shadow-2xl cursor-pointer hover:scale-105 active:scale-95"
+            className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-[#C6A15B] text-white hover:text-[#4A291C] border border-white/20 hover:border-[#C6A15B] flex items-center justify-center backdrop-blur-md transition-all duration-200 shadow-2xl cursor-pointer hover:scale-105 active:scale-95"
             aria-label="View previous image (Left Arrow)"
             title="Previous (Left Arrow)"
           >
@@ -394,11 +394,11 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className={`relative max-w-4xl max-h-[66vh] sm:max-h-[72vh] w-auto h-auto flex items-center justify-center overflow-hidden rounded-md border border-[#D4AF37]/35 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] transition-all duration-300 ${
-            isDesktopZoomed ? 'cursor-zoom-out ring-2 ring-[#D4AF37]/60' : 'cursor-zoom-in'
+          className={`relative max-w-4xl max-h-[66vh] sm:max-h-[72vh] w-auto h-auto flex items-center justify-center overflow-hidden rounded-md border border-[#C6A15B]/35 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] transition-all duration-300 ${
+            isDesktopZoomed ? 'cursor-zoom-out ring-2 ring-[#C6A15B]/60' : 'cursor-zoom-in'
           }`}
           style={{
-            backgroundColor: '#181512',
+            backgroundColor: '#4A291C',
             backgroundImage:
               'radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, rgba(20, 17, 14, 0.98) 85%)',
             touchAction: mobileScale > 1 ? 'none' : 'pan-y',
@@ -429,8 +429,8 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
                 : 'opacity-100 translate-y-0'
             }`}
           >
-            <div className="flex items-center gap-2 px-3.5 py-1.5 bg-black/80 hover:bg-black/90 backdrop-blur-md border border-[#D4AF37]/50 rounded-full text-white text-[11px] font-sans shadow-xl">
-              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse" />
+            <div className="flex items-center gap-2 px-3.5 py-1.5 bg-black/80 hover:bg-black/90 backdrop-blur-md border border-[#C6A15B]/50 rounded-full text-white text-[11px] font-sans shadow-xl">
+              <Sparkles className="w-3.5 h-3.5 text-[#C6A15B] animate-pulse" />
               <span className="hidden sm:inline text-white/95 font-medium">
                 Hover or click photo to inspect intricate jewellery craftsmanship
               </span>
@@ -445,7 +445,7 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
         {totalImages > 1 && (
           <button
             onClick={handleNext}
-            className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-[#D4AF37] text-white hover:text-[#111111] border border-white/20 hover:border-[#D4AF37] flex items-center justify-center backdrop-blur-md transition-all duration-200 shadow-2xl cursor-pointer hover:scale-105 active:scale-95"
+            className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-[#C6A15B] text-white hover:text-[#4A291C] border border-white/20 hover:border-[#C6A15B] flex items-center justify-center backdrop-blur-md transition-all duration-200 shadow-2xl cursor-pointer hover:scale-105 active:scale-95"
             aria-label="View next image (Right Arrow)"
             title="Next (Right Arrow)"
           >
@@ -456,13 +456,13 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
 
       {/* ─── Bottom Footer & Thumbnails Strip ─── */}
       <footer
-        className="relative z-50 px-4 py-3 sm:py-3.5 border-t border-white/10 bg-[#0c0a09]/95 backdrop-blur-md shadow-md flex flex-col items-center gap-1.5"
+        className="relative z-50 px-4 py-3 sm:py-3.5 border-t border-white/10 bg-[#4A291C]/95 backdrop-blur-md shadow-md flex flex-col items-center gap-1.5"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile angle counter indicator */}
         <div className="sm:hidden flex items-center gap-1.5 text-xs text-white/80 font-sans tracking-wider mb-1">
           <span>Angle</span>
-          <span className="text-[#D4AF37] font-semibold">{activeIndex + 1}</span>
+          <span className="text-[#C6A15B] font-semibold">{activeIndex + 1}</span>
           <span className="text-white/40">of</span>
           <span>{totalImages}</span>
         </div>
@@ -478,7 +478,7 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
                   onClick={() => updateIndex(idx)}
                   className={`relative w-12 h-14 sm:w-14 sm:h-16 shrink-0 overflow-hidden border-2 transition-all duration-200 cursor-pointer rounded-xs ${
                     isSelected
-                      ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/50 scale-105 opacity-100 shadow-lg'
+                      ? 'border-[#C6A15B] ring-2 ring-[#C6A15B]/50 scale-105 opacity-100 shadow-lg'
                       : 'border-white/20 opacity-50 hover:opacity-90 hover:border-white/60'
                   }`}
                   aria-label={`Switch to angle ${idx + 1}`}
@@ -487,11 +487,11 @@ export const ProductLightboxModal: React.FC<ProductLightboxModalProps> = ({
                   <img
                     src={img}
                     alt=""
-                    className="w-full h-full object-contain bg-[#181512] p-0.5"
+                    className="w-full h-full object-contain bg-[#4A291C] p-0.5"
                     draggable={false}
                   />
                   {isSelected && (
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#D4AF37]" />
+                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#C6A15B]" />
                   )}
                 </button>
               );

@@ -20,22 +20,22 @@ export const StarRating: React.FC<StarRatingProps> = ({
 
   return (
     <div className="flex items-center gap-1.5">
-      <div className="flex items-center text-[#D4AF37]">
+      <div className="flex items-center text-[#C6A15B]">
         {[1, 2, 3, 4, 5].map((star) => (
           <Star
             key={star}
             className={`${iconSize} ${
               star <= Math.floor(safeRating)
-                ? 'fill-[#D4AF37] text-[#D4AF37]'
+                ? 'fill-[#C6A15B] text-[#C6A15B]'
                 : star - safeRating < 1
-                ? 'fill-[#D4AF37]/50 text-[#D4AF37]'
+                ? 'fill-[#C6A15B]/50 text-[#C6A15B]'
                 : 'text-gray-300'
             }`}
           />
         ))}
       </div>
       {showCount && (
-        <span className="text-xs text-[#7A736E] font-sans">
+        <span className="text-xs text-[#70432E] font-sans">
           {safeRating.toFixed(1)} {safeCount !== undefined && `(${safeCount})`}
         </span>
       )}

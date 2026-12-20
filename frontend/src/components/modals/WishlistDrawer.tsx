@@ -28,18 +28,18 @@ export const WishlistDrawer: React.FC = () => {
       />
 
       {/* Slide-out Drawer */}
-      <div className="relative w-full max-w-md bg-[#FAF8F5] h-full shadow-2xl flex flex-col justify-between overflow-hidden animate-slide-in z-10">
+      <div className="relative w-full max-w-md bg-[#FAF6EF] h-full shadow-2xl flex flex-col justify-between overflow-hidden animate-slide-in z-10">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-[#E8E2D9] flex items-center justify-between bg-[#FFFDF9]">
+        <div className="p-4 sm:p-5 border-b border-[#C6A15B]/35 flex items-center justify-between bg-[#FAF6EF]">
           <div className="flex items-center gap-2">
-            <Heart className="w-5 h-5 text-[#7A1010] fill-[#7A1010]" />
-            <h3 className="font-serif text-xl font-bold uppercase tracking-wider text-[#111111]">
+            <Heart className="w-5 h-5 text-[#70432E] fill-[#70432E]" />
+            <h3 className="font-serif text-xl font-bold uppercase tracking-wider text-[#4A291C]">
               Wishlist ({wishlist.length})
             </h3>
           </div>
           <button
             onClick={closeWishlist}
-            className="p-2 text-[#1A1A1A] hover:text-[#C5A059] transition-colors"
+            className="p-2 text-[#4A291C] hover:text-[#C6A15B] transition-colors"
             aria-label="Close Wishlist"
           >
             <X className="w-5 h-5" />
@@ -47,19 +47,19 @@ export const WishlistDrawer: React.FC = () => {
         </div>
 
         {/* Item List */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 divide-y divide-[#E8E2D9]">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 divide-y divide-[#C6A15B]/25">
           {wishlist.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#FFFDF9] border border-[#E8E2D9] flex items-center justify-center text-[#7A1010]">
-                <Heart className="w-8 h-8 text-[#7A1010]" />
+              <div className="w-16 h-16 rounded-full bg-[#FAF6EF] border border-[#C6A15B]/35 flex items-center justify-center text-[#70432E]">
+                <Heart className="w-8 h-8 text-[#70432E]" />
               </div>
-              <p className="font-serif text-xl text-[#111111] font-semibold">Your Wishlist is Empty</p>
-              <p className="text-xs text-[#7A736E] max-w-xs">
+              <p className="font-serif text-xl text-[#4A291C] font-semibold">Your Wishlist is Empty</p>
+              <p className="text-xs text-[#70432E] max-w-xs">
                 Save your favorite Kundan chokers, temple hair accessories, and CZ sets to revisit anytime.
               </p>
               <button
                 onClick={closeWishlist}
-                className="mt-2 px-6 py-2.5 bg-[#111111] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#C5A059] transition-colors"
+                className="mt-2 px-6 py-2.5 bg-[#4A291C] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#C6A15B] transition-colors"
               >
                 Browse Jewellery
               </button>
@@ -70,34 +70,34 @@ export const WishlistDrawer: React.FC = () => {
                 <SafeImage
                   src={product.images[0]}
                   alt={product.name}
-                  className="w-20 h-24 object-cover object-center bg-[#FFFDF9] border border-[#E8E2D9] shrink-0"
+                  className="w-20 h-24 object-cover object-center bg-[#FAF6EF] border border-[#C6A15B]/35 shrink-0"
                 />
 
                 <div className="flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex justify-between items-start">
-                      <h4 className="font-serif text-base font-medium text-[#111111]">
+                      <h4 className="font-serif text-base font-medium text-[#4A291C]">
                         {product.name}
                       </h4>
                       <button
                         onClick={() => removeFromWishlist(product.id)}
-                        className="text-[#7A736E] hover:text-[#7A1010] p-1"
+                        className="text-[#70432E] hover:text-[#70432E] p-1"
                         aria-label="Remove from wishlist"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
 
-                    <span className="text-[11px] text-[#7A736E] block mt-0.5">
+                    <span className="text-[11px] text-[#70432E] block mt-0.5">
                       {product.category}
                     </span>
 
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-xs font-bold text-[#111111]">
+                      <span className="text-xs font-bold text-[#4A291C]">
                         {formatINR(product.salePrice)}
                       </span>
                       {product.price > product.salePrice && (
-                        <span className="text-[11px] text-[#7A736E] line-through">
+                        <span className="text-[11px] text-[#70432E] line-through">
                           {formatINR(product.price)}
                         </span>
                       )}
@@ -107,7 +107,7 @@ export const WishlistDrawer: React.FC = () => {
                   <div className="flex items-center gap-2 mt-3">
                     <button
                       onClick={() => handleAddToCart(product)}
-                      className="flex-1 py-1.5 bg-[#111111] text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-[#C5A059] transition-colors flex items-center justify-center gap-1.5"
+                      className="flex-1 py-1.5 bg-[#4A291C] text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-[#C6A15B] transition-colors flex items-center justify-center gap-1.5"
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
                       Move to Bag
@@ -116,7 +116,7 @@ export const WishlistDrawer: React.FC = () => {
                       onClick={() => {
                         setQuickViewProduct(product);
                       }}
-                      className="p-1.5 border border-[#E8E2D9] text-[#1A1A1A] hover:bg-[#FAF8F5]"
+                      className="p-1.5 border border-[#C6A15B]/35 text-[#4A291C] hover:bg-[#FAF6EF]"
                       title="Quick View"
                     >
                       <Eye className="w-4 h-4" />
@@ -130,10 +130,10 @@ export const WishlistDrawer: React.FC = () => {
 
         {/* Footer */}
         {wishlist.length > 0 && (
-          <div className="p-4 bg-[#FFFDF9] border-t border-[#E8E2D9]">
+          <div className="p-4 bg-[#FAF6EF] border-t border-[#C6A15B]/35">
             <button
               onClick={clearWishlist}
-              className="w-full py-2.5 border border-[#7A1010] text-[#7A1010] text-xs font-semibold uppercase tracking-wider hover:bg-[#7A1010] hover:text-white transition-colors"
+              className="w-full py-2.5 border border-[#70432E] text-[#70432E] text-xs font-semibold uppercase tracking-wider hover:bg-[#70432E] hover:text-white transition-colors"
             >
               Clear Entire Wishlist
             </button>

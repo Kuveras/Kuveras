@@ -123,7 +123,7 @@ export const FaqPage: React.FC = () => {
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="py-14 sm:py-20 bg-[#FFFDF8] min-h-screen animate-fade-in">
+    <div className="py-14 sm:py-20 bg-[#FAF6EF] min-h-screen animate-fade-in">
       <SeoHead
         title="Frequently Asked Questions | Kuveras Fine Jewellery"
         description="Answers to common questions about Kuveras jewellery rental, purchase, doorstep delivery, UV-C sanitization, and refundable security deposits."
@@ -145,27 +145,27 @@ export const FaqPage: React.FC = () => {
 
         {/* Header */}
         <div className="text-center space-y-3 mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#FAF0F0] border border-[#7A1010]/20 text-[#7A1010] text-[11px] font-sans font-semibold uppercase tracking-[0.25em] rounded-full">
-            <HelpCircle className="w-3.5 h-3.5 text-[#C89B3C]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#FAF6EF] border border-[#70432E]/20 text-[#70432E] text-[11px] font-sans font-semibold uppercase tracking-[0.25em] rounded-full">
+            <HelpCircle className="w-3.5 h-3.5 text-[#C6A15B]" />
             <span>Customer Concierge &amp; FAQ</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-5xl text-[#171512] font-normal">
+          <h1 className="font-serif text-3xl sm:text-5xl text-[#4A291C] font-normal">
             Frequently Asked Questions
           </h1>
-          <p className="font-sans text-sm sm:text-base text-[#6F675E] max-w-xl mx-auto leading-relaxed">
+          <p className="font-sans text-sm sm:text-base text-[#70432E] max-w-xl mx-auto leading-relaxed">
             Everything you need to know about buying, renting, doorstep delivery, and jewellery care at KUVERAS.
           </p>
         </div>
 
         {/* Search Input */}
         <div className="relative mb-8 max-w-xl mx-auto">
-          <Search className="w-4 h-4 text-[#C89B3C] absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#C6A15B] absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search questions on rental, deposit, delivery, care..."
-            className="w-full pl-11 pr-4 py-3 bg-[#FFFFFF] border border-[#E8E1D8] focus:border-[#C89B3C] text-sm text-[#171512] outline-none transition-colors shadow-2xs"
+            className="w-full pl-11 pr-4 py-3 bg-[#FAF6EF] border border-[#C6A15B]/35 focus:border-[#C6A15B] text-sm text-[#4A291C] outline-none transition-colors shadow-2xs"
           />
         </div>
 
@@ -183,8 +183,8 @@ export const FaqPage: React.FC = () => {
               onClick={() => setActiveCategory(cat.id as any)}
               className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                 activeCategory === cat.id
-                  ? 'bg-[#7A1010] text-white shadow-xs'
-                  : 'bg-[#FFFFFF] border border-[#E8E1D8] text-[#6F675E] hover:border-[#C89B3C] hover:text-[#171512]'
+                  ? 'bg-[#70432E] text-white shadow-xs'
+                  : 'bg-[#FAF6EF] border border-[#C6A15B]/35 text-[#70432E] hover:border-[#C6A15B] hover:text-[#4A291C]'
               }`}
             >
               {cat.label}
@@ -195,11 +195,11 @@ export const FaqPage: React.FC = () => {
         {/* Accordion Questions */}
         <div className="space-y-3">
           {filteredFaqs.length === 0 ? (
-            <div className="text-center py-12 bg-white border border-[#E8E1D8]">
-              <p className="text-sm text-[#6F675E]">No questions found matching "{searchQuery}".</p>
+            <div className="text-center py-12 bg-white border border-[#C6A15B]/35">
+              <p className="text-sm text-[#70432E]">No questions found matching "{searchQuery}".</p>
               <button
                 onClick={() => { setSearchQuery(''); setActiveCategory('all'); }}
-                className="mt-3 text-xs font-bold uppercase text-[#7A1010] hover:underline"
+                className="mt-3 text-xs font-bold uppercase text-[#70432E] hover:underline"
               >
                 Clear Search
               </button>
@@ -210,8 +210,8 @@ export const FaqPage: React.FC = () => {
               return (
                 <div
                   key={faq.id}
-                  className={`bg-[#FFFFFF] border transition-all duration-200 ${
-                    isOpen ? 'border-[#C89B3C] shadow-xs' : 'border-[#E8E1D8] hover:border-[#C89B3C]'
+                  className={`bg-[#FAF6EF] border transition-all duration-200 ${
+                    isOpen ? 'border-[#C6A15B] shadow-xs' : 'border-[#C6A15B]/35 hover:border-[#C6A15B]'
                   }`}
                 >
                   <button
@@ -222,20 +222,20 @@ export const FaqPage: React.FC = () => {
                   >
                     <span
                       className={`font-serif text-lg sm:text-xl font-normal transition-colors ${
-                        isOpen ? 'text-[#7A1010] font-medium' : 'text-[#171512] group-hover:text-[#7A1010]'
+                        isOpen ? 'text-[#70432E] font-medium' : 'text-[#4A291C] group-hover:text-[#70432E]'
                       }`}
                     >
                       {faq.question}
                     </span>
                     <ChevronDown
                       className={`w-5 h-5 shrink-0 ml-4 transition-transform duration-300 ${
-                        isOpen ? 'transform rotate-180 text-[#7A1010]' : 'text-[#6F675E] group-hover:text-[#7A1010]'
+                        isOpen ? 'transform rotate-180 text-[#70432E]' : 'text-[#70432E] group-hover:text-[#70432E]'
                       }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 pt-1 font-sans text-sm text-[#6F675E] leading-relaxed border-t border-[#FAF0F0] animate-fade-in">
+                    <div className="px-5 sm:px-6 pb-6 pt-1 font-sans text-sm text-[#70432E] leading-relaxed border-t border-[#FAF6EF] animate-fade-in">
                       {faq.answer}
                     </div>
                   )}
@@ -246,14 +246,14 @@ export const FaqPage: React.FC = () => {
         </div>
 
         {/* WhatsApp Assistance Banner */}
-        <div className="mt-14 bg-gradient-to-r from-[#FAF0F0] via-[#FAF7F0] to-[#FAF0F0] border-2 border-[#C89B3C]/50 p-8 text-center space-y-4 shadow-sm">
-          <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-[#7A1010] block">
+        <div className="mt-14 bg-gradient-to-r from-[#FAF6EF] via-[#FAF6EF] to-[#FAF6EF] border-2 border-[#C6A15B]/50 p-8 text-center space-y-4 shadow-sm">
+          <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-[#70432E] block">
             STILL HAVE QUESTIONS?
           </span>
-          <h3 className="font-serif text-2xl sm:text-3xl text-[#171512] font-normal">
+          <h3 className="font-serif text-2xl sm:text-3xl text-[#4A291C] font-normal">
             Talk Directly to Our Jewellery Stylists
           </h3>
-          <p className="font-sans text-xs sm:text-sm text-[#6F675E] max-w-md mx-auto leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-[#70432E] max-w-md mx-auto leading-relaxed">
             Our bridal and rental stylists are available on WhatsApp 7 days a week to answer all questions regarding sizing, custom bridal suites, and event dates.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
@@ -261,14 +261,14 @@ export const FaqPage: React.FC = () => {
               href="https://wa.me/919910204680?text=Hi%20Kuveras!%20I%20have%20a%20question%20regarding%20jewellery."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-7 py-3 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-sans font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer shadow-md"
+              className="inline-flex items-center gap-2.5 px-7 py-3 bg-[#70432E] hover:bg-[#4A291C] border border-[#C6A15B]/50 text-white text-xs font-sans font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer shadow-md"
             >
               <MessageCircle className="w-4 h-4 text-white" />
               <span>CHAT ON WHATSAPP</span>
             </a>
             <a
               href="tel:+918810461628"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#171512] hover:bg-[#7A1010] text-white text-xs font-bold uppercase tracking-widest transition-colors shadow-md"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#4A291C] hover:bg-[#70432E] text-white text-xs font-bold uppercase tracking-widest transition-colors shadow-md"
             >
               <Phone className="w-4 h-4" />
               <span>CALL CONCIERGE</span>

@@ -140,30 +140,30 @@ export const CheckoutPage: React.FC = () => {
 
   if (confirmedOrder) {
     return (
-      <div className="py-12 bg-[#FAF8F5] min-h-screen animate-fade-in">
+      <div className="py-12 bg-[#FAF6EF] min-h-screen animate-fade-in">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#FFFDF9] border border-[#C89B3C]/60 p-6 sm:p-10 shadow-md space-y-6">
-            <div className="text-center space-y-3 border-b border-[#E8E2D9] pb-6">
-              <div className="w-14 h-14 rounded-full bg-[#0B5D3B]/10 border border-[#0B5D3B]/30 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-8 h-8 text-[#0B5D3B]" />
+          <div className="bg-[#FAF6EF] border border-[#C6A15B]/60 p-6 sm:p-10 shadow-md space-y-6">
+            <div className="text-center space-y-3 border-b border-[#C6A15B]/35 pb-6">
+              <div className="w-14 h-14 rounded-full bg-[#70432E]/10 border border-[#70432E]/30 flex items-center justify-center mx-auto">
+                <CheckCircle2 className="w-8 h-8 text-[#70432E]" />
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C89B3C] block">
+              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A15B] block">
                 Order Confirmed
               </span>
-              <h1 className="font-serif text-2xl sm:text-3xl text-[#111111] font-bold">
+              <h1 className="font-serif text-2xl sm:text-3xl text-[#4A291C] font-bold">
                 Thank You, {confirmedOrder.customerName}
               </h1>
-              <p className="text-xs sm:text-sm text-[#6F675E]">
-                Order Reference: <strong className="text-[#7A1010]">{confirmedOrder.orderNumber}</strong>
+              <p className="text-xs sm:text-sm text-[#70432E]">
+                Order Reference: <strong className="text-[#70432E]">{confirmedOrder.orderNumber}</strong>
               </p>
             </div>
 
             {/* Preserved Order Items */}
             <div className="space-y-3">
-              <h2 className="font-serif text-lg font-bold text-[#111111]">
+              <h2 className="font-serif text-lg font-bold text-[#4A291C]">
                 Confirmed Items &amp; Schedule
               </h2>
-              <div className="divide-y divide-[#E8E2D9] border border-[#E8E2D9] bg-white">
+              <div className="divide-y divide-[#C6A15B]/25 border border-[#C6A15B]/35 bg-white">
                 {confirmedOrder.items.map((item, idx) => (
                   <div key={`${item.productId}-${idx}`} className="p-4 space-y-2">
                     <div className="flex items-start justify-between gap-3">
@@ -171,43 +171,43 @@ export const CheckoutPage: React.FC = () => {
                         <div className="flex items-center gap-2 flex-wrap">
                           <span
                             className={`inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white ${
-                              item.isRental ? 'bg-[#0B5D3B]' : 'bg-[#7A1010]'
+                              item.isRental ? 'bg-[#70432E]' : 'bg-[#70432E]'
                             }`}
                           >
                             {item.purchaseType}
                           </span>
-                          <span className="font-serif text-base font-bold text-[#111111]">
+                          <span className="font-serif text-base font-bold text-[#4A291C]">
                             {item.name}
                           </span>
-                          <span className="text-xs text-[#6F675E]">× {item.quantity}</span>
+                          <span className="text-xs text-[#70432E]">× {item.quantity}</span>
                         </div>
                         {item.isRental && (
-                          <div className="text-xs text-[#6F675E] flex flex-wrap gap-x-4 gap-y-1 pt-1">
+                          <div className="text-xs text-[#70432E] flex flex-wrap gap-x-4 gap-y-1 pt-1">
                             <span className="inline-flex items-center gap-1">
-                              <Calendar className="w-3.5 h-3.5 text-[#C89B3C]" />
-                              Start: <strong className="text-[#111111]">{formatDisplayDate(item.rentalStartDate)}</strong>
+                              <Calendar className="w-3.5 h-3.5 text-[#C6A15B]" />
+                              Start: <strong className="text-[#4A291C]">{formatDisplayDate(item.rentalStartDate)}</strong>
                             </span>
                             <span>
-                              End: <strong className="text-[#111111]">{formatDisplayDate(item.rentalEndDate)}</strong>
+                              End: <strong className="text-[#4A291C]">{formatDisplayDate(item.rentalEndDate)}</strong>
                             </span>
                             <span>
-                              Expected Return: <strong className="text-[#0B5D3B]">{formatDisplayDate(item.returnDate)}</strong>
+                              Expected Return: <strong className="text-[#70432E]">{formatDisplayDate(item.returnDate)}</strong>
                             </span>
                           </div>
                         )}
                       </div>
-                      <span className="font-sans text-sm font-bold text-[#111111] shrink-0">
+                      <span className="font-sans text-sm font-bold text-[#4A291C] shrink-0">
                         {formatINR(item.lineTotal)}
                       </span>
                     </div>
 
                     {item.isRental && (
-                      <div className="text-[11px] text-[#6F675E] bg-[#FAF7F0] px-3 py-2 border border-[#E8E2D9] flex flex-wrap justify-between gap-2">
+                      <div className="text-[11px] text-[#70432E] bg-[#FAF6EF] px-3 py-2 border border-[#C6A15B]/35 flex flex-wrap justify-between gap-2">
                         <span>
-                          Rental Fee: <strong className="text-[#111111]">{formatINR((item.rentalFee + (item.extraDayCharges || 0)) * item.quantity)}</strong>
+                          Rental Fee: <strong className="text-[#4A291C]">{formatINR((item.rentalFee + (item.extraDayCharges || 0)) * item.quantity)}</strong>
                         </span>
                         <span>
-                          Refundable Security Deposit: <strong className="text-[#0B5D3B]">{formatINR(item.securityDeposit * item.quantity)}</strong>
+                          Refundable Security Deposit: <strong className="text-[#70432E]">{formatINR(item.securityDeposit * item.quantity)}</strong>
                         </span>
                       </div>
                     )}
@@ -217,38 +217,38 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             {/* Totals Breakdown */}
-            <div className="bg-[#FAF7F0] border border-[#E8E2D9] p-4 space-y-2 text-xs text-[#6F675E]">
+            <div className="bg-[#FAF6EF] border border-[#C6A15B]/35 p-4 space-y-2 text-xs text-[#70432E]">
               {confirmedOrder.buySubtotal > 0 && (
                 <div className="flex justify-between">
                   <span>Purchase Subtotal (BUY)</span>
-                  <span className="font-semibold text-[#111111]">{formatINR(confirmedOrder.buySubtotal)}</span>
+                  <span className="font-semibold text-[#4A291C]">{formatINR(confirmedOrder.buySubtotal)}</span>
                 </div>
               )}
               {confirmedOrder.rentalSubtotal > 0 && (
                 <div className="flex justify-between">
                   <span>Rental Fee Subtotal (RENT)</span>
-                  <span className="font-semibold text-[#111111]">{formatINR(confirmedOrder.rentalSubtotal)}</span>
+                  <span className="font-semibold text-[#4A291C]">{formatINR(confirmedOrder.rentalSubtotal)}</span>
                 </div>
               )}
               {confirmedOrder.depositTotal > 0 && (
-                <div className="flex justify-between text-[#0B5D3B] font-semibold">
+                <div className="flex justify-between text-[#70432E] font-semibold">
                   <span>Refundable Security Deposit</span>
                   <span>{formatINR(confirmedOrder.depositTotal)}</span>
                 </div>
               )}
               {confirmedOrder.discountAmount > 0 && (
-                <div className="flex justify-between text-[#7A1010] font-semibold">
+                <div className="flex justify-between text-[#70432E] font-semibold">
                   <span>Coupon Discount</span>
                   <span>- {formatINR(confirmedOrder.discountAmount)}</span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span>Insured Express Shipping</span>
-                <span className="font-semibold text-[#111111]">
+                <span className="font-semibold text-[#4A291C]">
                   {confirmedOrder.shippingFee === 0 ? 'FREE' : formatINR(confirmedOrder.shippingFee)}
                 </span>
               </div>
-              <div className="flex justify-between text-base font-serif font-bold text-[#111111] pt-2 border-t border-[#E8E2D9]">
+              <div className="flex justify-between text-base font-serif font-bold text-[#4A291C] pt-2 border-t border-[#C6A15B]/35">
                 <span>Total Payable ({confirmedOrder.paymentStatus})</span>
                 <span>{formatINR(confirmedOrder.totalAmount)}</span>
               </div>
@@ -257,13 +257,13 @@ export const CheckoutPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Link
                 to="/shop"
-                className="flex-1 py-3.5 bg-[#7A1010] hover:bg-[#540808] text-white text-xs font-bold uppercase tracking-widest text-center transition-colors"
+                className="flex-1 py-3.5 bg-[#70432E] hover:bg-[#4A291C] text-white text-xs font-bold uppercase tracking-widest text-center transition-colors"
               >
                 Continue Shopping
               </Link>
               <Link
                 to="/"
-                className="flex-1 py-3.5 border border-[#C89B3C] text-[#111111] hover:bg-[#FAF7F0] text-xs font-bold uppercase tracking-widest text-center transition-colors"
+                className="flex-1 py-3.5 border border-[#C6A15B] text-[#4A291C] hover:bg-[#FAF6EF] text-xs font-bold uppercase tracking-widest text-center transition-colors"
               >
                 Back to Home
               </Link>
@@ -276,17 +276,17 @@ export const CheckoutPage: React.FC = () => {
 
   if (cart.length === 0) {
     return (
-      <div className="py-16 bg-[#FAF8F5] min-h-screen">
+      <div className="py-16 bg-[#FAF6EF] min-h-screen">
         <div className="max-w-lg mx-auto px-4">
-          <div className="bg-[#FFFDF9] border border-[#E8E2D9] p-10 text-center space-y-4 shadow-sm">
-            <ShoppingBag className="w-12 h-12 text-[#C89B3C] mx-auto" />
-            <h1 className="font-serif text-2xl font-bold text-[#111111]">Your Bag is Empty</h1>
-            <p className="text-xs text-[#6F675E]">
+          <div className="bg-[#FAF6EF] border border-[#C6A15B]/35 p-10 text-center space-y-4 shadow-sm">
+            <ShoppingBag className="w-12 h-12 text-[#C6A15B] mx-auto" />
+            <h1 className="font-serif text-2xl font-bold text-[#4A291C]">Your Bag is Empty</h1>
+            <p className="text-xs text-[#70432E]">
               Add jewellery to purchase or rent before proceeding to checkout.
             </p>
             <Link
               to="/shop"
-              className="inline-block px-8 py-3 bg-[#7A1010] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#540808] transition-colors"
+              className="inline-block px-8 py-3 bg-[#70432E] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#4A291C] transition-colors"
             >
               Explore Collections
             </Link>
@@ -297,22 +297,22 @@ export const CheckoutPage: React.FC = () => {
   }
 
   return (
-    <div className="py-10 bg-[#FAF8F5] min-h-screen animate-fade-in">
+    <div className="py-10 bg-[#FAF6EF] min-h-screen animate-fade-in">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between border-b border-[#E8E2D9] pb-4 mb-8">
+        <div className="flex items-center justify-between border-b border-[#C6A15B]/35 pb-4 mb-8">
           <div>
             <Link
               to="/cart"
-              className="inline-flex items-center gap-1.5 text-xs text-[#7A1010] hover:underline mb-2"
+              className="inline-flex items-center gap-1.5 text-xs text-[#70432E] hover:underline mb-2"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Back to Shopping Bag
             </Link>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#111111] font-bold">
+            <h1 className="font-serif text-3xl sm:text-4xl text-[#4A291C] font-bold">
               Secure Checkout
             </h1>
           </div>
-          <div className="hidden sm:flex items-center gap-2 text-xs text-[#0B5D3B] font-semibold">
+          <div className="hidden sm:flex items-center gap-2 text-xs text-[#70432E] font-semibold">
             <Lock className="w-4 h-4" />
             <span>Server-Validated Pricing &amp; Rental Terms</span>
           </div>
@@ -321,20 +321,20 @@ export const CheckoutPage: React.FC = () => {
         <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: Delivery & Payment Details */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="bg-[#FFFDF9] border border-[#E8E2D9] p-6 shadow-sm space-y-4">
-              <h2 className="font-serif text-xl font-bold text-[#111111] border-b border-[#E8E2D9] pb-3">
+            <div className="bg-[#FAF6EF] border border-[#C6A15B]/35 p-6 shadow-sm space-y-4">
+              <h2 className="font-serif text-xl font-bold text-[#4A291C] border-b border-[#C6A15B]/35 pb-3">
                 1. Delivery &amp; Contact Information
               </h2>
 
               {errorMsg && (
-                <div className="p-3 bg-[#7A1010]/10 border border-[#7A1010]/30 text-xs text-[#7A1010] font-medium">
+                <div className="p-3 bg-[#70432E]/10 border border-[#70432E]/30 text-xs text-[#70432E] font-medium">
                   {errorMsg}
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold text-[#4A291C] mb-1">
                     Full Name *
                   </label>
                   <input
@@ -343,11 +343,11 @@ export const CheckoutPage: React.FC = () => {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Ananya Sharma"
-                    className="w-full bg-white border border-[#E8E2D9] px-3 py-2.5 text-xs focus:outline-none focus:border-[#C89B3C]"
+                    className="w-full bg-white border border-[#C6A15B]/35 px-3 py-2.5 text-xs focus:outline-none focus:border-[#C6A15B]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold text-[#4A291C] mb-1">
                     Phone / WhatsApp *
                   </label>
                   <input
@@ -356,13 +356,13 @@ export const CheckoutPage: React.FC = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXXXXXXX"
-                    className="w-full bg-white border border-[#E8E2D9] px-3 py-2.5 text-xs focus:outline-none focus:border-[#C89B3C]"
+                    className="w-full bg-white border border-[#C6A15B]/35 px-3 py-2.5 text-xs focus:outline-none focus:border-[#C6A15B]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111111] mb-1">
+                <label className="block text-xs font-semibold text-[#4A291C] mb-1">
                   Email Address *
                 </label>
                 <input
@@ -371,12 +371,12 @@ export const CheckoutPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ananya@example.com"
-                  className="w-full bg-white border border-[#E8E2D9] px-3 py-2.5 text-xs focus:outline-none focus:border-[#C89B3C]"
+                  className="w-full bg-white border border-[#C6A15B]/35 px-3 py-2.5 text-xs focus:outline-none focus:border-[#C6A15B]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111111] mb-1">
+                <label className="block text-xs font-semibold text-[#4A291C] mb-1">
                   Complete Delivery Address *
                 </label>
                 <textarea
@@ -385,13 +385,13 @@ export const CheckoutPage: React.FC = () => {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="House / Flat No., Street, Landmark"
-                  className="w-full bg-white border border-[#E8E2D9] px-3 py-2.5 text-xs focus:outline-none focus:border-[#C89B3C]"
+                  className="w-full bg-white border border-[#C6A15B]/35 px-3 py-2.5 text-xs focus:outline-none focus:border-[#C6A15B]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold text-[#4A291C] mb-1">
                     City
                   </label>
                   <input
@@ -399,11 +399,11 @@ export const CheckoutPage: React.FC = () => {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="New Delhi"
-                    className="w-full bg-white border border-[#E8E2D9] px-3 py-2.5 text-xs focus:outline-none focus:border-[#C89B3C]"
+                    className="w-full bg-white border border-[#C6A15B]/35 px-3 py-2.5 text-xs focus:outline-none focus:border-[#C6A15B]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold text-[#4A291C] mb-1">
                     Pincode
                   </label>
                   <input
@@ -411,15 +411,15 @@ export const CheckoutPage: React.FC = () => {
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
                     placeholder="110001"
-                    className="w-full bg-white border border-[#E8E2D9] px-3 py-2.5 text-xs focus:outline-none focus:border-[#C89B3C]"
+                    className="w-full bg-white border border-[#C6A15B]/35 px-3 py-2.5 text-xs focus:outline-none focus:border-[#C6A15B]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Payment Method */}
-            <div className="bg-[#FFFDF9] border border-[#E8E2D9] p-6 shadow-sm space-y-4">
-              <h2 className="font-serif text-xl font-bold text-[#111111] border-b border-[#E8E2D9] pb-3">
+            <div className="bg-[#FAF6EF] border border-[#C6A15B]/35 p-6 shadow-sm space-y-4">
+              <h2 className="font-serif text-xl font-bold text-[#4A291C] border-b border-[#C6A15B]/35 pb-3">
                 2. Payment Method
               </h2>
 
@@ -429,16 +429,16 @@ export const CheckoutPage: React.FC = () => {
                   onClick={() => setPaymentMethod('Online')}
                   className={`p-4 border-2 text-left flex items-start gap-3 transition-colors cursor-pointer ${
                     paymentMethod === 'Online'
-                      ? 'border-[#7A1010] bg-[#FAF0F0]/50'
-                      : 'border-[#E8E2D9] bg-white'
+                      ? 'border-[#70432E] bg-[#FAF6EF]/50'
+                      : 'border-[#C6A15B]/35 bg-white'
                   }`}
                 >
-                  <CreditCard className="w-5 h-5 text-[#7A1010] shrink-0 mt-0.5" />
+                  <CreditCard className="w-5 h-5 text-[#70432E] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-bold text-[#111111] uppercase tracking-wider">
+                    <p className="text-xs font-bold text-[#4A291C] uppercase tracking-wider">
                       UPI / Card / NetBanking
                     </p>
-                    <p className="text-[11px] text-[#6F675E] mt-0.5">
+                    <p className="text-[11px] text-[#70432E] mt-0.5">
                       Instant confirmation &amp; insured dispatch
                     </p>
                   </div>
@@ -449,16 +449,16 @@ export const CheckoutPage: React.FC = () => {
                   onClick={() => setPaymentMethod('COD')}
                   className={`p-4 border-2 text-left flex items-start gap-3 transition-colors cursor-pointer ${
                     paymentMethod === 'COD'
-                      ? 'border-[#7A1010] bg-[#FAF0F0]/50'
-                      : 'border-[#E8E2D9] bg-white'
+                      ? 'border-[#70432E] bg-[#FAF6EF]/50'
+                      : 'border-[#C6A15B]/35 bg-white'
                   }`}
                 >
-                  <Banknote className="w-5 h-5 text-[#0B5D3B] shrink-0 mt-0.5" />
+                  <Banknote className="w-5 h-5 text-[#70432E] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-bold text-[#111111] uppercase tracking-wider">
+                    <p className="text-xs font-bold text-[#4A291C] uppercase tracking-wider">
                       Pay on Delivery
                     </p>
-                    <p className="text-[11px] text-[#6F675E] mt-0.5">
+                    <p className="text-[11px] text-[#70432E] mt-0.5">
                       Pay via UPI or cash at doorstep delivery
                     </p>
                   </div>
@@ -466,8 +466,8 @@ export const CheckoutPage: React.FC = () => {
               </div>
 
               {hasRentalItems && (
-                <div className="p-3 bg-[#FAF7F0] border border-[#C89B3C]/40 text-xs text-[#171512] flex items-start gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#0B5D3B] shrink-0 mt-0.5" />
+                <div className="p-3 bg-[#FAF6EF] border border-[#C6A15B]/40 text-xs text-[#4A291C] flex items-start gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#70432E] shrink-0 mt-0.5" />
                   <span>
                     <strong>Rental Policy:</strong> Your refundable security deposit ({formatINR(depositTotal)}) is returned within 24–48 hours after return pickup inspection.
                   </span>
@@ -478,21 +478,21 @@ export const CheckoutPage: React.FC = () => {
 
           {/* Right: Order Review & Totals */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#FFFDF9] border border-[#E8E2D9] p-6 shadow-sm space-y-5 lg:sticky lg:top-24">
-              <h2 className="font-serif text-xl font-bold text-[#111111] border-b border-[#E8E2D9] pb-3">
+            <div className="bg-[#FAF6EF] border border-[#C6A15B]/35 p-6 shadow-sm space-y-5 lg:sticky lg:top-24">
+              <h2 className="font-serif text-xl font-bold text-[#4A291C] border-b border-[#C6A15B]/35 pb-3">
                 Order Review ({cart.reduce((a, b) => a + b.quantity, 0)} items)
               </h2>
 
-              <div className="divide-y divide-[#E8E2D9] max-h-[420px] overflow-y-auto pr-1">
+              <div className="divide-y divide-[#C6A15B]/25 max-h-[420px] overflow-y-auto pr-1">
                 {cart.map((item) => (
                   <div key={getCartItemKey(item)} className="py-4 flex gap-3">
                     <SafeImage
                       src={item.product.images[0]}
                       alt={item.product.name}
-                      className="w-16 h-20 object-contain bg-[#FAF7F0] border border-[#E8E2D9] shrink-0 p-1"
+                      className="w-16 h-20 object-contain bg-[#FAF6EF] border border-[#C6A15B]/35 shrink-0 p-1"
                     />
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-serif text-sm font-bold text-[#111111] mb-1">
+                      <h3 className="font-serif text-sm font-bold text-[#4A291C] mb-1">
                         {item.product.name}
                       </h3>
                       <CartItemDetails item={item} compact />
@@ -501,41 +501,41 @@ export const CheckoutPage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="space-y-2 text-xs text-[#6F675E] border-t border-[#E8E2D9] pt-4">
+              <div className="space-y-2 text-xs text-[#70432E] border-t border-[#C6A15B]/35 pt-4">
                 {buySubtotal > 0 && (
                   <div className="flex justify-between">
                     <span>Purchase Subtotal (BUY)</span>
-                    <span className="font-semibold text-[#111111]">{formatINR(buySubtotal)}</span>
+                    <span className="font-semibold text-[#4A291C]">{formatINR(buySubtotal)}</span>
                   </div>
                 )}
                 {rentalSubtotal > 0 && (
                   <div className="flex justify-between">
                     <span>Rental Fee Subtotal (RENT)</span>
-                    <span className="font-semibold text-[#111111]">{formatINR(rentalSubtotal)}</span>
+                    <span className="font-semibold text-[#4A291C]">{formatINR(rentalSubtotal)}</span>
                   </div>
                 )}
                 {depositTotal > 0 && (
-                  <div className="flex justify-between text-[#0B5D3B] font-semibold">
+                  <div className="flex justify-between text-[#70432E] font-semibold">
                     <span>Refundable Security Deposit</span>
                     <span>{formatINR(depositTotal)}</span>
                   </div>
                 )}
                 {discountAmount > 0 && (
-                  <div className="flex justify-between text-[#7A1010] font-semibold">
+                  <div className="flex justify-between text-[#70432E] font-semibold">
                     <span>Coupon ({activeCoupon?.code})</span>
                     <span>- {formatINR(discountAmount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between">
                   <span className="inline-flex items-center gap-1">
-                    <Truck className="w-3.5 h-3.5 text-[#C89B3C]" />
+                    <Truck className="w-3.5 h-3.5 text-[#C6A15B]" />
                     Insured Express Shipping
                   </span>
-                  <span className="font-semibold text-[#111111]">
+                  <span className="font-semibold text-[#4A291C]">
                     {shippingFee === 0 ? 'FREE' : formatINR(shippingFee)}
                   </span>
                 </div>
-                <div className="flex justify-between text-lg font-serif font-bold text-[#111111] pt-3 border-t border-[#E8E2D9]">
+                <div className="flex justify-between text-lg font-serif font-bold text-[#4A291C] pt-3 border-t border-[#C6A15B]/35">
                   <span>Total Payable</span>
                   <span>{formatINR(total)}</span>
                 </div>
@@ -544,7 +544,7 @@ export const CheckoutPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-4 bg-[#7A1010] hover:bg-[#540808] disabled:opacity-60 text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                className="w-full py-4 bg-[#70432E] hover:bg-[#4A291C] disabled:opacity-60 text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
                 <span>{submitting ? 'Validating & Placing Order...' : 'Complete Order'}</span>
                 <ArrowRight className="w-4 h-4" />

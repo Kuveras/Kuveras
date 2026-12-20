@@ -232,7 +232,7 @@ export const ShopByOccasion: React.FC = () => {
   return (
     <section
       aria-label="Shop by Occasion"
-      className="py-12 sm:py-16 bg-[#FFFDF8] border-b border-[#EEEAE4] overflow-hidden select-none"
+      className="py-12 sm:py-16 bg-[#FAF6EF] border-b border-[#C6A15B]/35 overflow-hidden select-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
@@ -244,10 +244,10 @@ export const ShopByOccasion: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Section Header */}
         <div className="mb-8 sm:mb-12">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2B2723] mb-2 tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4A291C] mb-2 tracking-tight">
             Shop by Occasion
           </h2>
-          <p className="text-xs sm:text-sm font-sans font-medium uppercase tracking-[0.2em] text-[#756D65]">
+          <p className="text-xs sm:text-sm font-sans font-medium uppercase tracking-[0.2em] text-[#70432E]">
             From daily elegance to your big day
           </p>
         </div>
@@ -262,7 +262,7 @@ export const ShopByOccasion: React.FC = () => {
             type="button"
             onClick={handlePrev}
             aria-label="Previous occasion"
-            className="absolute left-1 sm:left-4 lg:left-8 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FFFFFF]/95 border border-[#E5E1DC] shadow-md hover:shadow-luxury-sm text-[#2B2723] hover:text-[#C89B3C] hover:border-[#C89B3C] flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
+            className="absolute left-1 sm:left-4 lg:left-8 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FAF6EF]/95 border border-[#C6A15B]/35 shadow-md hover:shadow-luxury-sm text-[#4A291C] hover:text-[#C6A15B] hover:border-[#C6A15B] flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C6A15B]"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
@@ -289,8 +289,8 @@ export const ShopByOccasion: React.FC = () => {
                   }}
                   className={`absolute inset-0 w-full h-full rounded-2xl overflow-hidden border transition-all duration-500 cursor-pointer ${
                     isCenter
-                      ? 'border-[#C89B3C] ring-2 ring-[#C89B3C]/25 shadow-[0_24px_55px_rgba(40,30,20,0.22)]'
-                      : 'border-[#E5E1DC] shadow-xl brightness-[0.88]'
+                      ? 'border-[#C6A15B] ring-2 ring-[#C6A15B]/25 shadow-[0_24px_55px_rgba(40,30,20,0.22)]'
+                      : 'border-[#C6A15B]/35 shadow-xl brightness-[0.88]'
                   }`}
                 >
                   {/* High Quality 3:4 Portrait Occasion Image */}
@@ -311,7 +311,7 @@ export const ShopByOccasion: React.FC = () => {
                     <div
                       className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-xs transition-colors ${
                         isCenter
-                          ? 'bg-[#C89B3C] text-white shadow-md'
+                          ? 'bg-[#C6A15B] text-white shadow-md'
                           : 'bg-black/40 text-white'
                       }`}
                     >
@@ -321,13 +321,13 @@ export const ShopByOccasion: React.FC = () => {
 
                   {/* Bottom Text Content */}
                   <div className="absolute bottom-6 left-6 right-6 text-left text-white z-10 space-y-1 pointer-events-none">
-                    <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-[0.25em] text-[#E7C982]">
+                    <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-[0.25em] text-[#C6A15B]">
                       KUVERAS SELECTION
                     </span>
                     <h3 className="font-serif text-2xl sm:text-3xl font-bold leading-tight">
                       {occ.name}
                     </h3>
-                    <p className="text-xs text-[#EEEAE4] line-clamp-1 font-sans font-light">
+                    <p className="text-xs text-[#C6A15B] line-clamp-1 font-sans font-light">
                       {occ.subtitle}
                     </p>
                   </div>
@@ -341,7 +341,7 @@ export const ShopByOccasion: React.FC = () => {
             type="button"
             onClick={handleNext}
             aria-label="Next occasion"
-            className="absolute right-1 sm:right-4 lg:right-8 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FFFFFF]/95 border border-[#E5E1DC] shadow-md hover:shadow-luxury-sm text-[#2B2723] hover:text-[#C89B3C] hover:border-[#C89B3C] flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
+            className="absolute right-1 sm:right-4 lg:right-8 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FAF6EF]/95 border border-[#C6A15B]/35 shadow-md hover:shadow-luxury-sm text-[#4A291C] hover:text-[#C6A15B] hover:border-[#C6A15B] flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C6A15B]"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
@@ -365,8 +365,8 @@ export const ShopByOccasion: React.FC = () => {
                 onClick={() => setActiveIndex(idx)}
                 className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none ${
                   isCenter
-                    ? 'w-8 bg-[#C89B3C]'
-                    : 'w-2.5 bg-[#E5E1DC] hover:bg-[#C89B3C]/50'
+                    ? 'w-8 bg-[#C6A15B]'
+                    : 'w-2.5 bg-[#C6A15B] hover:bg-[#C6A15B]/50'
                 }`}
               />
             );

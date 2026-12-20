@@ -195,17 +195,17 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     >
       <form
         onSubmit={handleFormSubmit}
-        className={`relative flex items-center w-full h-[52px] lg:h-[56px] bg-[#FFFFFF] border rounded-[8px] transition-all duration-200 cursor-pointer ${
+        className={`relative flex items-center w-full h-[52px] lg:h-[56px] bg-[#FAF6EF] border rounded-[8px] transition-all duration-200 cursor-pointer ${
           isFocused
-            ? 'border-[#C89B3C] ring-2 ring-[#C89B3C]/10 shadow-[0_0_0_2px_rgba(200,155,60,0.10)]'
-            : 'border-[#E5DED5] hover:border-[#C89B3C]'
+            ? 'border-[#C6A15B] ring-2 ring-[#C6A15B]/10 shadow-[0_0_0_2px_rgba(200,155,60,0.10)]'
+            : 'border-[#FAF6EF] hover:border-[#C6A15B]'
         }`}
       >
         {/* Left Search Icon */}
         <button
           type="submit"
           aria-label="Search jewellery"
-          className="pl-4 pr-2 text-[#6F6860] hover:text-[#C89B3C] transition-colors focus:outline-none shrink-0 cursor-pointer"
+          className="pl-4 pr-2 text-[#70432E] hover:text-[#C6A15B] transition-colors focus:outline-none shrink-0 cursor-pointer"
         >
           <Search className="w-5 h-5" />
         </button>
@@ -215,7 +215,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           {/* Animated Placeholder Overlay when input is empty and not actively typing */}
           {!query && (
             <div
-              className={`absolute inset-0 flex items-center pointer-events-none text-[#B7B0A8] text-sm sm:text-base md:text-base font-normal select-none overflow-hidden transition-all duration-400 ${
+              className={`absolute inset-0 flex items-center pointer-events-none text-[#C6A15B] text-sm sm:text-base md:text-base font-normal select-none overflow-hidden transition-all duration-400 ${
                 isFocused ? 'opacity-0' : 'opacity-100'
               }`}
               style={{
@@ -248,7 +248,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             onBlur={handleBlur}
             aria-label="Search jewellery"
             autoComplete="off"
-            className="w-full h-full bg-transparent text-[#2B2723] text-sm sm:text-base font-normal outline-none pr-3 placeholder-transparent"
+            className="w-full h-full bg-transparent text-[#4A291C] text-sm sm:text-base font-normal outline-none pr-3 placeholder-transparent"
             style={{
               fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
             }}
@@ -263,7 +263,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             onClick={onOpenVisualSearch}
             aria-label="Search by image"
             title="Search by image"
-            className="p-2 text-[#756D65] hover:text-[#C89B3C] hover:bg-[#FAF7F0] rounded-full transition-all"
+            className="p-2 text-[#70432E] hover:text-[#C6A15B] hover:bg-[#FAF6EF] rounded-full transition-all"
           >
             <Camera className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
@@ -276,12 +276,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             title="Voice search"
             className={`p-2 rounded-full transition-all ${
               isListening
-                ? 'text-[#7A1010] bg-[#7A1010]/10 animate-pulse ring-2 ring-[#7A1010]/30'
-                : 'text-[#756D65] hover:text-[#C89B3C] hover:bg-[#FAF7F0]'
+                ? 'text-[#70432E] bg-[#70432E]/10 animate-pulse ring-2 ring-[#70432E]/30'
+                : 'text-[#70432E] hover:text-[#C6A15B] hover:bg-[#FAF6EF]'
             }`}
           >
             {isListening ? (
-              <MicOff className="w-5 h-5 sm:w-6 sm:h-6 text-[#7A1010]" />
+              <MicOff className="w-5 h-5 sm:w-6 sm:h-6 text-[#70432E]" />
             ) : (
               <Mic className="w-5 h-5 sm:w-6 sm:h-6" />
             )}

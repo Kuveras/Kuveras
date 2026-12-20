@@ -58,21 +58,21 @@ const CUSTOMER_MOMENTS: CustomerMoment[] = [
 
 export const CustomerGallerySection: React.FC = () => {
   return (
-    <section className="py-16 sm:py-20 bg-[#FFFDF8] border-b border-[#E8E1D8] relative">
+    <section className="py-16 sm:py-20 bg-[#FAF6EF] border-b border-[#C6A15B]/35 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#FAF0F0] border border-[#7A1010]/20 text-[#7A1010] text-[11px] font-sans font-bold uppercase tracking-[0.25em] rounded-full">
-            <Heart className="w-3.5 h-3.5 text-[#C89B3C] fill-[#C89B3C]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#FAF6EF] border border-[#70432E]/20 text-[#70432E] text-[11px] font-sans font-bold uppercase tracking-[0.25em] rounded-full">
+            <Heart className="w-3.5 h-3.5 text-[#C6A15B] fill-[#C6A15B]" />
             <span>Real Kuveras Brides &amp; Patrons</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-5xl text-[#171512] font-normal leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl text-[#4A291C] font-normal leading-tight">
             Moments That Become <br />
-            <span className="italic text-[#7A1010]">Cherished Memories</span>
+            <span className="italic text-[#70432E]">Cherished Memories</span>
           </h2>
 
-          <p className="font-sans text-xs sm:text-sm text-[#6F675E] leading-relaxed max-w-2xl mx-auto">
+          <p className="font-sans text-xs sm:text-sm text-[#70432E] leading-relaxed max-w-2xl mx-auto">
             Discover real brides and celebrants who adorned Kuveras for their most celebrated days across Delhi NCR &amp; Pan-India.
           </p>
         </div>
@@ -82,16 +82,16 @@ export const CustomerGallerySection: React.FC = () => {
           {CUSTOMER_MOMENTS.map((moment) => (
             <div
               key={moment.id}
-              className="bg-[#FFFFFF] border border-[#E8E1D8] group overflow-hidden shadow-xs hover:border-[#C89B3C] transition-all duration-300 flex flex-col justify-between"
+              className="bg-[#FAF6EF] border border-[#C6A15B]/35 group overflow-hidden shadow-xs hover:border-[#C6A15B] transition-all duration-300 flex flex-col justify-between"
             >
               {/* Image Frame */}
-              <div className="aspect-4/5 w-full bg-[#FAF7F0] overflow-hidden relative">
+              <div className="aspect-4/5 w-full bg-[#FAF6EF] overflow-hidden relative">
                 <SafeImage
                   src={moment.image}
                   alt={moment.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute top-3 left-3 bg-[#7A1010] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 shadow-sm">
+                <div className="absolute top-3 left-3 bg-[#70432E] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 shadow-sm">
                   {moment.event}
                 </div>
                 <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-xs text-white text-[10px] font-semibold px-2 py-0.5">
@@ -102,12 +102,12 @@ export const CustomerGallerySection: React.FC = () => {
               {/* Text Info */}
               <div className="p-5 space-y-3">
                 <div>
-                  <h4 className="font-serif text-lg font-bold text-[#171512]">{moment.name}</h4>
-                  <p className="text-[11px] font-semibold text-[#C89B3C] uppercase tracking-wider">
+                  <h4 className="font-serif text-lg font-bold text-[#4A291C]">{moment.name}</h4>
+                  <p className="text-[11px] font-semibold text-[#C6A15B] uppercase tracking-wider">
                     {moment.role} • {moment.jewelleryWorn}
                   </p>
                 </div>
-                <p className="font-serif italic text-xs text-[#6F675E] leading-relaxed">
+                <p className="font-serif italic text-xs text-[#70432E] leading-relaxed">
                   "{moment.quote}"
                 </p>
               </div>
@@ -116,12 +116,12 @@ export const CustomerGallerySection: React.FC = () => {
         </div>
 
         {/* Share your look banner */}
-        <div className="bg-[#FAF0F0] border border-[#7A1010]/20 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="bg-[#FAF6EF] border border-[#70432E]/20 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="space-y-1">
-            <h4 className="font-serif text-xl font-bold text-[#171512]">
+            <h4 className="font-serif text-xl font-bold text-[#4A291C]">
               Were You a Kuveras Bride or Celebrant?
             </h4>
-            <p className="text-xs text-[#6F675E]">
+            <p className="text-xs text-[#70432E]">
               Tag us @KuverasShop or send your wedding portraits on WhatsApp to be featured in our official gallery.
             </p>
           </div>
@@ -129,9 +129,9 @@ export const CustomerGallerySection: React.FC = () => {
             href="https://wa.me/919910204680?text=Hi%20Kuveras!%20I%20would%20like%20to%20share%20my%20photos%20wearing%20Kuveras%20jewellery."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#7A1010] hover:bg-[#540808] text-white text-xs font-bold uppercase tracking-widest transition-colors shadow-sm shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#70432E] hover:bg-[#4A291C] text-white text-xs font-bold uppercase tracking-widest transition-colors shadow-sm shrink-0"
           >
-            <MessageCircle className="w-4 h-4 text-[#E7C982]" />
+            <MessageCircle className="w-4 h-4 text-[#C6A15B]" />
             <span>Submit Photos on WhatsApp</span>
           </a>
         </div>

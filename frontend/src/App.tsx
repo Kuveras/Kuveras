@@ -60,7 +60,7 @@ export const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#171512] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-[#FAF6EF] text-[#4A291C] font-sans antialiased">
       <ScrollToTop />
       {/* Unified 3-Tier KUVERAS Header (Offer Bar + Main Header + Navigation) */}
       <Header />

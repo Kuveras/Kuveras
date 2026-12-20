@@ -26,17 +26,17 @@ export const LatestProductsTabs: React.FC = () => {
   const currentProducts = getFilteredProducts();
 
   return (
-    <section className="py-16 bg-[#FAF8F5]">
+    <section className="py-16 bg-[#FAF6EF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header & Tabs */}
         <div className="flex flex-col items-center text-center space-y-4 mb-12">
-          <div className="flex items-center gap-2 text-[#C5A059] text-xs font-semibold uppercase tracking-[0.25em]">
+          <div className="flex items-center gap-2 text-[#C6A15B] text-xs font-semibold uppercase tracking-[0.25em]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Curated Collections</span>
             <Sparkles className="w-3.5 h-3.5" />
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#111111] font-bold">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#4A291C] font-bold">
             Discover Our Latest Creations
           </h2>
 
@@ -53,8 +53,8 @@ export const LatestProductsTabs: React.FC = () => {
                 onClick={() => setActiveTab(tab.id as TabType)}
                 className={`px-5 py-2 text-xs font-semibold uppercase tracking-widest transition-all duration-300 border ${
                   activeTab === tab.id
-                    ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
-                    : 'bg-[#FFFDF9] text-[#7A736E] border-[#E8E2D9] hover:border-[#D4AF37] hover:text-[#111111]'
+                    ? 'bg-[#4A291C] text-white border-[#4A291C] shadow-sm'
+                    : 'bg-[#FAF6EF] text-[#70432E] border-[#C6A15B]/35 hover:border-[#C6A15B] hover:text-[#4A291C]'
                 }`}
               >
                 {tab.label}

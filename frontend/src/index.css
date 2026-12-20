@@ -1,30 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-kuveras-bg: #FFFDF8;
-  --color-kuveras-bg-secondary: #FAF7F0;
-  --color-kuveras-cream: #F5EFE5;
-  --color-kuveras-beige: #EDE3D4;
-  --color-kuveras-text: #171512;
-  --color-kuveras-muted: #6F675E;
-  --color-kuveras-gold: #C89B3C;
-  --color-kuveras-gold-luxury: #D4AF37;
-  --color-kuveras-champagne: #E7C982;
-  --color-kuveras-maroon: #7A1010;
-  --color-kuveras-maroon-deep: #540808;
-  --color-kuveras-blue: #173B7A;
-  --color-kuveras-blue-deep: #0B214A;
-  --color-kuveras-blush: #FAF0F0;
-  --color-kuveras-blush-accent: #E8C5C8;
-  --color-kuveras-white: #FFFFFF;
+  --color-kuveras-bg: #FAF6EF;
+  --color-kuveras-bg-secondary: #FAF6EF;
+  --color-kuveras-cream: #FAF6EF;
+  --color-kuveras-beige: #C6A15B;
+  --color-kuveras-text: #4A291C;
+  --color-kuveras-muted: #70432E;
+  --color-kuveras-gold: #C6A15B;
+  --color-kuveras-gold-luxury: #C6A15B;
+  --color-kuveras-champagne: #C6A15B;
+  --color-kuveras-chestnut: #70432E;
+  --color-kuveras-chestnut-deep: #4A291C;
+  --color-kuveras-ivory: #FAF6EF;
+  --color-kuveras-maroon: #70432E;
+  --color-kuveras-maroon-deep: #4A291C;
+  --color-kuveras-blue: #70432E;
+  --color-kuveras-blue-deep: #4A291C;
+  --color-kuveras-blush: #FAF6EF;
+  --color-kuveras-blush-accent: #C6A15B;
+  --color-kuveras-white: #FAF6EF;
 
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", Inter, sans-serif;
 }
 
 body {
-  background-color: #FFFDF8;
-  color: #171512;
+  background-color: #FAF6EF;
+  color: #4A291C;
   font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: hidden;
 }
@@ -40,16 +43,16 @@ h1, h2, h3, h4, .font-serif {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFFDF8;
+  background: #FAF6EF;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(200, 155, 60, 0.4);
+  background: rgba(198, 161, 91, 0.55);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C89B3C;
+  background: #C6A15B;
 }
 
 /* Custom Animations */
@@ -64,8 +67,8 @@ h1, h2, h3, h4, .font-serif {
 }
 
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 15px rgba(200, 155, 60, 0.25); }
-  50% { box-shadow: 0 0 25px rgba(200, 155, 60, 0.5); }
+  0%, 100% { box-shadow: 0 0 15px rgba(198, 161, 91, 0.22); }
+  50% { box-shadow: 0 0 25px rgba(198, 161, 91, 0.42); }
 }
 
 @keyframes shimmer {
@@ -87,13 +90,11 @@ h1, h2, h3, h4, .font-serif {
 
 /* Luxury Indian Filigree & Card styling */
 .border-gold-gradient {
-  border-image: linear-gradient(to right, #C89B3C, #F5EFE5, #C89B3C) 1;
+  border-image: linear-gradient(to right, #C6A15B, #FAF6EF, #C6A15B) 1;
 }
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #8C6D23 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #C6A15B;
 }
 
 /* Global Interactive Element Pointer & Focus Rule (KUVERAS Standard) */
@@ -111,7 +112,7 @@ summary,
 }
 
 :focus-visible {
-  outline: 2px solid #C89B3C !important;
+  outline: 2px solid #C6A15B !important;
   outline-offset: 2px;
 }
 

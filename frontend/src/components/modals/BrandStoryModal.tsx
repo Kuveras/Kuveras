@@ -16,31 +16,31 @@ export const BrandStoryModal: React.FC = () => {
       />
 
       {/* Modal Content */}
-      <div className="relative w-full max-w-2xl bg-[#FFFDF9] border border-[#D4AF37]/50 shadow-2xl overflow-hidden animate-fade-in z-10 max-h-[85vh] flex flex-col p-6 sm:p-10">
+      <div className="relative w-full max-w-2xl bg-[#FAF6EF] border border-[#C6A15B]/50 shadow-2xl overflow-hidden animate-fade-in z-10 max-h-[85vh] flex flex-col p-6 sm:p-10">
         <button
           onClick={() => setIsBrandStoryOpen(false)}
-          className="absolute top-4 right-4 p-2 text-[#7A736E] hover:text-[#111111]"
+          className="absolute top-4 right-4 p-2 text-[#70432E] hover:text-[#4A291C]"
           aria-label="Close brand story modal"
         >
           <X className="w-6 h-6" />
         </button>
 
         <div className="overflow-y-auto pr-2 space-y-6">
-          <div className="text-center space-y-2 border-b border-[#E8E2D9] pb-6">
-            <div className="flex justify-center items-center gap-2 text-[#D4AF37]">
+          <div className="text-center space-y-2 border-b border-[#C6A15B]/35 pb-6">
+            <div className="flex justify-center items-center gap-2 text-[#C6A15B]">
               <Sparkles className="w-5 h-5" />
               <Crown className="w-6 h-6" />
               <Sparkles className="w-5 h-5" />
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#111111] font-bold">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#4A291C] font-bold">
               Where Heritage Becomes Eternal Elegance
             </h2>
-            <span className="text-xs uppercase tracking-[0.25em] text-[#C5A059] font-medium block">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#C6A15B] font-medium block">
               Jewellery that Carries a Legacy — The Soul of Kuveras Fine Jewellery
             </span>
           </div>
 
-          <div className="space-y-4 text-xs sm:text-sm text-[#7A736E] leading-relaxed font-sans">
+          <div className="space-y-4 text-xs sm:text-sm text-[#70432E] leading-relaxed font-sans">
             <p>
               Kuveras might be just another brand name for you, but for us it is where every creation carries the weight of legacy, royal devotion, and the pureness of grace.
             </p>
@@ -55,10 +55,10 @@ export const BrandStoryModal: React.FC = () => {
             </p>
           </div>
 
-          <div className="pt-4 border-t border-[#E8E2D9] flex justify-end">
+          <div className="pt-4 border-t border-[#C6A15B]/35 flex justify-end">
             <button
               onClick={() => setIsBrandStoryOpen(false)}
-              className="px-6 py-2.5 bg-[#111111] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#C5A059] transition-colors"
+              className="px-6 py-2.5 bg-[#4A291C] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#C6A15B] transition-colors"
             >
               Close Story
             </button>

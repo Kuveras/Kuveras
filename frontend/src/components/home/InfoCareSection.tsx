@@ -24,13 +24,13 @@ export const InfoCareSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 bg-[#FAF8F5] border-b border-[#E8E2D9]">
+    <section className="py-16 bg-[#FAF6EF] border-b border-[#C6A15B]/35">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059] block mb-1">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A15B] block mb-1">
             Essential Care Guidelines
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#111111]">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A291C]">
             Jewellery Craft & Maintenance
           </h2>
         </div>
@@ -41,10 +41,10 @@ export const InfoCareSection: React.FC = () => {
             return (
               <div
                 key={card.title}
-                className="bg-[#FFFDF9] border border-[#E8E2D9] p-6 shadow-sm hover:shadow-luxury transition-all duration-300 flex flex-col justify-between"
+                className="bg-[#FAF6EF] border border-[#C6A15B]/35 p-6 shadow-sm hover:shadow-luxury transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="aspect-video w-full overflow-hidden mb-6 border border-[#E8E2D9]">
+                  <div className="aspect-video w-full overflow-hidden mb-6 border border-[#C6A15B]/35">
                     <img
                       src={card.image}
                       alt={card.title}
@@ -53,13 +53,13 @@ export const InfoCareSection: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2 mb-3">
-                    <IconComponent className="w-5 h-5 text-[#D4AF37]" />
-                    <h3 className="font-serif text-xl font-bold text-[#111111] tracking-wider uppercase">
+                    <IconComponent className="w-5 h-5 text-[#C6A15B]" />
+                    <h3 className="font-serif text-xl font-bold text-[#4A291C] tracking-wider uppercase">
                       {card.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-[#7A736E] leading-relaxed font-sans">
+                  <p className="text-xs text-[#70432E] leading-relaxed font-sans">
                     {card.description}
                   </p>
                 </div>

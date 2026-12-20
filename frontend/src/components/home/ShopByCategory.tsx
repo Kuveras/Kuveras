@@ -21,13 +21,13 @@ export const ShopByCategory: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 bg-[#FFFDF8] border-b border-[#E8E2D9]">
+    <section className="py-16 bg-[#FAF6EF] border-b border-[#C6A15B]/35">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C89B3C] block mb-1">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A15B] block mb-1">
             Visual Directory
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#171512]">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A291C]">
             Shop By Style Category
           </h2>
         </div>
@@ -37,7 +37,7 @@ export const ShopByCategory: React.FC = () => {
             <Link
               key={cat.title}
               to={cat.link}
-              className="group relative aspect-[3/2] w-full overflow-hidden border border-[#E8E2D9] hover:border-[#C89B3C]/60 shadow-luxury hover:shadow-luxury-lg transition-all duration-500 block"
+              className="group relative aspect-[3/2] w-full overflow-hidden border border-[#C6A15B]/35 hover:border-[#C6A15B]/60 shadow-luxury hover:shadow-luxury-lg transition-all duration-500 block"
             >
               <img
                 src={cat.image}
@@ -46,13 +46,13 @@ export const ShopByCategory: React.FC = () => {
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
-                <span className="text-[11px] sm:text-xs font-medium tracking-[0.2em] text-[#E7C982] uppercase block mb-1.5">
+                <span className="text-[11px] sm:text-xs font-medium tracking-[0.2em] text-[#C6A15B] uppercase block mb-1.5">
                   {cat.subtitle}
                 </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#FFFDF8] mb-3">
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#FAF6EF] mb-3">
                   {cat.title}
                 </h3>
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#D4AF37] group-hover:translate-x-1 transition-transform duration-300">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C6A15B] group-hover:translate-x-1 transition-transform duration-300">
                   <span>Explore Collection</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>

@@ -73,15 +73,15 @@ export const StoreLocatorModal: React.FC<StoreLocatorModalProps> = ({
 
       <div
         ref={modalRef}
-        className="relative w-full max-w-3xl bg-[#FFFFFF] border border-[#E5E1DC] rounded-[4px] shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col animate-fade-in"
+        className="relative w-full max-w-3xl bg-[#FAF6EF] border border-[#C6A15B]/35 rounded-[4px] shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col animate-fade-in"
       >
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#EEEAE4] flex items-center justify-between bg-[#FFFDF8]">
+        <div className="px-6 py-5 border-b border-[#C6A15B]/35 flex items-center justify-between bg-[#FAF6EF]">
           <div>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-[#C89B3C] block">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-[#C6A15B] block">
               Boutique Finder & Delivery Concierge
             </span>
-            <h3 id="store-locator-title" className="font-serif text-2xl font-normal text-[#2B2723]">
+            <h3 id="store-locator-title" className="font-serif text-2xl font-normal text-[#4A291C]">
               Stores & Delivery Across Delhi
             </h3>
           </div>
@@ -89,7 +89,7 @@ export const StoreLocatorModal: React.FC<StoreLocatorModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="p-1.5 text-[#7A736E] hover:text-[#2B2723] rounded transition-colors"
+            className="p-1.5 text-[#70432E] hover:text-[#4A291C] rounded transition-colors"
           >
             <X className="w-5 h-5 stroke-[1.5]" />
           </button>
@@ -101,29 +101,29 @@ export const StoreLocatorModal: React.FC<StoreLocatorModalProps> = ({
             {STORES_CONFIG.map((store) => (
               <div
                 key={store.id}
-                className="p-5 bg-[#FFFDF8] border border-[#EEEAE4] hover:border-[#C89B3C] rounded transition-all space-y-3"
+                className="p-5 bg-[#FAF6EF] border border-[#C6A15B]/35 hover:border-[#C6A15B] rounded transition-all space-y-3"
               >
-                <div className="flex items-center justify-between border-b border-[#EEEAE4] pb-2">
-                  <span className="text-[10px] font-semibold tracking-widest text-[#C89B3C] uppercase">
+                <div className="flex items-center justify-between border-b border-[#C6A15B]/35 pb-2">
+                  <span className="text-[10px] font-semibold tracking-widest text-[#C6A15B] uppercase">
                     {store.city}
                   </span>
                 </div>
 
-                <h4 className="font-serif text-base font-normal text-[#2B2723]">
+                <h4 className="font-serif text-base font-normal text-[#4A291C]">
                   {store.title}
                 </h4>
 
-                <div className="space-y-1.5 text-xs text-[#7A736E] font-sans">
+                <div className="space-y-1.5 text-xs text-[#70432E] font-sans">
                   <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-[#C89B3C] shrink-0 mt-0.5 stroke-[1.5]" />
+                    <MapPin className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5 stroke-[1.5]" />
                     <span>{store.address}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-[#C89B3C] shrink-0 stroke-[1.5]" />
+                    <Phone className="w-4 h-4 text-[#C6A15B] shrink-0 stroke-[1.5]" />
                     <span>{store.phone}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#C89B3C] shrink-0 stroke-[1.5]" />
+                    <Clock className="w-4 h-4 text-[#C6A15B] shrink-0 stroke-[1.5]" />
                     <span>{store.hours}</span>
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export const StoreLocatorModal: React.FC<StoreLocatorModalProps> = ({
                     )}%20boutique.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#7A1010] hover:bg-[#540808] text-white text-xs font-medium uppercase tracking-wider transition-colors rounded-[2px]"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#70432E] hover:bg-[#4A291C] text-white text-xs font-medium uppercase tracking-wider transition-colors rounded-[2px]"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>WhatsApp Concierge</span>

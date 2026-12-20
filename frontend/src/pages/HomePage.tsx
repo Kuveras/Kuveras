@@ -18,7 +18,7 @@ import { BrandStorySection } from '../components/home/BrandStorySection';
 export const HomePage: React.FC = () => {
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://kuverasshop.com';
   return (
-    <div className="animate-fade-in bg-[#FFFDF8]">
+    <div className="animate-fade-in bg-[#FAF6EF]">
       <SeoHead
         title="Kuveras | Premium Luxury Indian & Ethnic Jewellery Boutique"
         description="Discover Kuveras - Where heritage becomes eternal elegance. Buy or rent handcrafted Kundan, Rajwadi, Temple, Cubic Zirconia & Ethnic Bridal Jewellery Sets online."

@@ -51,12 +51,12 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
     <div
       role="listbox"
       onMouseDown={(e) => e.preventDefault()}
-      className="absolute top-[calc(100%+6px)] left-0 w-full bg-[#FFFFFF] border border-[#E5E1DC] rounded-[4px] shadow-lg overflow-hidden z-50 animate-fade-in-fast max-h-[460px] overflow-y-auto"
+      className="absolute top-[calc(100%+6px)] left-0 w-full bg-[#FAF6EF] border border-[#C6A15B]/35 rounded-[4px] shadow-lg overflow-hidden z-50 animate-fade-in-fast max-h-[460px] overflow-y-auto"
     >
-      <div className="p-4 sm:p-5 space-y-5 divide-y divide-[#EEEAE4]">
+      <div className="p-4 sm:p-5 space-y-5 divide-y divide-[#C6A15B]">
         {/* POPULAR SEARCHES */}
         <div>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C89B3C] block mb-2 font-sans">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6A15B] block mb-2 font-sans">
             Popular Searches
           </span>
           <div className="flex flex-wrap gap-2">
@@ -65,7 +65,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                 key={term}
                 type="button"
                 onClick={() => handleSearchClick(term)}
-                className="px-3 py-1.5 text-xs text-[#2B2723] bg-[#FAFAF8] hover:bg-[#FFFDF8] hover:text-[#C89B3C] border border-[#EEEAE4] hover:border-[#C89B3C] rounded transition-all duration-150 font-sans"
+                className="px-3 py-1.5 text-xs text-[#4A291C] bg-[#FAF6EF] hover:bg-[#FAF6EF] hover:text-[#C6A15B] border border-[#C6A15B]/35 hover:border-[#C6A15B] rounded transition-all duration-150 font-sans"
               >
                 {term}
               </button>
@@ -76,7 +76,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
         {/* PRODUCTS */}
         <div className="pt-4">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C89B3C] block font-sans">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6A15B] block font-sans">
               Products {trimmed ? `(${matchingProducts.length})` : ''}
             </span>
             {trimmed && matchingProducts.length > 0 && (
@@ -86,7 +86,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                   onClose();
                   navigate(`/shop?search=${encodeURIComponent(query)}`);
                 }}
-                className="text-xs text-[#2B2723] hover:text-[#C89B3C] transition-colors"
+                className="text-xs text-[#4A291C] hover:text-[#C6A15B] transition-colors"
               >
                 View all results →
               </button>
@@ -94,7 +94,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
           </div>
 
           {displayedProducts.length === 0 ? (
-            <p className="text-xs text-[#6F675E] py-3">
+            <p className="text-xs text-[#70432E] py-3">
               No jewellery items found matching &ldquo;{query.trim()}&rdquo;.
             </p>
           ) : (
@@ -104,9 +104,9 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                   key={product.id}
                   to={`/product/${product.slug}`}
                   onClick={onClose}
-                  className="flex items-center gap-3 p-2 rounded hover:bg-[#FFFDF8] border border-transparent hover:border-[#EEEAE4] transition-all cursor-pointer group"
+                  className="flex items-center gap-3 p-2 rounded hover:bg-[#FAF6EF] border border-transparent hover:border-[#C6A15B]/35 transition-all cursor-pointer group"
                 >
-                  <div className="w-12 h-14 bg-[#FAF8F5] overflow-hidden rounded shrink-0 border border-[#E5E1DC]">
+                  <div className="w-12 h-14 bg-[#FAF6EF] overflow-hidden rounded shrink-0 border border-[#C6A15B]/35">
                     <SafeImage
                       src={product.images[0]}
                       alt={product.name}
@@ -114,22 +114,22 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-[9px] uppercase font-medium text-[#C89B3C] tracking-wider block truncate">
+                    <span className="text-[9px] uppercase font-medium text-[#C6A15B] tracking-wider block truncate">
                       {product.category}
                     </span>
-                    <h4 className="text-xs font-serif font-normal text-[#2B2723] group-hover:text-[#C89B3C] truncate transition-colors">
+                    <h4 className="text-xs font-serif font-normal text-[#4A291C] group-hover:text-[#C6A15B] truncate transition-colors">
                       {product.name}
                     </h4>
                     <div className="flex items-center gap-1.5 mt-0.5 font-sans">
-                      <span className="text-xs font-semibold text-[#2B2723]">
+                      <span className="text-xs font-semibold text-[#4A291C]">
                         {formatINR(product.salePrice)}
                       </span>
                       {product.price > product.salePrice && (
-                        <span className="text-[10px] text-[#8C8175] line-through">
+                        <span className="text-[10px] text-[#70432E] line-through">
                           {formatINR(product.price)}
                         </span>
                       )}
-                      <span className="text-[10px] font-semibold text-[#0B5D3B] ml-1">
+                      <span className="text-[10px] font-semibold text-[#70432E] ml-1">
                         Rent (30%): {formatINR(product.rentalPrice)}
                       </span>
                     </div>

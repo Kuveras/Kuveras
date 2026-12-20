@@ -47,16 +47,16 @@ export const OfferBar: React.FC = () => {
     <div
       role="region"
       aria-label="Promotional Offers & Brand Highlights"
-      className="w-full bg-[#7A1010] text-[#FFFDF8] h-[34px] sm:h-[38px] flex items-center justify-center overflow-hidden relative z-40 px-4 border-b border-[#540808]"
+      className="w-full bg-[#4A291C] text-[#FAF6EF] h-[34px] sm:h-[38px] flex items-center justify-center overflow-hidden relative z-40 px-4 border-b border-[#C6A15B]/40"
     >
       <div className="max-w-7xl mx-auto w-full text-center flex items-center justify-center overflow-hidden h-full">
         {prefersReducedMotion ? (
-          <span className="text-[11px] sm:text-[13px] md:text-sm font-medium tracking-wide whitespace-nowrap text-white">
+          <span className="text-[11px] sm:text-[13px] md:text-sm font-medium tracking-wide whitespace-nowrap text-[#FAF6EF]">
             {OFFERS[0]}
           </span>
         ) : (
           <div
-            className={`text-[11px] sm:text-[12px] md:text-[13px] font-medium tracking-wider whitespace-nowrap transition-all duration-500 ease-in-out font-sans ${
+            className={`text-[11px] sm:text-[12px] md:text-[13px] font-medium tracking-wider whitespace-nowrap transition-all duration-500 ease-in-out font-sans text-[#FAF6EF] ${
               isAnimating
                 ? 'opacity-0 translate-x-[30px]'
                 : 'opacity-100 translate-x-0'

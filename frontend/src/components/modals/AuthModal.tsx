@@ -42,10 +42,10 @@ export const AuthModal: React.FC = () => {
       />
 
       {/* Box */}
-      <div className="relative w-full max-w-md bg-[#FFFDF9] border border-[#E8E2D9] shadow-2xl overflow-hidden animate-fade-in z-10 p-6 sm:p-8">
+      <div className="relative w-full max-w-md bg-[#FAF6EF] border border-[#C6A15B]/35 shadow-2xl overflow-hidden animate-fade-in z-10 p-6 sm:p-8">
         <button
           onClick={() => setIsAuthOpen(false)}
-          className="absolute top-3 right-3 p-2 text-[#7A736E] hover:text-[#111111]"
+          className="absolute top-3 right-3 p-2 text-[#70432E] hover:text-[#4A291C]"
           aria-label="Close authentication modal"
         >
           <X className="w-5 h-5" />
@@ -53,17 +53,17 @@ export const AuthModal: React.FC = () => {
 
         {user ? (
           <div className="text-center space-y-4 py-4">
-            <div className="w-16 h-16 rounded-full bg-[#FAF8F5] border border-[#D4AF37] mx-auto flex items-center justify-center text-[#D4AF37]">
+            <div className="w-16 h-16 rounded-full bg-[#FAF6EF] border border-[#C6A15B] mx-auto flex items-center justify-center text-[#C6A15B]">
               <Crown className="w-8 h-8" />
             </div>
-            <h3 className="font-serif text-2xl font-bold text-[#111111]">
+            <h3 className="font-serif text-2xl font-bold text-[#4A291C]">
               Greetings, {user.name}
             </h3>
-            <p className="text-xs text-[#7A736E]">{user.email}</p>
+            <p className="text-xs text-[#70432E]">{user.email}</p>
             <div className="pt-4 space-y-2">
               <button
                 onClick={handleLogout}
-                className="w-full py-2.5 bg-[#7A1010] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#540808] transition-colors"
+                className="w-full py-2.5 bg-[#70432E] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#4A291C] transition-colors"
               >
                 Sign Out
               </button>
@@ -74,19 +74,19 @@ export const AuthModal: React.FC = () => {
             {/* Logo */}
             <div className="text-center mb-6">
               <KuverasLogo className="w-36 mx-auto mb-2" showSubtext={false} />
-              <p className="text-xs text-[#7A736E] mt-1 font-sans">
+              <p className="text-xs text-[#70432E] mt-1 font-sans">
                 Sign in to access your wishlist, order history, and exclusive rental privileges.
               </p>
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-[#E8E2D9] mb-6">
+            <div className="flex border-b border-[#C6A15B]/35 mb-6">
               <button
                 onClick={() => setActiveTab('login')}
                 className={`flex-1 py-2 text-xs font-semibold uppercase tracking-wider transition-colors border-b-2 ${
                   activeTab === 'login'
-                    ? 'border-[#D4AF37] text-[#111111]'
-                    : 'border-transparent text-[#7A736E]'
+                    ? 'border-[#C6A15B] text-[#4A291C]'
+                    : 'border-transparent text-[#70432E]'
                 }`}
               >
                 Sign In
@@ -95,8 +95,8 @@ export const AuthModal: React.FC = () => {
                 onClick={() => setActiveTab('register')}
                 className={`flex-1 py-2 text-xs font-semibold uppercase tracking-wider transition-colors border-b-2 ${
                   activeTab === 'register'
-                    ? 'border-[#D4AF37] text-[#111111]'
-                    : 'border-transparent text-[#7A736E]'
+                    ? 'border-[#C6A15B] text-[#4A291C]'
+                    : 'border-transparent text-[#70432E]'
                 }`}
               >
                 Create Account
@@ -107,7 +107,7 @@ export const AuthModal: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               {activeTab === 'register' && (
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#4A291C] mb-1">
                     Full Name
                   </label>
                   <div className="relative">
@@ -118,14 +118,14 @@ export const AuthModal: React.FC = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Princess Kamini"
-                      className="w-full bg-[#FAF8F5] border border-[#E8E2D9] pl-9 pr-3 py-2 text-xs text-[#111111] focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#FAF6EF] border border-[#C6A15B]/35 pl-9 pr-3 py-2 text-xs text-[#4A291C] focus:outline-none focus:border-[#C6A15B]"
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#4A291C] mb-1">
                   Email Address
                 </label>
                 <div className="relative">
@@ -136,13 +136,13 @@ export const AuthModal: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full bg-[#FAF8F5] border border-[#E8E2D9] pl-9 pr-3 py-2 text-xs text-[#111111] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#FAF6EF] border border-[#C6A15B]/35 pl-9 pr-3 py-2 text-xs text-[#4A291C] focus:outline-none focus:border-[#C6A15B]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#4A291C] mb-1">
                   Password
                 </label>
                 <div className="relative">
@@ -153,14 +153,14 @@ export const AuthModal: React.FC = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-[#FAF8F5] border border-[#E8E2D9] pl-9 pr-3 py-2 text-xs text-[#111111] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#FAF6EF] border border-[#C6A15B]/35 pl-9 pr-3 py-2 text-xs text-[#4A291C] focus:outline-none focus:border-[#C6A15B]"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 bg-[#111111] hover:bg-[#C5A059] text-white text-xs font-semibold uppercase tracking-widest transition-colors mt-2"
+                className="w-full py-3 bg-[#4A291C] hover:bg-[#C6A15B] text-white text-xs font-semibold uppercase tracking-widest transition-colors mt-2"
               >
                 {activeTab === 'login' ? 'Sign In To Account' : 'Register Account'}
               </button>

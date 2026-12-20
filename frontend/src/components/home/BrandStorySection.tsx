@@ -7,18 +7,18 @@ export const BrandStorySection: React.FC = () => {
   const { setIsBrandStoryOpen } = useUI();
 
   return (
-    <section className="py-16 lg:py-24 bg-[#FAF7F0] border-b border-[#EDE3D4]">
+    <section className="py-16 lg:py-24 bg-[#FAF6EF] border-b border-[#C6A15B]/35">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Image Composition */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-4/5 w-full bg-[#FFFDF8] border border-[#EDE3D4] p-3 shadow-luxury">
+            <div className="relative aspect-4/5 w-full bg-[#FAF6EF] border border-[#C6A15B]/35 p-3 shadow-luxury">
               <img
                 src="/images/brand-legacy/kuveras-bridal.jpg"
                 alt="Kuveras Heritage Craftsmanship"
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute -bottom-5 -right-5 bg-[#FFFDF8] p-4 border border-[#C89B3C]/50 shadow-xl hidden sm:flex items-center gap-3">
+              <div className="absolute -bottom-5 -right-5 bg-[#FAF6EF] p-4 border border-[#C6A15B]/50 shadow-xl hidden sm:flex items-center gap-3">
                 <KuverasLogo showSubtext={false} className="w-28" />
               </div>
             </div>
@@ -26,16 +26,16 @@ export const BrandStorySection: React.FC = () => {
 
           {/* Right Column: Story Copy */}
           <div className="lg:col-span-6 space-y-6">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#7A1010] block">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#70432E] block">
               Our Brand Legacy
             </span>
 
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171512] leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4A291C] leading-tight">
               Where Heritage Becomes <br />
-              <span className="italic font-normal text-[#C89B3C]">Eternal Elegance</span>
+              <span className="italic font-normal text-[#C6A15B]">Eternal Elegance</span>
             </h2>
 
-            <div className="space-y-4 text-xs sm:text-sm text-[#6F675E] leading-relaxed font-sans">
+            <div className="space-y-4 text-xs sm:text-sm text-[#70432E] leading-relaxed font-sans">
               <p>
                 Kuveras might be just another brand name for you, but for us it is where every creation carries the weight of legacy and the pureness of grace.
               </p>
@@ -50,10 +50,10 @@ export const BrandStorySection: React.FC = () => {
             <div className="pt-2">
               <button
                 onClick={() => setIsBrandStoryOpen(true)}
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#171512] hover:text-[#C89B3C] transition-colors group"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#4A291C] hover:text-[#C6A15B] transition-colors group"
               >
                 <span>Show More</span>
-                <ArrowRight className="w-4 h-4 text-[#C89B3C] group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-[#C6A15B] group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </div>

@@ -31,7 +31,7 @@ export const Accordion: React.FC<AccordionProps> = ({
   };
 
   return (
-    <div className="divide-y divide-[#E8E2D9] border-t border-b border-[#E8E2D9]">
+    <div className="divide-y divide-[#C6A15B]/25 border-t border-b border-[#C6A15B]/35">
       {items.map((item) => {
         const isOpen = openIds.includes(item.id);
         return (
@@ -41,17 +41,17 @@ export const Accordion: React.FC<AccordionProps> = ({
               className="w-full flex items-center justify-between text-left focus:outline-none group py-1"
               aria-expanded={isOpen}
             >
-              <span className="font-serif text-lg text-[#1A1A1A] group-hover:text-[#C5A059] transition-colors font-medium">
+              <span className="font-serif text-lg text-[#4A291C] group-hover:text-[#C6A15B] transition-colors font-medium">
                 {item.title}
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-[#7A736E] group-hover:text-[#C5A059] transition-transform duration-300 ${
-                  isOpen ? 'transform rotate-180 text-[#C5A059]' : ''
+                className={`w-5 h-5 text-[#70432E] group-hover:text-[#C6A15B] transition-transform duration-300 ${
+                  isOpen ? 'transform rotate-180 text-[#C6A15B]' : ''
                 }`}
               />
             </button>
             {isOpen && (
-              <div className="mt-3 text-sm text-[#7A736E] leading-relaxed font-sans animate-fade-in pr-4">
+              <div className="mt-3 text-sm text-[#70432E] leading-relaxed font-sans animate-fade-in pr-4">
                 {item.content}
               </div>
             )}

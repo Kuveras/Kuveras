@@ -76,12 +76,12 @@ export const CampaignCarousel: React.FC = () => {
 
   return (
     <section
-      className="relative w-full bg-[#0A0D0B] overflow-hidden py-4 sm:py-6"
+      className="relative w-full bg-[#4A291C] overflow-hidden py-4 sm:py-6"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-        <div className="relative w-full rounded-lg overflow-hidden border border-[#E7C982]/30 shadow-2xl bg-[#000000]">
+        <div className="relative w-full rounded-lg overflow-hidden border border-[#C6A15B]/30 shadow-2xl bg-[#000000]">
           {/* Main Carousel with exact banner aspect ratio 1024:506 */}
           <div
             className="relative w-full overflow-hidden flex items-center justify-center"
@@ -112,7 +112,7 @@ export const CampaignCarousel: React.FC = () => {
               type="button"
               onClick={handlePrev}
               aria-label="Previous Slide"
-              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#0A0D0B]/60 hover:bg-[#7A1010] text-[#E7C982] border border-[#E7C982]/50 backdrop-blur-md flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-xl focus:outline-none cursor-pointer"
+              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#4A291C]/60 hover:bg-[#70432E] text-[#C6A15B] border border-[#C6A15B]/50 backdrop-blur-md flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-xl focus:outline-none cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
@@ -122,23 +122,23 @@ export const CampaignCarousel: React.FC = () => {
               type="button"
               onClick={handleNext}
               aria-label="Next Slide"
-              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#0A0D0B]/60 hover:bg-[#7A1010] text-[#E7C982] border border-[#E7C982]/50 backdrop-blur-md flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-xl focus:outline-none cursor-pointer"
+              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#4A291C]/60 hover:bg-[#70432E] text-[#C6A15B] border border-[#C6A15B]/50 backdrop-blur-md flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-xl focus:outline-none cursor-pointer"
             >
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
 
             {/* Slide Dots / Indicators & Play/Pause */}
-            <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 sm:gap-3 bg-[#0A0D0B]/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#E7C982]/40 shadow-lg">
+            <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 sm:gap-3 bg-[#4A291C]/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#C6A15B]/40 shadow-lg">
               <button
                 type="button"
                 onClick={() => setIsAutoPlaying(!isAutoPlaying)}
                 aria-label={isAutoPlaying ? "Pause carousel" : "Play carousel"}
-                className="text-[#E7C982] hover:text-white transition-colors p-0.5 focus:outline-none cursor-pointer"
+                className="text-[#C6A15B] hover:text-white transition-colors p-0.5 focus:outline-none cursor-pointer"
               >
                 {isAutoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               </button>
 
-              <div className="h-3 w-px bg-[#E7C982]/30 mx-0.5" />
+              <div className="h-3 w-px bg-[#C6A15B]/30 mx-0.5" />
 
               {CAMPAIGN_SLIDES.map((slide, idx) => (
                 <button
@@ -147,8 +147,8 @@ export const CampaignCarousel: React.FC = () => {
                   aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
                   className={`h-2 rounded-full transition-all duration-300 focus:outline-none cursor-pointer ${
                     idx === currentSlide
-                      ? 'w-6 sm:w-8 bg-[#E7C982]'
-                      : 'w-2 bg-[#FFFDF8]/40 hover:bg-[#FFFDF8]/70'
+                      ? 'w-6 sm:w-8 bg-[#C6A15B]'
+                      : 'w-2 bg-[#FAF6EF]/40 hover:bg-[#FAF6EF]/70'
                   }`}
                 />
               ))}

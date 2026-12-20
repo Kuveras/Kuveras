@@ -79,20 +79,20 @@ export const QuickViewModal: React.FC = () => {
       />
 
       {/* Modal Box */}
-      <div className="relative w-full max-w-4xl bg-[#FFFDF9] border border-[#E8E2D9] shadow-2xl overflow-hidden animate-fade-in z-10 max-h-[90vh] flex flex-col md:flex-row">
+      <div className="relative w-full max-w-4xl bg-[#FAF6EF] border border-[#C6A15B]/35 shadow-2xl overflow-hidden animate-fade-in z-10 max-h-[90vh] flex flex-col md:flex-row">
         {/* Close Button */}
         <button
           onClick={() => setQuickViewProduct(null)}
-          className="absolute top-3 right-3 z-20 p-2 bg-white/80 hover:bg-[#111111] hover:text-white rounded-full transition-colors"
+          className="absolute top-3 right-3 z-20 p-2 bg-white/80 hover:bg-[#4A291C] hover:text-white rounded-full transition-colors"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Left: Gallery */}
-        <div className="w-full md:w-1/2 p-6 bg-[#FAF8F5] flex flex-col justify-between">
+        <div className="w-full md:w-1/2 p-6 bg-[#FAF6EF] flex flex-col justify-between">
           <div
-            className="aspect-4/5 w-full bg-white border border-[#E8E2D9] overflow-hidden mb-4 relative cursor-zoom-in group select-none"
+            className="aspect-4/5 w-full bg-white border border-[#C6A15B]/35 overflow-hidden mb-4 relative cursor-zoom-in group select-none"
             onClick={() => setLightboxOpen(true)}
           >
             <SafeImage
@@ -101,12 +101,12 @@ export const QuickViewModal: React.FC = () => {
               className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
             />
             {quickViewProduct.discount > 0 && (
-              <span className="absolute top-3 left-3 bg-[#0B5D3B] text-white text-xs font-bold uppercase px-2.5 py-1 tracking-wider pointer-events-none z-10">
+              <span className="absolute top-3 left-3 bg-[#70432E] text-white text-xs font-bold uppercase px-2.5 py-1 tracking-wider pointer-events-none z-10">
                 {quickViewProduct.discount}% OFF
               </span>
             )}
             <div className="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-[11px] px-2.5 py-1.5 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-full z-10 shadow-md">
-              <ZoomIn className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <ZoomIn className="w-3.5 h-3.5 text-[#C6A15B]" />
               <span>Full Screen Zoom</span>
             </div>
           </div>
@@ -120,8 +120,8 @@ export const QuickViewModal: React.FC = () => {
                   onClick={() => setSelectedImageIndex(idx)}
                   className={`w-14 h-16 border overflow-hidden shrink-0 ${
                     selectedImageIndex === idx
-                      ? 'border-[#D4AF37] ring-1 ring-[#D4AF37]'
-                      : 'border-[#E8E2D9] opacity-70 hover:opacity-100'
+                      ? 'border-[#C6A15B] ring-1 ring-[#C6A15B]'
+                      : 'border-[#C6A15B]/35 opacity-70 hover:opacity-100'
                   }`}
                 >
                   <SafeImage src={img} alt="" className="w-full h-full object-cover" />
@@ -134,10 +134,10 @@ export const QuickViewModal: React.FC = () => {
         {/* Right: Info */}
         <div className="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#7A736E] block mb-1">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#70432E] block mb-1">
               {quickViewProduct.category}
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#111111] font-bold mb-2">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#4A291C] font-bold mb-2">
               {quickViewProduct.name}
             </h2>
 
@@ -148,47 +148,47 @@ export const QuickViewModal: React.FC = () => {
 
             {/* Pricing */}
             <div className="flex items-baseline gap-3 mb-2">
-              <span className="font-sans text-2xl font-bold text-[#111111]">
+              <span className="font-sans text-2xl font-bold text-[#4A291C]">
                 {formatINR(quickViewProduct.salePrice)}
               </span>
               {quickViewProduct.price > quickViewProduct.salePrice && (
-                <span className="font-sans text-base text-[#7A736E] line-through">
+                <span className="font-sans text-base text-[#70432E] line-through">
                   {formatINR(quickViewProduct.price)}
                 </span>
               )}
             </div>
 
             {/* Rental Price banner */}
-            <div className="flex items-center gap-2 mb-4 border-b border-[#F5F0EB] pb-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B5D3B] bg-[#0B5D3B]/10 px-2 py-0.5 border border-[#0B5D3B]/20">
+            <div className="flex items-center gap-2 mb-4 border-b border-[#FAF6EF] pb-3">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#70432E] bg-[#70432E]/10 px-2 py-0.5 border border-[#70432E]/20">
                 Rent (30%):
               </span>
-              <span className="font-sans text-base font-bold text-[#111111]">
+              <span className="font-sans text-base font-bold text-[#4A291C]">
                 {formatINR(quickViewProduct.rentalPrice)}
               </span>
             </div>
 
             {/* Short Description */}
-            <p className="text-xs text-[#7A736E] leading-relaxed mb-6 font-sans">
+            <p className="text-xs text-[#70432E] leading-relaxed mb-6 font-sans">
               {quickViewProduct.shortDescription || quickViewProduct.description}
             </p>
 
             {/* Quantity Selector */}
             <div className="flex items-center gap-4 mb-6">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#1A1A1A]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A291C]">
                 Quantity:
               </span>
-              <div className="flex items-center border border-[#E8E2D9] bg-white">
+              <div className="flex items-center border border-[#C6A15B]/35 bg-white">
                 <button
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="px-3 py-1.5 text-[#1A1A1A] hover:bg-[#FAF8F5]"
+                  className="px-3 py-1.5 text-[#4A291C] hover:bg-[#FAF6EF]"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="px-4 text-xs font-bold text-[#111111]">{quantity}</span>
+                <span className="px-4 text-xs font-bold text-[#4A291C]">{quantity}</span>
                 <button
                   onClick={() => setQuantity((q) => q + 1)}
-                  className="px-3 py-1.5 text-[#1A1A1A] hover:bg-[#FAF8F5]"
+                  className="px-3 py-1.5 text-[#4A291C] hover:bg-[#FAF6EF]"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -197,25 +197,25 @@ export const QuickViewModal: React.FC = () => {
           </div>
 
           {/* Action CTAs */}
-          <div className="space-y-3 pt-4 border-t border-[#E8E2D9]">
+          <div className="space-y-3 pt-4 border-t border-[#C6A15B]/35">
             <div className="flex items-center gap-3">
               <button
                 onClick={handleAddToCart}
-                className="flex-1 py-3 bg-[#111111] hover:bg-[#C5A059] text-white text-xs font-semibold uppercase tracking-widest transition-colors flex items-center justify-center gap-2"
+                className="flex-1 py-3 bg-[#70432E] hover:bg-[#4A291C] border border-[#C6A15B]/60 text-[#C6A15B] text-xs font-semibold uppercase tracking-widest transition-colors flex items-center justify-center gap-2"
               >
-                <ShoppingBag className="w-4 h-4" />
+                <ShoppingBag className="w-4 h-4 text-[#C6A15B]" />
                 Add To Bag
               </button>
               <button
                 onClick={handleWishlistToggle}
                 className={`p-3 border transition-colors ${
                   isWishlisted
-                    ? 'border-[#7A1010] bg-[#7A1010]/10 text-[#7A1010]'
-                    : 'border-[#E8E2D9] hover:border-[#111111] text-[#1A1A1A]'
+                    ? 'border-[#70432E] bg-[#70432E]/10 text-[#70432E]'
+                    : 'border-[#C6A15B]/35 hover:border-[#4A291C] text-[#4A291C]'
                 }`}
                 title="Save to Wishlist"
               >
-                <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[#7A1010]' : ''}`} />
+                <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[#70432E]' : ''}`} />
               </button>
             </div>
 
@@ -223,21 +223,21 @@ export const QuickViewModal: React.FC = () => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2.5 border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors flex flex-col items-center justify-center gap-1"
+              className="w-full py-2.5 bg-[#FAF6EF] border border-[#C6A15B] text-[#4A291C] hover:bg-[#70432E] hover:text-[#C6A15B] text-xs font-semibold uppercase tracking-wider transition-colors flex flex-col items-center justify-center gap-1 group"
             >
               <span className="flex items-center gap-2">
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 text-[#C6A15B]" />
                 Rent via WhatsApp
               </span>
               <span className="flex items-center gap-2 justify-center text-xs">
-                <span className="bg-[#7A1010] text-white text-[10px] font-bold px-2 py-0.5 tracking-wider">30% RENTAL</span>
+                <span className="bg-[#70432E] text-[#C6A15B] border border-[#C6A15B]/40 text-[10px] font-bold px-2 py-0.5 tracking-wider">30% RENTAL</span>
                 <span className="font-bold">{formatINR(quickViewProduct.rentalPrice)}</span>
               </span>
             </a>
 
             <button
               onClick={handleViewFullProduct}
-              className="w-full text-center text-xs text-[#7A736E] hover:text-[#111111] font-semibold tracking-wider uppercase pt-2 flex items-center justify-center gap-1"
+              className="w-full text-center text-xs text-[#70432E] hover:text-[#4A291C] font-semibold tracking-wider uppercase pt-2 flex items-center justify-center gap-1"
             >
               <span>View Full Product Specifications</span>
               <ExternalLink className="w-3.5 h-3.5" />

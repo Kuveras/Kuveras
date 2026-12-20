@@ -11,13 +11,13 @@ export const InstagramSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 bg-[#FAF8F5] border-b border-[#E8E2D9]">
+    <section className="py-16 bg-[#FAF6EF] border-b border-[#C6A15B]/35">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#111111] mb-1">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A291C] mb-1">
             Your Next Favourite Look Awaits
           </h2>
-          <p className="text-xs uppercase tracking-[0.25em] text-[#C5A059] font-medium">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#C6A15B] font-medium">
             on Instagram @KuverasShop
           </p>
         </div>
@@ -30,7 +30,7 @@ export const InstagramSection: React.FC = () => {
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative aspect-square overflow-hidden border border-[#E8E2D9] shadow-xs"
+              className="group relative aspect-square overflow-hidden border border-[#C6A15B]/35 shadow-xs"
             >
               <img
                 src={img}
@@ -38,7 +38,7 @@ export const InstagramSection: React.FC = () => {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
-                <InstagramIcon className="w-6 h-6 text-[#D4AF37]" />
+                <InstagramIcon className="w-6 h-6 text-[#C6A15B]" />
               </div>
             </a>
           ))}
@@ -49,9 +49,9 @@ export const InstagramSection: React.FC = () => {
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-3 bg-[#111111] hover:bg-[#C5A059] text-white text-xs font-semibold uppercase tracking-widest transition-colors inline-flex items-center gap-2"
+            className="px-8 py-3 bg-[#4A291C] hover:bg-[#C6A15B] text-white text-xs font-semibold uppercase tracking-widest transition-colors inline-flex items-center gap-2"
           >
-            <InstagramIcon className="w-4 h-4 text-[#D4AF37]" />
+            <InstagramIcon className="w-4 h-4 text-[#C6A15B]" />
             <span>Follow on Instagram</span>
           </a>
         </div>
