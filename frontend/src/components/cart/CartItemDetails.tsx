@@ -97,7 +97,7 @@ export const CartItemDetails: React.FC<CartItemDetailsProps> = ({ item, compact 
       {/* Rental Fee & Deposit Breakdown */}
       <div className="text-[11px] space-y-1 text-[#70432E] pt-0.5">
         <div className="flex justify-between gap-2">
-          <span>
+          <span className="text-[#0B5D3B] font-semibold">
             Rental Fee (30%{item.quantity > 1 ? ` × ${item.quantity}` : ''}):
           </span>
           <span className="font-semibold text-[#4A291C]">

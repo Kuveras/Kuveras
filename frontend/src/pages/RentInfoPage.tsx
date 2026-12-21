@@ -169,7 +169,7 @@ export const RentInfoPage: React.FC = () => {
           {/* Pricing Hero Badge */}
           <div className="inline-flex flex-col sm:flex-row items-center gap-4 bg-[#4A291C]/90 border border-[#C6A15B]/60 px-6 sm:px-8 py-5 shadow-2xl backdrop-blur-md">
             <div className="flex items-center gap-3">
-              <span className="bg-[#70432E] text-white text-xs font-bold uppercase tracking-widest px-3 py-1">
+              <span className="bg-[#0B5D3B] text-white text-xs font-bold uppercase tracking-widest px-3 py-1">
                 {RENTAL_RATE_PCT}% OF SELLING PRICE
               </span>
               <div className="text-left">

@@ -160,7 +160,7 @@ export const QuickViewModal: React.FC = () => {
 
             {/* Rental Price banner */}
             <div className="flex items-center gap-2 mb-4 border-b border-[#FAF6EF] pb-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#70432E] bg-[#70432E]/10 px-2 py-0.5 border border-[#70432E]/20">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B5D3B] bg-[#0B5D3B]/10 px-2 py-0.5 border border-[#0B5D3B]/20">
                 Rent (30%):
               </span>
               <span className="font-sans text-base font-bold text-[#4A291C]">
@@ -201,9 +201,9 @@ export const QuickViewModal: React.FC = () => {
             <div className="flex items-center gap-3">
               <button
                 onClick={handleAddToCart}
-                className="flex-1 py-3 bg-[#70432E] hover:bg-[#4A291C] border border-[#C6A15B]/60 text-[#C6A15B] text-xs font-semibold uppercase tracking-widest transition-colors flex items-center justify-center gap-2"
+                className="flex-1 py-3 bg-[#C6A15B] hover:bg-[#B18B48] border border-[#AD8748] text-[#4A291C] hover:text-[#4A291C] text-xs font-semibold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <ShoppingBag className="w-4 h-4 text-[#C6A15B]" />
+                <ShoppingBag className="w-4 h-4 text-[#4A291C]" />
                 Add To Bag
               </button>
               <button
@@ -230,7 +230,7 @@ export const QuickViewModal: React.FC = () => {
                 Rent via WhatsApp
               </span>
               <span className="flex items-center gap-2 justify-center text-xs">
-                <span className="bg-[#70432E] text-[#C6A15B] border border-[#C6A15B]/40 text-[10px] font-bold px-2 py-0.5 tracking-wider">30% RENTAL</span>
+                <span className="bg-[#0B5D3B]/10 text-[#0B5D3B] border border-[#0B5D3B]/25 group-hover:bg-[#FAF6EF] text-[10px] font-bold px-2 py-0.5 tracking-wider transition-colors">30% RENTAL</span>
                 <span className="font-bold">{formatINR(quickViewProduct.rentalPrice)}</span>
               </span>
             </a>

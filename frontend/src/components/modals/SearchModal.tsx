@@ -125,8 +125,8 @@ export const SearchModal: React.FC = () => {
                       <span className="text-xs font-bold text-[#4A291C]">
                         {formatINR(product.salePrice)}
                       </span>
-                      <span className="text-[11px] font-semibold text-[#70432E]">
-                        Rent (30%): {formatINR(product.rentalPrice)}
+                      <span className="text-[11px] font-semibold text-[#0B5D3B]">
+                        Rent (30%): <span className="text-[#4A291C] font-bold">{formatINR(product.rentalPrice)}</span>
                       </span>
                     </div>
                   </div>

@@ -674,14 +674,14 @@ export const ProductDetailPage: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#70432E]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B5D3B]">
                         Option 2: Rent (30%)
                       </span>
                       {shoppingMode === 'rent' && (
-                        <span className="w-2 h-2 rounded-full bg-[#70432E]" />
+                        <span className="w-2 h-2 rounded-full bg-[#0B5D3B]" />
                       )}
                     </div>
-                    <div className="font-sans text-xl font-bold text-[#70432E]">
+                    <div className="font-sans text-xl font-bold text-[#4A291C]">
                       {formatINR(product.rentalPrice)}
                     </div>
                     <div className="text-[10px] text-[#70432E]">
@@ -724,9 +724,9 @@ export const ProductDetailPage: React.FC = () => {
                     <div className="flex items-center gap-3">
                       <button
                         onClick={handleAddToCart}
-                        className="flex-1 py-3.5 bg-[#70432E] hover:bg-[#4A291C] text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                        className="flex-1 py-3.5 bg-[#C6A15B] hover:bg-[#B18B48] border border-[#AD8748] text-[#4A291C] hover:text-[#4A291C] text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
                       >
-                        <ShoppingBag className="w-4 h-4 text-[#C6A15B]" />
+                        <ShoppingBag className="w-4 h-4 text-[#4A291C]" />
                         <span>Add To Bag</span>
                       </button>
                       <button
@@ -807,8 +807,8 @@ export const ProductDetailPage: React.FC = () => {
                         {formatDisplayDate(rentalStartDate)} – {formatDisplayDate(rentalEndDate)}
                       </span>
                     </div>
-                    <div className="flex justify-between text-[#70432E]">
-                      <span>Rental Fee (30% of Selling Price)</span>
+                    <div className="flex justify-between text-[#0B5D3B]">
+                      <span className="font-semibold">Rental Fee (30% of Selling Price)</span>
                       <span className="font-semibold text-[#4A291C]">
                         {formatINR(computedRentalPrice)}
                       </span>
@@ -839,9 +839,9 @@ export const ProductDetailPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleAddRentalToCart(false)}
-                        className="flex-1 py-3.5 bg-[#70432E] hover:bg-[#4A291C] text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                        className="flex-1 py-3.5 bg-[#C6A15B] hover:bg-[#B18B48] border border-[#AD8748] text-[#4A291C] hover:text-[#4A291C] text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
                       >
-                        <ShoppingBag className="w-4 h-4 text-[#C6A15B]" />
+                        <ShoppingBag className="w-4 h-4 text-[#4A291C]" />
                         <span>Add Rental to Bag</span>
                       </button>
                       <button

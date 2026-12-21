@@ -107,9 +107,9 @@ export const WishlistDrawer: React.FC = () => {
                   <div className="flex items-center gap-2 mt-3">
                     <button
                       onClick={() => handleAddToCart(product)}
-                      className="flex-1 py-1.5 bg-[#4A291C] text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-[#C6A15B] transition-colors flex items-center justify-center gap-1.5"
+                      className="flex-1 py-1.5 bg-[#C6A15B] hover:bg-[#B18B48] border border-[#AD8748] text-[#4A291C] hover:text-[#4A291C] text-[11px] font-semibold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <ShoppingBag className="w-3.5 h-3.5" />
+                      <ShoppingBag className="w-3.5 h-3.5 text-[#4A291C]" />
                       Move to Bag
                     </button>
                     <button

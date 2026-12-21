@@ -142,21 +142,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 </span>
               )}
             </div>
-            <div className="text-[11px] font-medium text-[#70432E] flex items-center justify-center gap-1">
-              <span className="text-[#70432E]">Rent (30%):</span>
-              <span className="font-bold text-[#70432E]">{formatINR(product.rentalPrice)}</span>
+            <div className="text-[11px] font-medium text-[#0B5D3B] flex items-center justify-center gap-1">
+              <span className="text-[#0B5D3B] font-semibold">Rent (30%):</span>
+              <span className="font-bold text-[#4A291C]">{formatINR(product.rentalPrice)}</span>
             </div>
           </div>
         </div>
 
         {/* Buttons */}
         <div className="space-y-2 pt-2 border-t border-[#C6A15B]/25">
-          {/* Primary Button: Chestnut Brown with Champagne Gold Text */}
+          {/* Primary Button: Champagne Gold with Deep Chestnut Brown Text */}
           <button
             onClick={handleAddToCart}
-            className="w-full py-2.5 bg-[#70432E] hover:bg-[#4A291C] text-[#C6A15B] border border-[#C6A15B]/50 hover:border-[#C6A15B] text-xs font-bold uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+            className="w-full py-2.5 bg-[#C6A15B] hover:bg-[#B18B48] text-[#4A291C] hover:text-[#4A291C] border border-[#AD8748] text-xs font-bold uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 shadow-xs cursor-pointer"
           >
-            <ShoppingBag className="w-3.5 h-3.5 text-[#C6A15B]" />
+            <ShoppingBag className="w-3.5 h-3.5 text-[#4A291C]" />
             Add To Cart
           </button>
 
@@ -173,8 +173,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               Rent Via WhatsApp
             </span>
             <span className="flex items-center gap-1.5 justify-center text-[10px]">
-              <span className="font-bold text-[#70432E] group-hover/rent:text-[#C6A15B] bg-[#70432E]/10 group-hover/rent:bg-[#4A291C] px-1.5 py-0.5 tracking-wider transition-colors">30% RENTAL</span>
-              <span className="font-bold text-xs">{formatINR(product.rentalPrice)}</span>
+              <span className="font-bold text-[#0B5D3B] bg-[#0B5D3B]/10 group-hover/rent:bg-[#FAF6EF] px-1.5 py-0.5 tracking-wider transition-colors">30% RENTAL</span>
+              <span className="font-bold text-xs text-[#4A291C] group-hover/rent:text-[#C6A15B]">{formatINR(product.rentalPrice)}</span>
             </span>
           </a>
         </div>

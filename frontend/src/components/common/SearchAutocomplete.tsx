@@ -129,8 +129,8 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                           {formatINR(product.price)}
                         </span>
                       )}
-                      <span className="text-[10px] font-semibold text-[#70432E] ml-1">
-                        Rent (30%): {formatINR(product.rentalPrice)}
+                      <span className="text-[10px] font-semibold text-[#0B5D3B] ml-1">
+                        Rent (30%): <span className="text-[#4A291C] font-bold">{formatINR(product.rentalPrice)}</span>
                       </span>
                     </div>
                   </div>
