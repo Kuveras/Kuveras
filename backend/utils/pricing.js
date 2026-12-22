@@ -11,6 +11,8 @@ export const EXTRA_DAY_RENTAL_PERCENTAGE = 0.10;
 export const STANDARD_RENTAL_DAYS = 3;
 export const FREE_SHIPPING_THRESHOLD = 3000;
 export const STANDARD_SHIPPING_FEE = 250;
+export const FULL_ONLINE_DELIVERY_DISCOUNT = 70;
+export const PARTIAL_ADVANCE_AMOUNT = 350;
 
 export const AVAILABLE_COUPONS = [
   { code: 'GET20', discountType: 'percent', value: 20, minAmount: 2999 },

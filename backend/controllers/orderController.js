@@ -10,6 +10,8 @@ import {
   getCanonicalProductMap,
   FREE_SHIPPING_THRESHOLD,
   STANDARD_SHIPPING_FEE,
+  FULL_ONLINE_DELIVERY_DISCOUNT,
+  PARTIAL_ADVANCE_AMOUNT,
 } from '../utils/pricing.js';
 
 const isValidISODate = (str) => typeof str === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(str);
@@ -156,11 +158,33 @@ export const createOrder = async (req, res) => {
       }
     }
 
+    const normalizedPaymentMethod =
+      paymentMethod === 'Advance350' || paymentMethod === 'COD' ? paymentMethod : 'Online';
+
     const subtotal = buySubtotal + rentalSubtotal;
     const { discountAmount, appliedCoupon } = calculateDiscount(subtotal, couponCode);
-    const shippingFee = subtotal > FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
+    const baseShippingFee = subtotal > FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
+    const deliveryDiscount =
+      normalizedPaymentMethod === 'Online' && baseShippingFee > 0
+        ? Math.min(FULL_ONLINE_DELIVERY_DISCOUNT, baseShippingFee)
+        : 0;
+    const shippingFee = Math.max(0, baseShippingFee - deliveryDiscount);
     const totalAmount = Math.max(0, subtotal - discountAmount + shippingFee + depositTotal);
+    const advanceAmount =
+      normalizedPaymentMethod === 'Online'
+        ? totalAmount
+        : normalizedPaymentMethod === 'Advance350'
+        ? Math.min(PARTIAL_ADVANCE_AMOUNT, totalAmount)
+        : 0;
+    const remainingBalance = Math.max(0, totalAmount - advanceAmount);
     const orderNumber = `KVR-${Date.now().toString().slice(-6)}`;
+
+    const paymentStatusLabel =
+      normalizedPaymentMethod === 'Online'
+        ? 'Paid Full Online'
+        : normalizedPaymentMethod === 'Advance350'
+        ? `₹${PARTIAL_ADVANCE_AMOUNT} Advance · Rest on Delivery`
+        : 'Pay on Delivery';
 
     const orderPayload = {
       orderNumber,
@@ -170,7 +194,7 @@ export const createOrder = async (req, res) => {
       address: String(address).trim(),
       city: city ? String(city).trim() : '',
       pincode: pincode ? String(pincode).trim() : '',
-      paymentMethod: paymentMethod || 'Online',
+      paymentMethod: normalizedPaymentMethod,
       couponCode: appliedCoupon,
       items: validatedItems,
       buySubtotal,
@@ -178,9 +202,13 @@ export const createOrder = async (req, res) => {
       depositTotal,
       subtotal,
       discountAmount,
+      baseShippingFee,
+      deliveryDiscount,
       shippingFee,
       totalAmount,
-      paymentStatus: paymentMethod === 'COD' ? 'Pay on Delivery' : 'Confirmed',
+      advanceAmount,
+      remainingBalance,
+      paymentStatus: paymentStatusLabel,
       orderStatus: 'Processing',
     };
 

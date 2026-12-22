@@ -35,8 +35,12 @@ const orderSchema = new mongoose.Schema(
     depositTotal: { type: Number, default: 0 },
     subtotal: { type: Number, required: true },
     discountAmount: { type: Number, default: 0 },
+    baseShippingFee: { type: Number, default: 0 },
+    deliveryDiscount: { type: Number, default: 0 },
     shippingFee: { type: Number, default: 0 },
     totalAmount: { type: Number, required: true },
+    advanceAmount: { type: Number, default: 0 },
+    remainingBalance: { type: Number, default: 0 },
     paymentStatus: { type: String, default: 'Pending' },
     orderStatus: { type: String, default: 'Processing' }
   },

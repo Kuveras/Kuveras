@@ -50,10 +50,17 @@ interface ConfirmedOrder {
   depositTotal: number;
   subtotal: number;
   discountAmount: number;
+  baseShippingFee?: number;
+  deliveryDiscount?: number;
   shippingFee: number;
   totalAmount: number;
+  advanceAmount?: number;
+  remainingBalance?: number;
   paymentStatus: string;
 }
+
+const FULL_ONLINE_DELIVERY_DISCOUNT = 70;
+const PARTIAL_ADVANCE_AMOUNT = 350;
 
 export const CheckoutPage: React.FC = () => {
   const {
@@ -76,12 +83,26 @@ export const CheckoutPage: React.FC = () => {
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [pincode, setPincode] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'Online' | 'COD'>('Online');
+  const [paymentMethod, setPaymentMethod] = useState<'Online' | 'Advance350'>('Online');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(null);
 
   const hasRentalItems = cart.some((item) => item.isRental);
+
+  // Dynamic delivery discount & split-payment calculations
+  const baseShippingFee = shippingFee;
+  const deliveryDiscount =
+    paymentMethod === 'Online' && baseShippingFee > 0
+      ? Math.min(FULL_ONLINE_DELIVERY_DISCOUNT, baseShippingFee)
+      : 0;
+  const effectiveShippingFee = Math.max(0, baseShippingFee - deliveryDiscount);
+  const finalTotal = Math.max(0, total - deliveryDiscount);
+  const advancePayableNow =
+    paymentMethod === 'Online'
+      ? finalTotal
+      : Math.min(PARTIAL_ADVANCE_AMOUNT, finalTotal);
+  const remainingOnDelivery = Math.max(0, finalTotal - advancePayableNow);
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -245,13 +266,42 @@ export const CheckoutPage: React.FC = () => {
               <div className="flex justify-between">
                 <span>Insured Express Shipping</span>
                 <span className="font-semibold text-[#4A291C]">
-                  {confirmedOrder.shippingFee === 0 ? 'FREE' : formatINR(confirmedOrder.shippingFee)}
+                  {confirmedOrder.shippingFee === 0 ? (
+                    'FREE'
+                  ) : (confirmedOrder.deliveryDiscount ?? 0) > 0 ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="line-through text-[#70432E]/70">
+                        {formatINR(confirmedOrder.baseShippingFee ?? confirmedOrder.shippingFee + (confirmedOrder.deliveryDiscount ?? 0))}
+                      </span>
+                      <span>{formatINR(confirmedOrder.shippingFee)}</span>
+                    </span>
+                  ) : (
+                    formatINR(confirmedOrder.shippingFee)
+                  )}
                 </span>
               </div>
+              {(confirmedOrder.deliveryDiscount ?? 0) > 0 && (
+                <div className="flex justify-between text-[#0B5D3B] font-semibold">
+                  <span>Full Online Payment Incentive (₹70 OFF on Delivery)</span>
+                  <span>- {formatINR(confirmedOrder.deliveryDiscount ?? 0)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-base font-serif font-bold text-[#4A291C] pt-2 border-t border-[#C6A15B]/35">
-                <span>Total Payable ({confirmedOrder.paymentStatus})</span>
+                <span>Order Total ({confirmedOrder.paymentStatus})</span>
                 <span>{formatINR(confirmedOrder.totalAmount)}</span>
               </div>
+              {confirmedOrder.paymentMethod === 'Advance350' && (
+                <div className="pt-2 border-t border-[#C6A15B]/25 space-y-1 text-xs">
+                  <div className="flex justify-between font-semibold text-[#4A291C]">
+                    <span>Advance Paid Online</span>
+                    <span>{formatINR(confirmedOrder.advanceAmount ?? PARTIAL_ADVANCE_AMOUNT)}</span>
+                  </div>
+                  <div className="flex justify-between font-semibold text-[#70432E]">
+                    <span>Remaining Balance on Delivery</span>
+                    <span>{formatINR(confirmedOrder.remainingBalance ?? 0)}</span>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -427,39 +477,44 @@ export const CheckoutPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('Online')}
-                  className={`p-4 border-2 text-left flex items-start gap-3 transition-colors cursor-pointer ${
+                  className={`p-4 border-2 text-left flex items-start gap-3 transition-colors cursor-pointer relative ${
                     paymentMethod === 'Online'
-                      ? 'border-[#70432E] bg-[#FAF6EF]/50'
-                      : 'border-[#C6A15B]/35 bg-white'
+                      ? 'border-[#70432E] bg-[#FAF6EF]'
+                      : 'border-[#C6A15B]/35 bg-white hover:border-[#C6A15B]'
                   }`}
                 >
                   <CreditCard className="w-5 h-5 text-[#70432E] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs font-bold text-[#4A291C] uppercase tracking-wider">
-                      UPI / Card / NetBanking
-                    </p>
-                    <p className="text-[11px] text-[#70432E] mt-0.5">
-                      Instant confirmation &amp; insured dispatch
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <p className="text-xs font-bold text-[#4A291C] uppercase tracking-wider">
+                        Full Online Payment
+                      </p>
+                      <span className="bg-[#0B5D3B]/10 text-[#0B5D3B] border border-[#0B5D3B]/25 text-[10px] font-bold px-1.5 py-0.5 uppercase tracking-wider">
+                        ₹70 OFF on Delivery Charges
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#70432E]">
+                      Pay full order amount via UPI / Card / NetBanking &amp; save ₹70 on delivery.
                     </p>
                   </div>
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => setPaymentMethod('COD')}
+                  onClick={() => setPaymentMethod('Advance350')}
                   className={`p-4 border-2 text-left flex items-start gap-3 transition-colors cursor-pointer ${
-                    paymentMethod === 'COD'
-                      ? 'border-[#70432E] bg-[#FAF6EF]/50'
-                      : 'border-[#C6A15B]/35 bg-white'
+                    paymentMethod === 'Advance350'
+                      ? 'border-[#70432E] bg-[#FAF6EF]'
+                      : 'border-[#C6A15B]/35 bg-white hover:border-[#C6A15B]'
                   }`}
                 >
                   <Banknote className="w-5 h-5 text-[#70432E] shrink-0 mt-0.5" />
-                  <div>
+                  <div className="space-y-1">
                     <p className="text-xs font-bold text-[#4A291C] uppercase tracking-wider">
-                      Pay on Delivery
+                      Pay ₹350 Advance + Rest on Delivery
                     </p>
-                    <p className="text-[11px] text-[#70432E] mt-0.5">
-                      Pay via UPI or cash at doorstep delivery
+                    <p className="text-[11px] text-[#70432E]">
+                      Pay ₹350 upfront now · Remaining {formatINR(Math.max(0, total - Math.min(PARTIAL_ADVANCE_AMOUNT, total)))} on delivery.
                     </p>
                   </div>
                 </button>
@@ -532,21 +587,59 @@ export const CheckoutPage: React.FC = () => {
                     Insured Express Shipping
                   </span>
                   <span className="font-semibold text-[#4A291C]">
-                    {shippingFee === 0 ? 'FREE' : formatINR(shippingFee)}
+                    {effectiveShippingFee === 0 ? (
+                      'FREE'
+                    ) : deliveryDiscount > 0 ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="line-through text-[#70432E]/70">{formatINR(baseShippingFee)}</span>
+                        <span>{formatINR(effectiveShippingFee)}</span>
+                      </span>
+                    ) : (
+                      formatINR(effectiveShippingFee)
+                    )}
                   </span>
                 </div>
+                {deliveryDiscount > 0 && (
+                  <div className="flex justify-between text-[#0B5D3B] font-semibold">
+                    <span>₹70 OFF on Delivery Charges (Full Online)</span>
+                    <span>- {formatINR(deliveryDiscount)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-lg font-serif font-bold text-[#4A291C] pt-3 border-t border-[#C6A15B]/35">
-                  <span>Total Payable</span>
-                  <span>{formatINR(total)}</span>
+                  <span>Order Total</span>
+                  <span>{formatINR(finalTotal)}</span>
                 </div>
+                {paymentMethod === 'Advance350' ? (
+                  <div className="pt-2 border-t border-[#C6A15B]/25 space-y-1.5 bg-[#C6A15B]/10 p-3">
+                    <div className="flex justify-between text-xs font-bold text-[#4A291C]">
+                      <span>Pay Now (₹350 Advance)</span>
+                      <span>{formatINR(advancePayableNow)}</span>
+                    </div>
+                    <div className="flex justify-between text-xs font-semibold text-[#70432E]">
+                      <span>Remaining Balance on Delivery</span>
+                      <span>{formatINR(remainingOnDelivery)}</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex justify-between text-xs font-bold text-[#4A291C] pt-1">
+                    <span>Payable Online Now</span>
+                    <span>{formatINR(advancePayableNow)}</span>
+                  </div>
+                )}
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-4 bg-[#70432E] hover:bg-[#4A291C] disabled:opacity-60 text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                className="w-full py-4 bg-[#70432E] hover:bg-[#4A291C] disabled:opacity-60 text-[#C6A15B] border border-[#C6A15B]/60 text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
-                <span>{submitting ? 'Validating & Placing Order...' : 'Complete Order'}</span>
+                <span>
+                  {submitting
+                    ? 'Validating & Placing Order...'
+                    : paymentMethod === 'Advance350'
+                    ? `Pay ${formatINR(advancePayableNow)} Advance & Place Order`
+                    : `Pay ${formatINR(advancePayableNow)} Online & Place Order`}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
