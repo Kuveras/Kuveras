@@ -46,6 +46,13 @@ const parentDistPath = path.join(__dirname, '../frontend/dist');
 const distPath = fs.existsSync(parentDistPath) ? parentDistPath : localDistPath;
 
 console.log(`📁 Serving static assets from: ${distPath}`);
+app.use(
+  '/assets',
+  express.static(path.join(distPath, 'assets'), {
+    maxAge: '1y',
+    immutable: true,
+  })
+);
 app.use(express.static(distPath, { index: false }));
 
 app.get('/robots.txt', (req, res) => {
@@ -60,10 +67,17 @@ app.get('*', (req, res, next) => {
   if (req.originalUrl.startsWith('/api')) {
     return next();
   }
+  // Never serve index.html for missing static files (JS, CSS, images, fonts, etc.)
+  if (/\.(js|css|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|json|xml|txt)$/i.test(req.path)) {
+    return res.status(404).send('Not found');
+  }
   const indexPath = path.join(distPath, 'index.html');
   if (fs.existsSync(indexPath)) {
     const templateHtml = fs.readFileSync(indexPath, 'utf8');
     const renderedHtml = renderSeoHtml(req, templateHtml);
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.set('Pragma', 'no-cache');
+    res.set('Expires', '0');
     res.type('text/html').send(renderedHtml);
   } else {
     res.status(200).send('Kuveras Fine Jewellery MERN Backend is active.');

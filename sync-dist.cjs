@@ -6,9 +6,10 @@ function syncDist() {
   const destDir = path.resolve('backend/dist');
 
   if (fs.existsSync(srcDir)) {
-    if (!fs.existsSync(destDir)) {
-      fs.mkdirSync(destDir, { recursive: true });
+    if (fs.existsSync(destDir)) {
+      fs.rmSync(destDir, { recursive: true, force: true });
     }
+    fs.mkdirSync(destDir, { recursive: true });
     fs.cpSync(srcDir, destDir, { recursive: true });
     console.log('✅ Synchronized frontend/dist to backend/dist successfully.');
   } else {

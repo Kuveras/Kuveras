@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
           <div className="kv-footer-col kv-footer-brand">
             {/* Logo Emblem */}
             <div className="kv-brand-logo-area">
-              <KuverasLogo variant="emerald" className="w-36 sm:w-44 !items-start" />
+              <KuverasLogo variant="gold" className="w-36 sm:w-44 !items-start" />
             </div>
             <p className="kv-brand-tagline">
               Handcrafted Indian jewellery — jewels<br />
@@ -194,9 +194,10 @@ export const Footer: React.FC = () => {
           font-family: 'Jost', -apple-system, 'Segoe UI', sans-serif;
           font-weight: 300;
           line-height: 1.6;
-          background: linear-gradient(180deg, #0a5e38 0%, #06452f 40%, #053d28 100%);
-          color: #f6efe4;
+          background: #4A291C;
+          color: #FAF6EF;
           padding: 56px 0 0;
+          border-top: 2px solid #C6A15B;
         }
 
         .kv-footer-inner {
@@ -218,7 +219,7 @@ export const Footer: React.FC = () => {
           font-family: 'Playfair Display', Georgia, serif;
           font-weight: 600;
           font-size: 1.5rem;
-          color: #f6efe4;
+          color: #C6A15B;
           margin: 0 0 22px;
           letter-spacing: 0.2px;
         }
@@ -240,14 +241,15 @@ export const Footer: React.FC = () => {
           font-family: 'Playfair Display', Georgia, serif;
           font-weight: 600;
           font-size: 2rem;
-          color: #e7c982;
+          color: #C6A15B;
           letter-spacing: 0.25em;
           margin: 0;
           line-height: 1.1;
         }
         .kv-brand-tagline {
           font-size: 0.88rem;
-          color: #cbddcb;
+          color: #FAF6EF;
+          opacity: 0.88;
           margin: 0 0 20px;
           font-style: italic;
           line-height: 1.5;
@@ -262,14 +264,14 @@ export const Footer: React.FC = () => {
           width: 130px;
           height: 130px;
           border-radius: 10px;
-          border: 3px solid rgba(230,201,135,0.25);
+          border: 2px solid rgba(198,161,91,0.5);
           object-fit: cover;
           display: block;
           margin-bottom: 8px;
         }
         .kv-qr-caption {
           font-size: 0.78rem;
-          color: #a9c6ac;
+          color: #C6A15B;
           margin: 0;
           font-style: italic;
         }
@@ -286,25 +288,27 @@ export const Footer: React.FC = () => {
           gap: 10px;
           padding: 10px 18px;
           border-radius: 8px;
-          background: rgba(255,255,255,0.08);
-          border: 1px solid rgba(230,201,135,0.2);
-          color: #f6efe4;
+          background: #70432E;
+          border: 1px solid rgba(198,161,91,0.45);
+          color: #FAF6EF;
           text-decoration: none;
           font-size: 0.82rem;
           line-height: 1.3;
-          transition: background 0.22s ease, border-color 0.22s ease;
+          transition: background 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
           width: fit-content;
         }
         .kv-cta-btn:hover {
-          background: rgba(230,201,135,0.15);
-          border-color: rgba(230,201,135,0.5);
+          background: #70432E;
+          border-color: #C6A15B;
+          transform: translateY(-1px);
         }
         .kv-cta-btn strong {
           font-weight: 600;
           font-family: 'Playfair Display', Georgia, serif;
+          color: #C6A15B;
         }
         .kv-cta-btn svg {
-          color: #e6c987;
+          color: #C6A15B;
           flex: 0 0 auto;
         }
 
@@ -324,11 +328,12 @@ export const Footer: React.FC = () => {
           display: inline-flex;
           align-items: center;
           gap: 10px;
-          color: #cbddcb;
+          color: #FAF6EF;
+          opacity: 0.88;
           font-size: 1.02rem;
           line-height: 1.3;
           text-decoration: none;
-          transition: color 0.22s ease, transform 0.22s ease;
+          transition: color 0.22s ease, transform 0.22s ease, opacity 0.22s ease;
         }
         .kv-collections .kv-clist a::before,
         .kv-information .kv-clist a::before {
@@ -336,19 +341,20 @@ export const Footer: React.FC = () => {
           width: 7px;
           height: 7px;
           flex: 0 0 auto;
-          border-right: 2px solid #d9bc7a;
-          border-top: 2px solid #d9bc7a;
+          border-right: 2px solid #C6A15B;
+          border-top: 2px solid #C6A15B;
           transform: rotate(45deg);
           transition: transform 0.22s ease, border-color 0.22s ease;
         }
         .kv-collections .kv-clist a:hover,
         .kv-information .kv-clist a:hover {
-          color: #f6efe4;
+          color: #C6A15B;
+          opacity: 1;
           transform: translateX(4px);
         }
         .kv-collections .kv-clist a:hover::before,
         .kv-information .kv-clist a:hover::before {
-          border-color: #f6efe4;
+          border-color: #FAF6EF;
           transform: rotate(45deg) scale(1.15);
         }
 
@@ -357,7 +363,7 @@ export const Footer: React.FC = () => {
           display: inline-flex;
           align-items: center;
           gap: 7px;
-          color: #d9bc7a;
+          color: #C6A15B;
           font-size: 1.02rem;
           font-weight: 600;
           letter-spacing: 0.3px;
@@ -366,11 +372,11 @@ export const Footer: React.FC = () => {
           transition: gap 0.22s ease, color 0.22s ease;
         }
         .kv-viewall:hover {
-          color: #f6efe4;
+          color: #FAF6EF;
           gap: 12px;
         }
         .kv-viewall:focus-visible {
-          outline: 2px solid #d9bc7a;
+          outline: 2px solid #C6A15B;
           outline-offset: 3px;
           border-radius: 4px;
         }
@@ -391,8 +397,8 @@ export const Footer: React.FC = () => {
           flex: 0 0 auto;
           display: grid;
           place-items: center;
-          color: #e6c987;
-          border: 1px solid rgba(230,201,135,0.35);
+          color: #C6A15B;
+          border: 1px solid rgba(198,161,91,0.45);
           transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
         }
         .kv-crow-tx {
@@ -404,13 +410,13 @@ export const Footer: React.FC = () => {
           font-size: 0.7rem;
           letter-spacing: 0.6px;
           text-transform: uppercase;
-          color: #a9c6ac;
+          color: #C6A15B;
         }
         .kv-crow-tx b {
           font-family: 'Playfair Display', Georgia, serif;
           font-weight: 600;
           font-size: 1.18rem;
-          color: #f6efe4;
+          color: #FAF6EF;
           transition: color 0.22s ease;
         }
         .kv-crow-tx b.kv-mail {
@@ -419,12 +425,12 @@ export const Footer: React.FC = () => {
           line-height: 1.35;
         }
         .kv-crow:hover .kv-crow-ic {
-          background: #e6c987;
-          color: #0d6b34;
-          border-color: #e6c987;
+          background: #C6A15B;
+          color: #4A291C;
+          border-color: #C6A15B;
         }
         .kv-crow:hover .kv-crow-tx b {
-          color: #e6c987;
+          color: #C6A15B;
         }
 
         /* Follow Link */
@@ -433,19 +439,19 @@ export const Footer: React.FC = () => {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          color: #eaf3ea;
+          color: #FAF6EF;
           text-decoration: none;
           font-size: 0.98rem;
           transition: color 0.22s ease;
         }
         .kv-follow svg {
-          color: #e6c987;
+          color: #C6A15B;
         }
         .kv-follow:hover {
-          color: #ffffff;
+          color: #C6A15B;
         }
         .kv-contact a:focus-visible {
-          outline: 2px solid #e6c987;
+          outline: 2px solid #C6A15B;
           outline-offset: 3px;
           border-radius: 6px;
         }
@@ -459,10 +465,10 @@ export const Footer: React.FC = () => {
         .kv-signup-input {
           width: 100%;
           padding: 14px 16px;
-          border: 1px solid rgba(230,201,135,0.3);
+          border: 1px solid rgba(198,161,91,0.45);
           border-radius: 4px;
-          background: rgba(255,255,255,0.07);
-          color: #f6efe4;
+          background: rgba(250,246,239,0.06);
+          color: #FAF6EF;
           font-family: 'Jost', sans-serif;
           font-size: 0.95rem;
           outline: none;
@@ -470,11 +476,11 @@ export const Footer: React.FC = () => {
           box-sizing: border-box;
         }
         .kv-signup-input::placeholder {
-          color: rgba(246,239,228,0.5);
+          color: rgba(250,246,239,0.55);
         }
         .kv-signup-input:focus {
-          border-color: #e6c987;
-          background: rgba(255,255,255,0.1);
+          border-color: #C6A15B;
+          background: rgba(250,246,239,0.1);
         }
         .kv-signup-check {
           display: flex;
@@ -482,12 +488,13 @@ export const Footer: React.FC = () => {
           gap: 8px;
           cursor: pointer;
           font-size: 0.82rem;
-          color: #cbddcb;
+          color: #FAF6EF;
+          opacity: 0.85;
           line-height: 1.4;
         }
         .kv-signup-check input[type="checkbox"] {
           margin-top: 2px;
-          accent-color: #e6c987;
+          accent-color: #C6A15B;
           cursor: pointer;
           flex: 0 0 auto;
           width: 16px;
@@ -496,19 +503,20 @@ export const Footer: React.FC = () => {
         .kv-signup-btn {
           width: 100%;
           padding: 14px;
-          border: none;
+          border: 1px solid #C6A15B;
           border-radius: 4px;
-          background: #e6c987;
-          color: #06452f;
+          background: #70432E;
+          color: #C6A15B;
           font-family: 'Playfair Display', Georgia, serif;
           font-weight: 600;
           font-size: 1rem;
           letter-spacing: 0.15em;
           cursor: pointer;
-          transition: background 0.22s ease, transform 0.15s ease;
+          transition: background 0.22s ease, color 0.22s ease, transform 0.15s ease;
         }
         .kv-signup-btn:hover {
-          background: #f6efe4;
+          background: #C6A15B;
+          color: #4A291C;
           transform: translateY(-1px);
         }
         .kv-signup-btn:active {
@@ -519,10 +527,10 @@ export const Footer: React.FC = () => {
         .kv-footer-bottom {
           margin-top: 48px;
           padding: 20px 32px;
-          border-top: 1px solid rgba(255,255,255,0.1);
+          border-top: 1px solid rgba(198,161,91,0.25);
           text-align: center;
           font-size: 0.8rem;
-          color: #a9c6ac;
+          color: #C6A15B;
         }
         .kv-footer-bottom p {
           margin: 0;
